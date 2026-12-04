@@ -96,6 +96,22 @@ def find_active_plan(project_dir: str) -> dict | None:
     return None
 
 
+_MARKER = re.compile(r"(\*{1,2})?(?:Decision|Decided|Chose):(\*{0,2})\s*(.+)")
+
+
+def marker_decision(line: str) -> str:
+    """取出决定标记后的文本，去掉标记自身的强调，保留决定本身的强调。"""
+    match = _MARKER.search(line)
+    if not match:
+        return ""
+    opened, after, rest = match.group(1) or "", match.group(2), match.group(3).strip()
+    if opened and after == opened:
+        return rest
+    if opened and not after and rest.endswith(opened):
+        return rest[:-len(opened)].rstrip()
+    return after + rest
+
+
 def extract_recent_decisions(project_dir: str, limit: int = 3) -> list[str]:
     """Extract recent decisions from the session log."""
     logs_dir = Path(project_dir) / "quality_reports" / "session_logs"
@@ -117,25 +133,20 @@ def extract_recent_decisions(project_dir: str, limit: int = 3) -> list[str]:
     content = log_files[0].read_text(encoding="utf-8", errors="replace")
     decisions = []
 
-    # Look for decision markers
-    if hand:
-        patterns = [
-            r"Decision:\s*(.+)",
-            r"Decided:\s*(.+)",
-            r"Chose:\s*(.+)",
-            r"→\s*(.+)",
-            r"•\s*(.+)"
-        ]
-    else:
-        patterns = [r"Decision:\s*(.+)", r"Decided:\s*(.+)", r"Chose:\s*(.+)"]
-
+    # 显式标记用同一解析器处理 Markdown 强调；松散箭头/圆点只读人工日志，
+    # 避免自动事件流中的“未编译”记录挤占决定槽位。
+    patterns = [r"→\s*(.+)", r"•\s*(.+)"] if hand else []
     for line in content.split("\n")[-50:]:  # Last 50 lines
+        line = line.strip()
+        found = [marker_decision(line)]
         for pattern in patterns:
-            match = re.search(pattern, line.strip())
+            match = re.search(pattern, line)
+            found.append(match.group(1).strip() if match else "")
+        for text in found:
             # A repeat is not a second decision: the same sentence captured twice
             # spends one of the three slots and says nothing new.
-            if match and len(match.group(1)) > 10 and match.group(1)[:100] not in decisions:
-                decisions.append(match.group(1)[:100])
+            if len(text) > 10 and text[:100] not in decisions:
+                decisions.append(text[:100])
                 if len(decisions) >= limit:
                     return decisions
 

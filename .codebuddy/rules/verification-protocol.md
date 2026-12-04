@@ -20,8 +20,8 @@ paths:
 
 ## 对 LaTeX/Beamer 幻灯片：
 1. 用 xelatex 编译并检查报错。
-2. 读取编译所得 PDF 中带图的页面，确认图片已经渲染。
-3. 检查 overfull hbox 警告。
+2. 运行 `python scripts/beamer-qa.py Slides/<deck>.pdf`，逐页生成截图并汇总日志中的错误、overfull、缺字和未定义引用；脚本无法运行或发现问题时，不得报告通过。
+3. 读取编译所得 PDF 中带图、内容密集或被脚本标记的页面，确认图片与正文已经渲染。
 
 ## 对 HTML/Quarto 里的 TikZ 图：
 1. 浏览器**不能**内联显示 PDF 图片，必须一律转成 SVG。

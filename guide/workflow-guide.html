@@ -2374,7 +2374,7 @@ window.Quarto = {
   <li><a href="#sec-setup" id="toc-sec-setup" class="nav-link" data-scroll-target="#sec-setup"><span class="header-section-number">2</span> 起步</a>
   <ul class="collapse">
   <li><a href="#sec-prerequisites" id="toc-sec-prerequisites" class="nav-link" data-scroll-target="#sec-prerequisites"><span class="header-section-number">2.1</span> 前置条件</a></li>
-  <li><a href="#第-1-步fork-并-clone" id="toc-第-1-步fork-并-clone" class="nav-link" data-scroll-target="#第-1-步fork-并-clone"><span class="header-section-number">2.2</span> 第 1 步：fork 并 clone</a></li>
+  <li><a href="#第-1-步获取模板并-clone" id="toc-第-1-步获取模板并-clone" class="nav-link" data-scroll-target="#第-1-步获取模板并-clone"><span class="header-section-number">2.2</span> 第 1 步：获取模板并 clone</a></li>
   <li><a href="#sec-first-session" id="toc-sec-first-session" class="nav-link" data-scroll-target="#sec-first-session"><span class="header-section-number">2.3</span> 第 2 步：启动 WorkBuddy 并粘入这段提示词</a></li>
   <li><a href="#可选手工配置" id="toc-可选手工配置" class="nav-link" data-scroll-target="#可选手工配置"><span class="header-section-number">2.4</span> 可选：手工配置</a></li>
   <li><a href="#sec-adopt-existing" id="toc-sec-adopt-existing" class="nav-link" data-scroll-target="#sec-adopt-existing"><span class="header-section-number">2.5</span> 在已有项目里采用这套模板</a></li>
@@ -2584,7 +2584,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 9, 2026</p>
+      <p class="date-modified">December 5, 2026</p>
     </div>
   </div>
     
@@ -2784,7 +2784,7 @@ WorkBuddy 调用 /data-analysis，它在内部：
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>你说明目标，WorkBuddy 负责协调。</strong> 19 个代理、63 个技能和 37 条规则由系统按需使用，你不必逐一管理。你要做的是说明目标、批准计划并检查结果。</p>
+<p><strong>你说明目标，WorkBuddy 负责协调。</strong> 19 个代理、64 个技能和 37 条规则由系统按需使用，你不必逐一管理。你要做的是说明目标、批准计划并检查结果。</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -2797,7 +2797,7 @@ WorkBuddy 调用 /data-analysis，它在内部：
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>本指南介绍的完整系统包含 19 个代理、63 个技能和 37 条规则，但你不必一次全部采用。<strong>开始时只需 CODEBUDDY.md 加 2–3 个技能</strong>，例如 <code>/compile-latex</code>、<code>/proofread</code>、<code>/commit</code>，之后再按实际需要补充规则和代理。fork 模板并填写占位符后即可开始，其余部件可以逐步采用。</p>
+<p>本指南介绍的完整系统包含 19 个代理、64 个技能和 37 条规则，但你不必一次全部采用。<strong>开始时只需 CODEBUDDY.md 加 2–3 个技能</strong>，例如 <code>/compile-latex</code>、<code>/proofread</code>、<code>/commit</code>，之后再按实际需要补充规则和代理。fork 模板并填写占位符后即可开始，其余部件可以逐步采用。</p>
 </div>
 </div>
 <hr>
@@ -2979,12 +2979,16 @@ WorkBuddy 调用 /data-analysis，它在内部：
 </div>
 </div>
 </section>
-<section id="第-1-步fork-并-clone" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="第-1-步fork-并-clone"><span class="header-section-number">2.2</span> 第 1 步：fork 并 clone</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fork this repo on GitHub (click &quot;Fork&quot; on the repo page), then:</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/YOUR_USERNAME/Workbuddy-workflow.git my-project</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>把 <code>YOUR_USERNAME</code> 换成你的 GitHub 用户名。</p>
+<section id="第-1-步获取模板并-clone" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="第-1-步获取模板并-clone"><span class="header-section-number">2.2</span> 第 1 步：获取模板并 clone</h2>
+<p>公开模板或准备公开协作时，可以在 GitHub 页面点击 <strong>Fork</strong>，再克隆你的 fork：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/YOUR_USERNAME/Workbuddy-workflow.git my-project</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>未发表研究或包含非公开材料时，不要直接 fork 公开仓库。先克隆模板，再创建一个<strong>空的私有 GitHub 仓库</strong>，把 <code>origin</code> 指向它：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/Sellyew/Workbuddy-workflow.git my-project</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-project</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>把 <code>YOUR_USERNAME</code> 和 <code>YOUR_PRIVATE_REPO</code> 换成你的账号与私有仓库名。公开 fork 不会变成私有仓库；确认新仓库为 Private 后再推送，未确认前不要推送论文、数据或其他非公开材料。</p>
 </section>
 <section id="sec-first-session" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="sec-first-session"><span class="header-section-number">2.3</span> 第 2 步：启动 WorkBuddy 并粘入这段提示词</h2>
@@ -3057,10 +3061,10 @@ WorkBuddy 调用 /data-analysis，它在内部：
 </ol>
 <p><strong>配置权限：</strong>检查 <code>.codebuddy/settings.json</code>。模板提供七条兜底 allow 规则：<code>Bash(*)</code>、<code>Edit(**)</code>、<code>Write(**)</code>、<code>MultiEdit(**)</code>、<code>Read(**)</code>、<code>WebFetch(*)</code>、<code>WebSearch</code>，同时提供空的 <code>deny</code> 列表，因此你不必再添加工具。定制时应按需收窄权限：删除不需要的 allow，或添加 <code>deny</code> 规则。例如，可以让受限数据无法进入模型，详见 <code>TROUBLESHOOTING.md</code> 中的 “Keep restricted data off the model”。</p>
 <p><strong>试一下：</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In WorkBuddy, type:</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">/compile-latex</span> MyFirstLecture</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">/proofread</span> Slides/MyFirstLecture.tex</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/quality_score.py Slides/MyFirstLecture.tex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In WorkBuddy, type:</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">/compile-latex</span> MyFirstLecture</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">/proofread</span> Slides/MyFirstLecture.tex</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/quality_score.py Slides/MyFirstLecture.tex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -3291,7 +3295,8 @@ APPROVED   NEEDS WORK
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>上述批评者与修复者回路比较 LaTeX 源和 Quarto 源。自 v2.6 起，它还会测量<em>渲染后</em>的成品：<code>scripts/slide-qa.py</code> 在无头 Chrome 中加载 HTML，逐页测量溢出，覆盖每个片段状态和标签页，并为每页保存一张截图供批评者读取。此功能需要 Playwright，安装方法见前置条件；没有 Playwright 时，按编排器协议回退为读取源码。自动测量无法判断 TikZ 是否渲染正确、图是否清晰等问题，因此还要打开成品请用户亲眼确认。<code>open</code> 打开的窗口只有用户自己能看到。</p>
+<p>上述批评者与修复者回路比较 LaTeX 源和 Quarto 源。自 v2.6 起，它还会测量<em>渲染后</em>的成品：<code>scripts/slide-qa.py</code> 在无头 Chrome 中加载 HTML，逐页测量溢出，覆盖每个片段状态和标签页，并为每页保存一张截图供批评者读取。此功能需要 Playwright，安装方法见前置条件；没有 Playwright 时，按编排器协议回退为读取源码。</p>
+<p>Beamer 侧使用 <code>scripts/beamer-qa.py</code>：对编译后的 PDF 逐页生成截图，把 PDF 页映射到 frame 与 overlay，并汇总日志中的错误、overfull、缺字和未定义引用。<code>/visual-audit</code> 会读取这些结果并检查被标记页、带图页和内容密集页。自动测量无法判断 TikZ 是否渲染正确、图是否清晰等问题，因此还要打开成品请用户亲眼确认。<code>open</code> 打开的窗口只有用户自己能看到。</p>
 </div>
 </div>
 </section>
@@ -3395,6 +3400,7 @@ APPROVED   NEEDS WORK
 <h3 data-number="3.4.2" class="anchored"><span class="header-section-number">3.4.2</span> 强制核验</h3>
 <p>核验协议 <code>.codebuddy/rules/verification-protocol.md</code> 要求 WorkBuddy 在报告任务完成前，编译、渲染或以其他方式核验每份产出。实现编排器模式的技能把这项要求作为第 2 步 VERIFY 执行，因此在这些技能中，WorkBuddy <strong>不能</strong>未经实际检查就报告「完成」。</p>
 <p>但机械质量门禁的能力有限。它结合静态分析和尽力而为的工具检查：<code>.tex</code> 文件只接受静态检查，从不编译；Quarto 渲染或 Rscript 解析不可用或超时时，超时时长由 <code>QUALITY_QUARTO_TIMEOUT</code>、<code>QUALITY_RSCRIPT_TIMEOUT</code> 控制，门禁会把相应项目列为「未核验的检查」，而不是判定失败。这些注记表示检查<em>尚未完成</em>，不能当作通过。执行层面的保证仍要依靠真正会编译文件的核验器代理。</p>
+<p><code>/verify</code> 提供单独的只读入口，运行同一套全量门禁和暂存文件质量评分；它不提交、不推送、不修复。只有确认 git hook 会执行同一门禁时才避免重复运行，Windows 上无法证明执行行为时保守重跑。复现包的数据清单使用 <code>scripts/data-inventory.py</code>，不输出单元格值，但受限数据的整份派生输出仍须审查。<code>templates/triangulation-ledger.md</code> 则在运行稳健性检查前固定支持、削弱和不确定的判读，避免事后选择解释。</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3634,9 +3640,9 @@ APPROVED   NEEDS WORK
 </tbody>
 </table>
 <p>下面这条命令可以完成其中所有机械检查：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/backtest.sh</span>    <span class="co"># twelve gates: consistency, skill integrity, currency, links, spec, staleness,</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>                         <span class="co"># hygiene, derived counts, ledger coverage, hook battery, portability,</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>                         <span class="co"># slide content invariants</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/backtest.sh</span>    <span class="co"># twelve gates: consistency, skill integrity, currency, links, spec, staleness,</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>                         <span class="co"># hygiene, derived counts, ledger coverage, hook battery, portability,</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>                         <span class="co"># slide content invariants</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>第 9、10 道门禁检查的是检查层本身，而不是内容。<strong>台账覆盖率</strong>读取资格台账和实际运行的检查集合，要求两者一一对应：已注册检查在台账中没有记录，构建失败；台账行点名的检查器已不存在，构建失败；台账行仍处于<em>尚未获资格</em>状态，则发出警告，让未完成的资格认定保持可见。它还核验 <code>.codebuddy/settings.json</code> 中注册的每个钩子都指向一个存在、可调用且被 git 跟踪的文件。随后，<strong>钩子用例集</strong>用合成事件逐条触发每道已启用的防线钩子，要求它仍能识别当初针对的失效并判定失败，同时让干净对照保持通过。第 9 道门禁确认钩子接线正确，第 10 道确认钩子仍会执行预期动作。</p>
 <p>第 11 道是<strong>可移植性回归集</strong>。前十道回答「仓库现在是否正确」，它回答「换一台机器后，结果是否会静默改变」。路径分隔符、代码页、行尾，以及 <code>git ls-files</code> 引用非 ASCII 文件名的方式，在 macOS 上可能不会出问题，在 Windows 上却都可能导致门禁静默失效。如果本机缺少相应机制，无法运行的用例不会被省略，而会逐条列出；整道门禁只记为<strong>有限通过</strong>，表示流程跑完了，但只验证了实际运行的用例。</p>
 <p>第 12 道是<strong>幻灯片内容不变量</strong>，也是十二道门禁中唯一直接检查产出的一道。它检查两项过去只写在文字规范中的要求：每个引文键能否在唯一的文献库中解析，即 INV-5；每页彩色框是否超过两个，即 INV-7。两项都是静态检查，可以在渲染前运行，不需要 LaTeX 或 Quarto。增加这道门禁源于 2026-10-31 的一次幻灯片验收，当时植入了两个缺陷。其一是不存在的引文键：xelatex、citeproc 和评分器<strong>三处</strong>都报告了它，却没有一处判定失败，PDF 相应位置只显示 <code>(键名?)</code>。其二是一页放了三个框：没有检查根据 INV-7 报告问题，最后是<strong>像素测量</strong>发现该页因此溢出 26.5 像素。如果换成内容较短的一页，三个框仍然存在，却不再溢出，缺陷就会静默通过。只在有人认真阅读时才生效的规则，在匆忙的一轮中等于没有。</p>
@@ -3826,24 +3832,24 @@ APPROVED   NEEDS WORK
 <li><strong>技能速查</strong>：可用斜杠命令的表格。</li>
 </ul>
 <p>其余内容移到 <code>.codebuddy/rules/</code>，并设置路径作用域，让规则只在相关任务中加载。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># CODEBUDDY.md --- My Course Development</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>**Project:** Econ 730 --- Causal Panel Data</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>**Institution:** Emory University</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Core Principles</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Plan-first** — enter plan mode before non-trivial tasks</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Verify-after** — compile/render and check before reporting done</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Quality gates** — 80 to commit, 90 for PR, 95 for excellence</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**LEARN tags** — persist corrections in MEMORY.md</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Single source of truth** — Beamer is authoritative; derive, don&#39;t duplicate</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quick Reference</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Command <span class="pp">|</span> What It Does <span class="pp">|</span></span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|---------|-------------|</span></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`/compile-latex [file]`</span> <span class="pp">|</span> 3-pass XeLaTeX compilation <span class="pp">|</span></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`/proofread [file]`</span> <span class="pp">|</span> Grammar/typo review <span class="pp">|</span></span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`/deploy [Lecture]`</span> <span class="pp">|</span> Render and deploy to GitHub Pages <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># CODEBUDDY.md --- My Course Development</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>**Project:** Econ 730 --- Causal Panel Data</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>**Institution:** Emory University</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Core Principles</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Plan-first** — enter plan mode before non-trivial tasks</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Verify-after** — compile/render and check before reporting done</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Quality gates** — 80 to commit, 90 for PR, 95 for excellence</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**LEARN tags** — persist corrections in MEMORY.md</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Single source of truth** — Beamer is authoritative; derive, don&#39;t duplicate</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quick Reference</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Command <span class="pp">|</span> What It Does <span class="pp">|</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|---------|-------------|</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`/compile-latex [file]`</span> <span class="pp">|</span> 3-pass XeLaTeX compilation <span class="pp">|</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`/proofread [file]`</span> <span class="pp">|</span> Grammar/typo review <span class="pp">|</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`/deploy [Lecture]`</span> <span class="pp">|</span> Render and deploy to GitHub Pages <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3884,22 +3890,22 @@ APPROVED   NEEDS WORK
 <p><strong>规则的作用：</strong>没有规则时，WorkBuddy 使用通用默认值；配置规则后，它会跨会话一致地遵循<em>你的</em>标准。</p>
 <section id="例子按路径作用域的-r-代码规范规则" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="例子按路径作用域的-r-代码规范规则"><span class="header-section-number">4.2.1</span> 例子：按路径作用域的 R 代码规范规则</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">paths</span><span class="kw">:</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;Figures/**/*.R&quot;</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;scripts/**/*.R&quot;</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;explorations/**/*.R&quot;</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># R Code Standards</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproducibility</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>set.seed() called ONCE at top (YYYYMMDD format)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All packages loaded at top via library()</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All paths relative to repository root</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## Visual Identity</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>primary_blue  &lt;- &quot;#012169&quot;</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>primary_gold  &lt;- &quot;#b9975b&quot;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">paths</span><span class="kw">:</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;Figures/**/*.R&quot;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;scripts/**/*.R&quot;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="st">&quot;explorations/**/*.R&quot;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># R Code Standards</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproducibility</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>set.seed() called ONCE at top (YYYYMMDD format)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All packages loaded at top via library()</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All paths relative to repository root</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## Visual Identity</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>primary_blue  &lt;- &quot;#012169&quot;</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>primary_gold  &lt;- &quot;#b9975b&quot;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>这个 <code>paths:</code> 块表示，只有 WorkBuddy 读取或修改 <code>scripts/</code>、<code>Figures/</code>、<code>explorations/</code> 下的 <code>.R</code> 分析脚本时，才加载该规则。R 包源码 <code>R/</code>、<code>tests/</code> 使用 <code>r-package-conventions</code>；处理 <code>.tex</code> 文件时，这两条规则都不占用指令预算。</p>
 </section>
 </section>
@@ -3929,20 +3935,20 @@ APPROVED   NEEDS WORK
 <h2 data-number="4.4" class="anchored" data-anchor-id="skills---reusable-slash-commands"><span class="header-section-number">4.4</span> 技能 — 可复用的斜杠命令</h2>
 <p>技能是可复用的多步工作流，可以通过 <code>/command</code> 显式调用，也可以由 WorkBuddy 根据元数据匹配后自动调用。<code>.codebuddy/skills/</code> 是官方支持的项目技能目录，随仓库共享，项目级技能优先于用户级技能；用户技能库用于跨项目复用。某项技能没有出现在界面或菜单中，不代表引擎没有发现它，也不代表 <code>/name</code> 无法调用。引擎用元数据匹配技能，在触发时加载正文，并按需读取附属材料。</p>
 <p>本模板的项目技能位于 <code>.codebuddy/skills/[name]/SKILL.md</code>：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> compile-latex</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Compile LaTeX with 3-pass XeLaTeX + bibtex</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">argument-hint</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;[filename without .tex extension]&quot;</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Steps:</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="at">1. cd to Slides/</span></span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="at">2. Run xelatex pass 1</span></span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="at">3. Run bibtex</span></span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="at">4. Run xelatex pass 2</span></span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="at">5. Run xelatex pass 3</span></span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="at">6. Check for errors</span></span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="at">7. Report results</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> compile-latex</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Compile LaTeX with 3-pass XeLaTeX + bibtex</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">argument-hint</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;[filename without .tex extension]&quot;</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Steps:</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="at">1. cd to Slides/</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="at">2. Run xelatex pass 1</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="at">3. Run bibtex</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="at">4. Run xelatex pass 2</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="at">5. Run xelatex pass 3</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="at">6. Check for errors</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a><span class="at">7. Report results</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>模板提供的主要技能：</strong></p>
 <table class="caption-top table">
 <colgroup>
@@ -3970,8 +3976,8 @@ APPROVED   NEEDS WORK
 </tr>
 <tr class="odd">
 <td><code>/proofread</code></td>
-<td>语法与一致性检查</td>
-<td>每次提交前</td>
+<td>语法、一致性与中文读者可理解性检查</td>
+<td>每次提交或交付前</td>
 </tr>
 <tr class="even">
 <td><code>/qa-quarto</code></td>
@@ -3989,6 +3995,11 @@ APPROVED   NEEDS WORK
 <td>开一个新主题时</td>
 </tr>
 <tr class="odd">
+<td><code>/verify</code></td>
+<td>只读运行提交前门禁与质量评分</td>
+<td>提交前需要单独核验时</td>
+</tr>
+<tr class="even">
 <td><code>/commit</code></td>
 <td>过门禁，然后在分支上提交；<code>--pr</code> 开 PR；从不合并</td>
 <td>任何任务完成之后</td>
@@ -4005,7 +4016,7 @@ APPROVED   NEEDS WORK
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>上游 Claude Code 自带 <code>/batch</code>、<code>/simplify</code>、<code>/debug</code> 等内置技能，本平台没有这些技能。本模板用自身的 63 个技能或子代理实现相应能力。</p>
+<p>上游 Claude Code 自带 <code>/batch</code>、<code>/simplify</code>、<code>/debug</code> 等内置技能，本平台没有这些技能。本模板用自身的 64 个技能或子代理实现相应能力。</p>
 </div>
 </div>
 <p>如果需要模板之外的技能，可以在 WorkBuddy 中搜索并安装。不过，从市场安装、上传或通过通用创建器生成的技能，默认进入用户技能库，不会自动进入当前项目的 <code>.codebuddy/skills/</code>。要随仓库共享，必须显式将技能放入项目目录。本仓库的 <code>/new-skill</code> 按本仓库约定生成项目技能；WorkBuddy 内置的 <code>/skill-creator</code> 是通用创建器，GUI 路径为<strong>技能 → 添加技能 → 创建技能</strong>。新建方法见下文「第 4 步：创建自定义技能」。</p>
@@ -4027,29 +4038,29 @@ APPROVED   NEEDS WORK
 <section id="代理的解剖" class="level3" data-number="4.5.1">
 <h3 data-number="4.5.1" class="anchored" data-anchor-id="代理的解剖"><span class="header-section-number">4.5.1</span> 代理的解剖</h3>
 <p>每个代理文件由 YAML frontmatter 和详细指令组成：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> proofreader</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Reviews slides for grammar, typos, and consistency</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proofreader Agent</span></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## Role</span></span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>You are an expert academic proofreader reviewing lecture slides.</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## What to Check</span></span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Grammar and spelling errors</span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Inconsistent notation</span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Missing or broken citations</span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Content overflow (text exceeding slide bounds)</span>
-<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Report Format</span></span>
-<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>Save findings to: quality_reports/<span class="co">[</span><span class="ot">FILENAME</span><span class="co">]</span>_report.md</span>
-<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Severity Levels</span></span>
-<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Critical:** Math errors, broken citations</span>
-<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Major:** Grammar errors, overflow</span>
-<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minor:** Style inconsistencies</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> proofreader</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Reviews slides for grammar, typos, and consistency</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="fu"># Proofreader Agent</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## Role</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>You are an expert academic proofreader reviewing lecture slides.</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## What to Check</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Grammar and spelling errors</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Inconsistent notation</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Missing or broken citations</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Content overflow (text exceeding slide bounds)</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Report Format</span></span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>Save findings to: quality_reports/<span class="co">[</span><span class="ot">FILENAME</span><span class="co">]</span>_report.md</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Severity Levels</span></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Critical:** Math errors, broken citations</span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Major:** Grammar errors, overflow</span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minor:** Style inconsistencies</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4145,10 +4156,10 @@ APPROVED   NEEDS WORK
 </table>
 <p><strong>选择原则：</strong>需要同时理解两份大型文档的任务，例如对抗式比较和审稿，使用 <code>reasoning</code>；目标清楚、范围有限的任务，例如修复这 12 个问题或检查这个 R 脚本，使用 <code>default</code>；机械任务交给 <code>lite</code>。v2.0 中每个代理都显式指定档位，不采用继承。完整名单和档位见 <code>agent-fleet.md</code>。</p>
 <p>要修改某个代理的模型档位，编辑它的 YAML frontmatter：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> quarto-critic</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> reasoning</span><span class="co">   # pinned per agent-fleet.md (v2.0: no agent inherits)</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> quarto-critic</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> reasoning</span><span class="co">   # pinned per agent-fleet.md (v2.0: no agent inherits)</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4223,12 +4234,12 @@ APPROVED   NEEDS WORK
 </tbody>
 </table>
 <p>例如，下面的配置定义了一个无法修改文件的只读校对代理：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> proofreader</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> default</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">maxTurns</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tools</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;Read&quot;</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;Grep&quot;</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;Glob&quot;</span><span class="kw">]</span></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> proofreader</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">model</span><span class="kw">:</span><span class="at"> default</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">maxTurns</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tools</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;Read&quot;</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;Grep&quot;</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;Glob&quot;</span><span class="kw">]</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>maxTurns</code> 用于防止审阅代理无限循环，<code>tools</code> 用于确保只应生成报告的代理无法修改文件。</p>
 </section>
 <section id="sec-cost" class="level3" data-number="4.5.4">
@@ -4309,31 +4320,31 @@ Warning
 <section id="settings---permissions-and-hooks" class="level2" data-number="4.6">
 <h2 data-number="4.6" class="anchored" data-anchor-id="settings---permissions-and-hooks"><span class="header-section-number">4.6</span> 设置 — 权限与钩子</h2>
 <p><code>.codebuddy/settings.json</code> 控制 WorkBuddy 可以执行哪些操作。模板提供的是一份兜底允许清单，而非精选清单：包含七条通配规则，不包含 deny 规则，也不设置默认模式。下面的例子展示权限块和其中一个钩子：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;permissions&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;allow&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Edit(**)&quot;</span><span class="ot">,</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Write(**)&quot;</span><span class="ot">,</span></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;MultiEdit(**)&quot;</span><span class="ot">,</span></span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Bash(*)&quot;</span><span class="ot">,</span></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;WebFetch(*)&quot;</span><span class="ot">,</span></span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;WebSearch&quot;</span><span class="ot">,</span></span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Read(**)&quot;</span></span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;deny&quot;</span><span class="fu">:</span> <span class="ot">[]</span></span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;hooks&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;Stop&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;hooks&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;command&quot;</span><span class="fu">,</span></span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;command&quot;</span><span class="fu">:</span> <span class="st">&quot;bash </span><span class="ch">\&quot;</span><span class="st">${CODEBUDDY_PROJECT_DIR:-.}/.codebuddy/hooks/lib/hook-runner.sh</span><span class="ch">\&quot;</span><span class="st"> log-reminder.py&quot;</span><span class="fu">,</span></span>
-<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;timeout&quot;</span><span class="fu">:</span> <span class="dv">10</span></span>
-<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">]</span></span>
-<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
-<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
-<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
-<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;permissions&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;allow&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Edit(**)&quot;</span><span class="ot">,</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Write(**)&quot;</span><span class="ot">,</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;MultiEdit(**)&quot;</span><span class="ot">,</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Bash(*)&quot;</span><span class="ot">,</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;WebFetch(*)&quot;</span><span class="ot">,</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;WebSearch&quot;</span><span class="ot">,</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Read(**)&quot;</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;deny&quot;</span><span class="fu">:</span> <span class="ot">[]</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;hooks&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;Stop&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;hooks&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;command&quot;</span><span class="fu">,</span></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;command&quot;</span><span class="fu">:</span> <span class="st">&quot;bash </span><span class="ch">\&quot;</span><span class="st">${CODEBUDDY_PROJECT_DIR:-.}/.codebuddy/hooks/lib/hook-runner.sh</span><span class="ch">\&quot;</span><span class="st"> log-reminder.py&quot;</span><span class="fu">,</span></span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;timeout&quot;</span><span class="fu">:</span> <span class="dv">10</span></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>在<strong>默认权限</strong>档下，这七条通配规则让常规读写和 shell 命令不再逐一询问。不过，写入 <code>.git</code>、<code>.codebuddy</code> 等受保护路径时仍会询问，不受 <code>allow</code> 配置影响。切换到<strong>完全访问权限</strong>后，系统会跳过询问和安全检查，但 <code>deny</code> 规则与钩子仍然生效。如果需要收紧权限，例如阻止受限数据进入模型，可以添加 <code>deny</code> 规则，详见 <a href="https://github.com/Sellyew/Workbuddy-workflow/blob/main/TROUBLESHOOTING.md#让受限数据不进入模型">TROUBLESHOOTING.md</a> 的「让受限数据不进入模型」。</p>
 <p><strong>权限档位。</strong>桌面客户端提供<strong>两档</strong>：</p>
 <table class="caption-top table">
@@ -4653,16 +4664,16 @@ You invoke the implementing skill; only then does its orchestrator start executi
 <h2 data-number="4.8" class="anchored" data-anchor-id="memory---cross-session-persistence"><span class="header-section-number">4.8</span> 记忆 — 跨会话持久化</h2>
 <p>WorkBuddy 的原生自动记忆位于用户级目录 <code>~/.workbuddy/projects/&lt;project&gt;/memory/</code>。其中的 <code>MEMORY.md</code> 索引会跨会话保留，并在每次对话中加载；详细内容存放在同目录的主题文件中。</p>
 <p>它适合保存： - 与机器有关的关键项目事实和本地路径。 - 不希望反复说明的用户专属纠正，使用 <code>[LEARN:tag]</code> 格式。 - 个人工具偏好和版本变通方法。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Auto Memory</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key Facts</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Project uses XeLaTeX, not pdflatex</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Bibliography file: Bibliography_base.bib</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Corrections Log</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:r-code</span><span class="co">]</span> Package X drops obs silently when covariate is missing</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:citation</span><span class="co">]</span> Post-LASSO is Belloni (2013), NOT Belloni (2014)</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:workflow</span><span class="co">]</span> Every Beamer edit must auto-sync to Quarto</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Auto Memory</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key Facts</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Project uses XeLaTeX, not pdflatex</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Bibliography file: Bibliography_base.bib</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Corrections Log</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:r-code</span><span class="co">]</span> Package X drops obs silently when covariate is missing</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:citation</span><span class="co">]</span> Post-LASSO is Belloni (2013), NOT Belloni (2014)</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:workflow</span><span class="co">]</span> Every Beamer edit must auto-sync to Quarto</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="三层记忆架构通用经验-原生自动记忆-项目工作日志" class="level4" data-number="4.8.0.1">
 <h4 data-number="4.8.0.1" class="anchored" data-anchor-id="三层记忆架构通用经验-原生自动记忆-项目工作日志"><span class="header-section-number">4.8.0.1</span> 三层记忆架构（通用经验 / 原生自动记忆 / 项目工作日志）</h4>
 <p>模板把记忆分成三层，详见 <a href="https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/rules/meta-governance.md"><code>meta-governance.md</code></a>：</p>
@@ -5516,11 +5527,11 @@ Phase 4: Only then extend
 <section id="快速纠正learn-标签" class="level3" data-number="5.7.1">
 <h3 data-number="5.7.1" class="anchored" data-anchor-id="快速纠正learn-标签"><span class="header-section-number">5.7.1</span> 快速纠正：[LEARN] 标签</h3>
 <p>用标签记录每次纠正，便于日后在 <code>MEMORY.md</code> 中查找：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Corrections Log</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:notation</span><span class="co">]</span> T_t = 1{t=2} is deterministic -&gt; use T_i in {1,2}</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:citation</span><span class="co">]</span> Post-LASSO is Belloni (2013), NOT Belloni (2014)</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:r-code</span><span class="co">]</span> Package X: ALWAYS include intercept in design matrix</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:workflow</span><span class="co">]</span> Every Beamer edit must auto-sync to Quarto</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Corrections Log</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:notation</span><span class="co">]</span> T_t = 1{t=2} is deterministic -&gt; use T_i in {1,2}</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:citation</span><span class="co">]</span> Post-LASSO is Belloni (2013), NOT Belloni (2014)</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:r-code</span><span class="co">]</span> Package X: ALWAYS include intercept in design matrix</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">LEARN:workflow</span><span class="co">]</span> Every Beamer edit must auto-sync to Quarto</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>这些标签既可搜索，也能跨会话保留。WorkBuddy 遇到类似情形时，会先查询记忆。</p>
 </section>
 <section id="自动捕获技能learn" class="level3" data-number="5.7.2">
@@ -6124,37 +6135,37 @@ Decision point (1-2 hours):
 </section>
 <section id="命令参考" class="level4" data-number="5.9.4.3">
 <h4 data-number="5.9.4.3" class="anchored" data-anchor-id="命令参考"><span class="header-section-number">5.9.4.3</span> 命令参考</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Once per clone: keep nested worktrees out of the primary&#39;s porcelain</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;.worktrees/&quot;</span> <span class="op">&gt;&gt;</span> .git/info/exclude</span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a worktree with new branch</span></span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add .worktrees/<span class="pp">[</span><span class="ss">name</span><span class="pp">]</span> <span class="at">-b</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="co"># List active worktrees</span></span>
-<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree list</span>
-<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove a worktree (after merging or abandoning)</span></span>
-<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree remove .worktrees/<span class="pp">[</span><span class="ss">name</span><span class="pp">]</span></span>
-<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Delete the branch (after removal)</span></span>
-<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-D</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span>   <span class="co"># -D needed after --squash (no merge ancestry)</span></span>
-<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Squash-merge into main</span></span>
-<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="pp">[</span><span class="ss">primary</span><span class="pp">-</span><span class="ss">worktree</span><span class="pp">]</span>         <span class="co"># main lives in the primary worktree</span></span>
-<span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--porcelain</span>        <span class="co"># empty, or the merge is denied — clear it first (below)</span></span>
-<span id="cb40-19"><a href="#cb40-19" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--squash</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span>
-<span id="cb40-20"><a href="#cb40-20" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;feat: description of changes&quot;</span></span>
-<span id="cb40-21"><a href="#cb40-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-22"><a href="#cb40-22" aria-hidden="true" tabindex="-1"></a><span class="co"># ...if the primary worktree is dirty, either stash around the merge:</span></span>
-<span id="cb40-23"><a href="#cb40-23" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash push <span class="at">-u</span> <span class="at">-m</span> <span class="st">&quot;pre-merge: in-flight edits&quot;</span>   <span class="co"># -u, or untracked files stay behind</span></span>
-<span id="cb40-24"><a href="#cb40-24" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--squash</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span>
-<span id="cb40-25"><a href="#cb40-25" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;feat: description of changes&quot;</span></span>
-<span id="cb40-26"><a href="#cb40-26" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash pop</span>
-<span id="cb40-27"><a href="#cb40-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-28"><a href="#cb40-28" aria-hidden="true" tabindex="-1"></a><span class="co"># ...or, ONLY if porcelain shows no `??` lines, let git stash the tracked changes:</span></span>
-<span id="cb40-29"><a href="#cb40-29" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--porcelain</span>        <span class="co"># no `??` entries, or --autostash is denied too</span></span>
-<span id="cb40-30"><a href="#cb40-30" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--squash</span> <span class="at">--autostash</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span>
-<span id="cb40-31"><a href="#cb40-31" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;feat: description of changes&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Once per clone: keep nested worktrees out of the primary&#39;s porcelain</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;.worktrees/&quot;</span> <span class="op">&gt;&gt;</span> .git/info/exclude</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a worktree with new branch</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add .worktrees/<span class="pp">[</span><span class="ss">name</span><span class="pp">]</span> <span class="at">-b</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="co"># List active worktrees</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree list</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove a worktree (after merging or abandoning)</span></span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree remove .worktrees/<span class="pp">[</span><span class="ss">name</span><span class="pp">]</span></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Delete the branch (after removal)</span></span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-D</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span>   <span class="co"># -D needed after --squash (no merge ancestry)</span></span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Squash-merge into main</span></span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="pp">[</span><span class="ss">primary</span><span class="pp">-</span><span class="ss">worktree</span><span class="pp">]</span>         <span class="co"># main lives in the primary worktree</span></span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--porcelain</span>        <span class="co"># empty, or the merge is denied — clear it first (below)</span></span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--squash</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;feat: description of changes&quot;</span></span>
+<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a><span class="co"># ...if the primary worktree is dirty, either stash around the merge:</span></span>
+<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash push <span class="at">-u</span> <span class="at">-m</span> <span class="st">&quot;pre-merge: in-flight edits&quot;</span>   <span class="co"># -u, or untracked files stay behind</span></span>
+<span id="cb41-24"><a href="#cb41-24" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--squash</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span>
+<span id="cb41-25"><a href="#cb41-25" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;feat: description of changes&quot;</span></span>
+<span id="cb41-26"><a href="#cb41-26" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash pop</span>
+<span id="cb41-27"><a href="#cb41-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-28"><a href="#cb41-28" aria-hidden="true" tabindex="-1"></a><span class="co"># ...or, ONLY if porcelain shows no `??` lines, let git stash the tracked changes:</span></span>
+<span id="cb41-29"><a href="#cb41-29" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--porcelain</span>        <span class="co"># no `??` entries, or --autostash is denied too</span></span>
+<span id="cb41-30"><a href="#cb41-30" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--squash</span> <span class="at">--autostash</span> <span class="pp">[</span><span class="ss">branch</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span></span>
+<span id="cb41-31"><a href="#cb41-31" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;feat: description of changes&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>同步时，主 worktree 通常仍有未提交改动。这并不表示模式失败，恰恰说明它在发挥作用。</strong> 你使用 worktree，就是为了在另一条分支运行时继续修改 <code>main</code>，这些改动会留在主工作树中。<code>git-guardrails</code> 钩子会在 <code>git status --porcelain</code> 非空时拒绝 <code>git merge</code>，因此 merge 被拒说明防线正常。先清理工作树，再依次执行带标签的 stash、merge 和 pop。这个序列同时处理已跟踪和未跟踪改动，所以是上面的首选方案，不是备用方案。</p>
 <p>这个序列不会清理 worktree 目录本身。嵌套在 <code>.worktrees/</code> 中的 worktree 会在主 worktree 的 porcelain 输出里显示为 <code>?? .worktrees/</code>。<code>git stash push -u</code> 会跳过它，并显示 <em>“Ignoring path .worktrees/lecture-06-quarto/”</em>，随后 merge 仍会被拒绝。因此，第 1 步必须在创建 worktree 之前排除 <code>.worktrees/</code>。</p>
 <p><code>--autostash</code> 的操作更短，但只适用于未提交改动全部来自<em>已跟踪</em>文件的工作树。钩子读取 porcelain 输出：没有 <code>??</code> 条目就允许，有就拒绝，因为 <code>git stash</code> 不会保存未跟踪文件。如果存在 <code>??</code> 行仍使用 autostash，merge 就会在这道检查本应拒绝的脏工作树上开始。</p>
@@ -6922,26 +6933,26 @@ research_spec_&lt;topic&gt;.md  ──────→  YYYY-MM-DD_&lt;slug&gt;.m
 </ul>
 <p><strong>何时参考它：</strong> 你在运行迭代式计算实验，例如蒙特卡洛模拟、超参数搜索或模型比较，并希望 WorkBuddy 在既定约束内半自主探索这个空间。</p>
 <p><strong>示例：</strong> 将 <code>program.md</code> 模式用于一项蒙特卡洛研究：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># program.md — Monte Carlo Experiment Constraints</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## What You CAN Modify</span></span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>DGP parameters (sample sizes, effect sizes, correlation structures)</span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Estimator implementations (new methods, tuning parameters)</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Number of replications (up to 10,000)</span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## What You CANNOT Modify</span></span>
-<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>prepare_data.R (data generation is frozen)</span>
-<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>evaluation metric (RMSE of ATT, lower is better)</span>
-<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Output format (results.tsv with columns: method, n, rmse, coverage)</span>
-<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Success Metric</span></span>
-<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>RMSE of ATT estimate. Lower is better. Report coverage rate alongside.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># program.md — Monte Carlo Experiment Constraints</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## What You CAN Modify</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>DGP parameters (sample sizes, effect sizes, correlation structures)</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Estimator implementations (new methods, tuning parameters)</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Number of replications (up to 10,000)</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## What You CANNOT Modify</span></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>prepare_data.R (data generation is frozen)</span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>evaluation metric (RMSE of ATT, lower is better)</span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Output format (results.tsv with columns: method, n, rmse, coverage)</span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Success Metric</span></span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a>RMSE of ATT estimate. Lower is better. Report coverage rate alongside.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="stata-mcp执行-stata-的-mcp-服务器" class="level2" data-number="7.7">
 <h2 data-number="7.7" class="anchored" data-anchor-id="stata-mcp执行-stata-的-mcp-服务器"><span class="header-section-number">7.7</span> stata-mcp：执行 Stata 的 MCP 服务器</h2>
 <p><strong>仓库：</strong> <a href="https://github.com/SepineTam/stata-mcp">SepineTam/stata-mcp</a> <strong>作者：</strong> SepineTam（截至 2026 年 5 月，171+ star、91 个 release，版本为 v1.17.3）</p>
 <p>这个 MCP 服务器让本平台的代理通过带命令限制的接口执行 Stata <code>.do</code> 文件。该服务器会拒绝 <code>!</code>、<code>shell</code>、<code>erase</code> 等高风险命令或操作，还会监控内存，并与 Stata Language Server 配合。<strong>每个用户只需安装一次：</strong>在左侧「插件 → MCP 服务器 → 配置 MCP」里添加，或写进 <code>~/.workbuddy/mcp.json</code>：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;stata-mcp&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;command&quot;</span><span class="fu">:</span> <span class="st">&quot;uvx&quot;</span><span class="fu">,</span> <span class="dt">&quot;args&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;stata-mcp&quot;</span><span class="ot">]</span> <span class="fu">}</span> <span class="fu">}</span> <span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;stata-mcp&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;command&quot;</span><span class="fu">:</span> <span class="st">&quot;uvx&quot;</span><span class="fu">,</span> <span class="dt">&quot;args&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;stata-mcp&quot;</span><span class="ot">]</span> <span class="fu">}</span> <span class="fu">}</span> <span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>使用时需要 <code>uv</code> 和本地安装的 Stata。上游使用 <code>claude mcp add</code> 命令，本平台没有对应实现。</p>
 <p><strong>为何本模板需要它：</strong> v1.9.0 为以 Stata 为主的项目增加了 <a href="#sec-appendix"><code>/stata-replication</code></a>，该技能依赖这个 MCP 服务器。以 R 为主的项目是本模板最初关注的方向，可继续使用 <a href="#sec-appendix"><code>/data-analysis</code></a>。两个技能采用相同的流水线结构，只是源语言不同。它特别适合复现包原本使用 Stata 编写的 AEA 投稿。</p>
 <p>完整的 Stata 工作流见 <a href="https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/rules/stata-code-conventions.md"><code>.codebuddy/rules/stata-code-conventions.md</code></a>，内容包括文件头模板、带编号的流水线、esttab 表格、聚类规范和 AEA Data Editor 合规。</p>
@@ -6995,26 +7006,26 @@ research_spec_&lt;topic&gt;.md  ──────→  YYYY-MM-DD_&lt;slug&gt;.m
 <p>知识库 <code>.codebuddy/rules/knowledge-base-template.md</code> 最需要按领域调整。它是一条<a href="#rules---domain-knowledge-that-auto-loads">按路径生效的规则</a>，WorkBuddy 处理你的内容文件时会自动加载。文件中的骨架表涵盖记号约定、讲义推进路线、应用案例、设计原则、反模式和 R 代码的常见问题。你可以随项目进展逐步填写，不必一开始填满。</p>
 <section id="记号登记表与符号速查" class="level3" data-number="8.1.1">
 <h3 data-number="8.1.1" class="anchored" data-anchor-id="记号登记表与符号速查"><span class="header-section-number">8.1.1</span> 记号登记表与符号速查</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Rule <span class="pp">|</span> Convention <span class="pp">|</span> Example <span class="pp">|</span> Anti-Pattern <span class="pp">|</span></span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|-----------|---------|-------------|</span></span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Estimators wear hats <span class="pp">|</span> $\hat{\theta}$ is always an estimate <span class="pp">|</span> $\hat{\beta}$ from OLS <span class="pp">|</span> $\hat{\beta}$ for a different estimand <span class="pp">|</span></span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Symbol <span class="pp">|</span> Meaning <span class="pp">|</span> Introduced <span class="pp">|</span></span>
-<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|--------|---------|------------|</span></span>
-<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\beta$ <span class="pp">|</span> Regression coefficient <span class="pp">|</span> Lecture 1 <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Rule <span class="pp">|</span> Convention <span class="pp">|</span> Example <span class="pp">|</span> Anti-Pattern <span class="pp">|</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|-----------|---------|-------------|</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Estimators wear hats <span class="pp">|</span> $\hat{\theta}$ is always an estimate <span class="pp">|</span> $\hat{\beta}$ from OLS <span class="pp">|</span> $\hat{\beta}$ for a different estimand <span class="pp">|</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Symbol <span class="pp">|</span> Meaning <span class="pp">|</span> Introduced <span class="pp">|</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|--------|---------|------------|</span></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\beta$ <span class="pp">|</span> Regression coefficient <span class="pp">|</span> Lecture 1 <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="实证应用案例" class="level3" data-number="8.1.2">
 <h3 data-number="8.1.2" class="anchored" data-anchor-id="实证应用案例"><span class="header-section-number">8.1.2</span> 实证应用案例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Application <span class="pp">|</span> Paper <span class="pp">|</span> Dataset <span class="pp">|</span> Lecture(s) <span class="pp">|</span> Purpose <span class="pp">|</span></span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------|-------|---------|-----------|---------|</span></span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Minimum Wage <span class="pp">|</span> Card &amp; Krueger (1994) <span class="pp">|</span> NJ/PA fast food <span class="pp">|</span> 3 <span class="pp">|</span> First worked example of a before–after comparison <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Application <span class="pp">|</span> Paper <span class="pp">|</span> Dataset <span class="pp">|</span> Lecture(s) <span class="pp">|</span> Purpose <span class="pp">|</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------|-------|---------|-----------|---------|</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Minimum Wage <span class="pp">|</span> Card &amp; Krueger (1994) <span class="pp">|</span> NJ/PA fast food <span class="pp">|</span> 3 <span class="pp">|</span> First worked example of a before–after comparison <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="设计原则" class="level3" data-number="8.1.3">
 <h3 data-number="8.1.3" class="anchored" data-anchor-id="设计原则"><span class="header-section-number">8.1.3</span> 设计原则</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Principle <span class="pp">|</span> Evidence <span class="pp">|</span> Lectures Applied <span class="pp">|</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----------|----------|-----------------|</span></span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Motivation before formalism <span class="pp">|</span> DA challenge: &quot;students lost&quot; <span class="pp">|</span> All <span class="pp">|</span></span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Max 3 new symbols per slide <span class="pp">|</span> Pedagogy review caught overload <span class="pp">|</span> 2, 4 <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Principle <span class="pp">|</span> Evidence <span class="pp">|</span> Lectures Applied <span class="pp">|</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|-----------|----------|-----------------|</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Motivation before formalism <span class="pp">|</span> DA challenge: &quot;students lost&quot; <span class="pp">|</span> All <span class="pp">|</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Max 3 new symbols per slide <span class="pp">|</span> Pedagogy review caught overload <span class="pp">|</span> 2, 4 <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="第-2-步造你的领域审阅者" class="level2" data-number="8.2">
@@ -7034,7 +7045,7 @@ research_spec_&lt;topic&gt;.md  ──────→  YYYY-MM-DD_&lt;slug&gt;.m
 </section>
 <section id="sec-create-skills" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="sec-create-skills"><span class="header-section-number">8.4</span> 第 4 步：创建自定义技能</h2>
-<p>本指南用 63 个<a href="#skills---reusable-slash-commands">技能</a>覆盖常见学术任务。如果你的领域还有重复执行的特定流程，可以自行创建技能。</p>
+<p>本指南用 64 个<a href="#skills---reusable-slash-commands">技能</a>覆盖常见学术任务。如果你的领域还有重复执行的特定流程，可以自行创建技能。</p>
 <section id="什么时候该造技能" class="level3" data-number="8.4.1">
 <h3 data-number="8.4.1" class="anchored" data-anchor-id="什么时候该造技能"><span class="header-section-number">8.4.1</span> 什么时候该造技能</h3>
 <p>遇到以下情况时，可以把流程固化为技能：</p>
@@ -7054,27 +7065,27 @@ research_spec_&lt;topic&gt;.md  ──────→  YYYY-MM-DD_&lt;slug&gt;.m
 <section id="技能的结构" class="level3" data-number="8.4.2">
 <h3 data-number="8.4.2" class="anchored" data-anchor-id="技能的结构"><span class="header-section-number">8.4.2</span> 技能的结构</h3>
 <p>用户技能库用于跨项目复用，存放位置由通用创建器管理。每个项目技能在 <code>.codebuddy/skills/</code> 下占一个目录，目录中包含一个 <code>SKILL.md</code>：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> your-skill-name</span></span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> [What it does] + [When to use] + [Key capabilities]</span></span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="an">argument-hint:</span><span class="co"> &quot;[brief hint for user]&quot;</span></span>
-<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="an">allowed-tools:</span><span class="co"> [&quot;Read&quot;, &quot;Write&quot;, &quot;Edit&quot;, &quot;Bash&quot;, &quot;Task&quot;]</span></span>
-<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a><span class="fu"># Your Skill Name</span></span>
-<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## Instructions</span></span>
-<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a>Step 1: <span class="co">[</span><span class="ot">First action with details</span><span class="co">]</span></span>
-<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>Step 2: <span class="co">[</span><span class="ot">Second action</span><span class="co">]</span></span>
-<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>...</span>
-<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Examples</span></span>
-<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>Example 1: <span class="co">[</span><span class="ot">Common scenario</span><span class="co">]</span></span>
-<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a>...</span>
-<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-19"><a href="#cb51-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Troubleshooting</span></span>
-<span id="cb51-20"><a href="#cb51-20" aria-hidden="true" tabindex="-1"></a>Error: <span class="co">[</span><span class="ot">Common error</span><span class="co">]</span></span>
-<span id="cb51-21"><a href="#cb51-21" aria-hidden="true" tabindex="-1"></a>Solution: <span class="co">[</span><span class="ot">How to fix</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> your-skill-name</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> [What it does] + [When to use] + [Key capabilities]</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="an">argument-hint:</span><span class="co"> &quot;[brief hint for user]&quot;</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="an">allowed-tools:</span><span class="co"> [&quot;Read&quot;, &quot;Write&quot;, &quot;Edit&quot;, &quot;Bash&quot;, &quot;Task&quot;]</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a><span class="fu"># Your Skill Name</span></span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## Instructions</span></span>
+<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a>Step 1: <span class="co">[</span><span class="ot">First action with details</span><span class="co">]</span></span>
+<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a>Step 2: <span class="co">[</span><span class="ot">Second action</span><span class="co">]</span></span>
+<span id="cb52-13"><a href="#cb52-13" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb52-14"><a href="#cb52-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-15"><a href="#cb52-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Examples</span></span>
+<span id="cb52-16"><a href="#cb52-16" aria-hidden="true" tabindex="-1"></a>Example 1: <span class="co">[</span><span class="ot">Common scenario</span><span class="co">]</span></span>
+<span id="cb52-17"><a href="#cb52-17" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb52-18"><a href="#cb52-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-19"><a href="#cb52-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Troubleshooting</span></span>
+<span id="cb52-20"><a href="#cb52-20" aria-hidden="true" tabindex="-1"></a>Error: <span class="co">[</span><span class="ot">Common error</span><span class="co">]</span></span>
+<span id="cb52-21"><a href="#cb52-21" aria-hidden="true" tabindex="-1"></a>Solution: <span class="co">[</span><span class="ot">How to fix</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="skill-frontmatter" class="level3" data-number="8.4.3">
 <h3 data-number="8.4.3" class="anchored" data-anchor-id="skill-frontmatter"><span class="header-section-number">8.4.3</span> Frontmatter 完整参考</h3>
@@ -7191,10 +7202,10 @@ research_spec_&lt;topic&gt;.md  ──────→  YYYY-MM-DD_&lt;slug&gt;.m
 </tbody>
 </table>
 <p><strong>动态上下文注入</strong>使用 <code>!`command`</code> 语法：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Context</span></span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>Current git status: !<span class="in">`git status --short`</span></span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>Recent changes: !<span class="in">`git log --oneline -5`</span></span>
-<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>Available lectures: !<span class="in">`ls Slides/*.tex`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Context</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>Current git status: !<span class="in">`git status --short`</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>Recent changes: !<span class="in">`git log --oneline -5`</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>Available lectures: !<span class="in">`ls Slides/*.tex`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>目前<strong>尚未实测</strong>上述 <code>!`command`</code> 语法是否会在加载时执行命令并注入输出，因此不能断言命令必然运行。确需使用时，先用无副作用的命令做探针，记录客户端与技能版本，再根据实测结果决定是否采用。</p>
 </section>
 <section id="写出有效的触发描述" class="level3" data-number="8.4.5">
@@ -7208,23 +7219,23 @@ research_spec_&lt;topic&gt;.md  ──────→  YYYY-MM-DD_&lt;slug&gt;.m
 </ol>
 <p><strong>示例：把含糊的描述改具体。</strong></p>
 <p>改写前，描述太弱时，WorkBuddy 可能无法自动选中技能：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Run the proofreading protocol on lecture files. Checks grammar, typos, overflow, consistency.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Run the proofreading protocol on lecture files. Checks grammar, typos, overflow, consistency.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>改写后，即使用户没有提供技能名称，提示词也能与描述匹配：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Read-only proofreading pass over lecture .tex or .qmd files.</span></span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="at">  Checks grammar, typos, overflow, terminology consistency, and academic</span></span>
-<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="at">  writing quality; produces a report without editing. Use when user says</span></span>
-<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="st">&quot;proofread&quot;</span><span class="at">, &quot;check for typos&quot;, &quot;look for grammar issues&quot;, &quot;copy-edit</span></span>
-<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a><span class="at">  this&quot;, &quot;any writing errors?&quot;, or before a lecture release.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Read-only proofreading pass over lecture .tex or .qmd files.</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="at">  Checks grammar, typos, overflow, terminology consistency, and academic</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="at">  writing quality; produces a report without editing. Use when user says</span></span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="st">&quot;proofread&quot;</span><span class="at">, &quot;check for typos&quot;, &quot;look for grammar issues&quot;, &quot;copy-edit</span></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="at">  this&quot;, &quot;any writing errors?&quot;, or before a lecture release.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>检验方法：</strong> 设想一位从未见过技能清单的同事输入 <code>&quot;can you look for writing errors in Lecture 3?&quot;</code>。描述中的用词是否足以让 WorkBuddy 从其他候选技能中选中它？如果不够，就补充真实的触发语。</p>
 <p><strong>另一个例子展示了如何划清边界：</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Interactive interview that formalizes a fuzzy research idea into</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="at">  a structured spec (RQ, hypotheses, identification, data needs, empirical</span></span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="at">  strategy). Use when user says &quot;interview me&quot;, &quot;help me think through this</span></span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="at">  idea&quot;, &quot;I have a half-baked idea&quot;. Multi-turn Q&amp;A; saves spec to disk.</span></span>
-<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="at">  NOT for lit review (/lit-review) or ideation from scratch (/research-ideation).</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Interactive interview that formalizes a fuzzy research idea into</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="at">  a structured spec (RQ, hypotheses, identification, data needs, empirical</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="at">  strategy). Use when user says &quot;interview me&quot;, &quot;help me think through this</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="at">  idea&quot;, &quot;I have a half-baked idea&quot;. Multi-turn Q&amp;A; saves spec to disk.</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="at">  NOT for lit review (/lit-review) or ideation from scratch (/research-ideation).</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>最后的「NOT for X, use /Y instead」明确排除了相似任务。两个技能的描述重叠时，WorkBuddy 可能选错；清楚写出「不适用于」可以帮助它作出正确选择。</p>
 <p><strong>下面的描述过于含糊，难以支持可靠的自动调用：</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Helps with citations</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Helps with citations</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>发布新技能前，请逐项检查：</strong></p>
 <ul class="task-list">
 <li><label><input type="checkbox">以动词 + 对象开头。</label></li>
@@ -7264,10 +7275,10 @@ research_spec_&lt;topic&gt;.md  ──────→  YYYY-MM-DD_&lt;slug&gt;.m
 <h3 data-number="8.4.7" class="anchored" data-anchor-id="快速上手"><span class="header-section-number">8.4.7</span> 快速上手</h3>
 <ol type="1">
 <li><p><strong>从模板起步。</strong> 你可以手动复制模板，也可以运行本仓库的 <code>/new-skill</code>。后者会先访谈你，再按本仓库约定在 <code>.codebuddy/skills/</code> 中生成项目技能。WorkBuddy 内置的 <code>/skill-creator</code> 则是通用创建器，生成的技能默认进入用户技能库，供跨项目复用，不会自动进入当前项目。若要让技能随仓库共享，必须显式将它放进项目的 <code>.codebuddy/skills/</code>。不要混淆这两种创建方式：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> .codebuddy/skills/your-skill-name</span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="co"># then paste ONLY the fenced markdown block under &quot;Template Structure&quot; in</span></span>
-<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="co"># templates/skill-template.md into .codebuddy/skills/your-skill-name/SKILL.md</span></span>
-<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (it starts with the --- frontmatter); set name: to the directory name</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> .codebuddy/skills/your-skill-name</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="co"># then paste ONLY the fenced markdown block under &quot;Template Structure&quot; in</span></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a><span class="co"># templates/skill-template.md into .codebuddy/skills/your-skill-name/SKILL.md</span></span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (it starts with the --- frontmatter); set name: to the directory name</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p><strong>按你的领域定制：</strong></p>
 <ul>
 <li>把触发语换成你所在领域的术语</li>
@@ -7509,7 +7520,7 @@ research_spec_&lt;topic&gt;.md  ──────→  YYYY-MM-DD_&lt;slug&gt;.m
 <tr class="even">
 <td><code>/proofread</code></td>
 <td><code>.codebuddy/skills/proofread/</code></td>
-<td>调用校对代理</td>
+<td>校对文本，并由独立读者检查中文理解与下一步</td>
 </tr>
 <tr class="odd">
 <td><code>/visual-audit</code></td>
@@ -7597,201 +7608,206 @@ research_spec_&lt;topic&gt;.md  ──────→  YYYY-MM-DD_&lt;slug&gt;.m
 <td>创建完整讲义</td>
 </tr>
 <tr class="even">
+<td><code>/verify</code></td>
+<td><code>.codebuddy/skills/verify/</code></td>
+<td>提交前只读运行全量门禁和暂存文件质量评分；不提交、不修复</td>
+</tr>
+<tr class="odd">
 <td><code>/commit</code></td>
 <td><code>.codebuddy/skills/commit/</code></td>
 <td>运行门禁并提交；<code>--pr</code> 会推送并创建 pull request；绝不合并</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/lit-review</code></td>
 <td><code>.codebuddy/skills/lit-review/</code></td>
 <td>检索并综述文献</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/research-ideation</code></td>
 <td><code>.codebuddy/skills/research-ideation/</code></td>
 <td>形成研究问题与策略</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/interview-me</code></td>
 <td><code>.codebuddy/skills/interview-me/</code></td>
 <td>通过互动访谈梳理研究</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/review-paper</code></td>
 <td><code>.codebuddy/skills/review-paper/</code></td>
 <td>审读稿件</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/respond-to-referees</code></td>
 <td><code>.codebuddy/skills/respond-to-referees/</code></td>
 <td>逐条交叉核对 R&amp;R 意见并起草回复</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/data-analysis</code></td>
 <td><code>.codebuddy/skills/data-analysis/</code></td>
 <td>执行端到端 R 分析</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/audit-reproducibility</code></td>
 <td><code>.codebuddy/skills/audit-reproducibility/</code></td>
 <td>按复现协议的容差阈值，逐条核对论文中的数值论断与代码实际产出，并报告 PASS/FAIL</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/learn</code></td>
 <td><code>.codebuddy/skills/learn/</code></td>
 <td>将发现提炼为持久技能</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/context-status</code></td>
 <td><code>.codebuddy/skills/context-status/</code></td>
 <td>显示会话健康状况与上下文用量</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/deep-audit</code></td>
 <td><code>.codebuddy/skills/deep-audit/</code></td>
 <td>对理论、证明、论文、代码库或一组论断进行对抗式审计：拆解产物、安排独立怀疑者、为每条发现安排独立裁判，再修复并复核；仓库一致性审计只是其中一个应用，见 <code>references/repo-infrastructure-audit.md</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/seven-pass-review</code></td>
 <td><code>.codebuddy/skills/seven-pass-review/</code></td>
 <td>并行派发 7 个具有独立上下文的子代理，完成七遍对抗式稿件审读</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/permission-check</code></td>
 <td><code>.codebuddy/skills/permission-check/</code></td>
 <td>诊断权限规则、钩子或档位中哪一项正在阻止操作</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/verify-claims</code></td>
 <td><code>.codebuddy/skills/verify-claims/</code></td>
 <td>对任意草稿进行验证链式事实核查（v1.7.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/checkpoint</code></td>
 <td><code>.codebuddy/skills/checkpoint/</code></td>
 <td>生成结构化会话交接快照，与叙事型会话日志配套使用（v1.8.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/preregister</code></td>
 <td><code>.codebuddy/skills/preregister/</code></td>
 <td>根据研究需求说明生成预注册文档（OSF / AsPredicted / AEA RCT Registry）（v1.8.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/humanize</code></td>
 <td><code>.codebuddy/skills/humanize/</code></td>
 <td>只读检测学术行文中的 AI 腔，不改写文本（v1.9.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/compress-session</code></td>
 <td><code>.codebuddy/skills/compress-session/</code></td>
 <td>在自动压缩前将当前会话提炼为结构化笔记，记录决策、文件、未决问题、下一步，以及因判为噪声而丢弃的内容（v1.9.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/promote-memory</code></td>
 <td><code>.codebuddy/skills/promote-memory/</code></td>
 <td>由五位批评者组成的议会对候选 <code>[LEARN]</code> 条目投票，决定是否将其从原生自动记忆晋升到 MEMORY.md（v1.9.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/stata-replication</code></td>
 <td><code>.codebuddy/skills/stata-replication/</code></td>
 <td>搭建端到端 Stata 流水线，并通过 <code>stata-mcp</code> MCP 服务器执行；对应 R 优先项目中的 <code>/data-analysis</code>（v1.9.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/simulation-study</code></td>
 <td><code>.codebuddy/skills/simulation-study/</code></td>
 <td>开展可复现的蒙特卡洛研究：设置 DGP、估计量网格和带种子的重复，计算偏差/RMSE/覆盖率/检验水平/功效，并附上蒙特卡洛标准误（v1.10.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/r-package-check</code></td>
 <td><code>.codebuddy/skills/r-package-check/</code></td>
 <td>执行 R 包发布门禁：<code>devtools::document()</code> + 测试 + <code>R CMD check --as-cran</code> + CRAN 政策分诊（v1.10.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/replication-package</code></td>
 <td><code>.codebuddy/skills/replication-package/</code></td>
 <td>组装可直接投稿的 DCAS / openICPSR 复现包；调用 <code>/audit-reproducibility</code>，一旦 FAIL 就阻断（v2.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/challenge</code></td>
 <td><code>.codebuddy/skills/challenge/</code></td>
 <td>用尚未采用的选择压测一个发现：沿各项离散分析选择绘制设定曲线以描述结果分布，再用 E-value、Cinelli–Hazlett RV、Oster δ 等具名敏感性统计量评估结果对识别假设的敏感性并为其划界</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/capture-environment</code></td>
 <td><code>.codebuddy/skills/capture-environment/</code></td>
 <td>为计算环境创建快照，包括 renv.lock / sessionInfo / requirements.txt / uv.lock、可选 Dockerfile 和种子（v2.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/power-analysis</code></td>
 <td><code>.codebuddy/skills/power-analysis/</code></td>
 <td>为研究设计计算功效、所需样本量或最小可检测效应，支持 RCT、聚类/ICC、多臂或基于模拟的设计，并生成一段供 <code>/preregister</code> 使用的方法说明（v2.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/disclosure-check</code></td>
 <td><code>.codebuddy/skills/disclosure-check/</code></td>
 <td>对受限数据产出预筛 SDL 违规，包括小格子、dominance 和 PII；出现任何 CRITICAL 即阻断（v2.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/grant-proposal</code></td>
 <td><code>.codebuddy/skills/grant-proposal/</code></td>
 <td>根据 <code>/interview-me</code> 的研究需求说明撰写基金申请书（NSF/NIH/ERC/基金会），委派 DMP 与设施部分，并检查目标↔︎方法↔︎预算是否一致（v2.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/data-management-plan</code></td>
 <td><code>.codebuddy/skills/data-management-plan/</code></td>
 <td>起草符合资助方要求的数据管理计划（NSF/NIH 2023/ERC/Horizon）（v2.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/coauthor-brief</code></td>
 <td><code>.codebuddy/skills/coauthor-brief/</code></td>
 <td>为合作者生成交接简报，包括 git 差异、逐产物状态、未决问题、本地复现和受限数据步骤（v2.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/triage-inbox</code></td>
 <td><code>.codebuddy/skills/triage-inbox/</code></td>
 <td>通过 Gmail/Calendar MCP 分诊学术邮件与日程，生成按优先级排序的摘要并追踪审稿义务；只执行经人工确认的动作（v2.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/issues</code></td>
 <td><code>.codebuddy/skills/issues/</code></td>
 <td>将审查发现登记为 GitHub issue，与开启和已关闭的 issue 去重；列出仍开启的 issue，关闭时附上「试过什么、怎么修的」评论；未经你同意不发布任何内容（v2.6）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/syllabus</code></td>
 <td><code>.codebuddy/skills/syllabus/</code></td>
 <td>根据主题和阅读清单创建课程大纲，包括周次安排、目标、考核与评分细则，以及逐周 <code>/create-lecture</code> 工作清单（v2.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/teach-from-paper</code></td>
 <td><code>.codebuddy/skills/teach-from-paper/</code></td>
 <td>将论文转化为讲义提纲、可讲授的结果、幻灯片骨架（→ <code>/create-lecture</code>）、讨论题和习题要点（v2.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/respond-to-eval</code></td>
 <td><code>.codebuddy/skills/respond-to-eval/</code></td>
 <td>将学生课程评教转化为分类的教学改进方案：保留、改变、调查或超范围（v2.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/scaffold-exercises</code></td>
 <td><code>.codebuddy/skills/scaffold-exercises/</code></td>
 <td>搭建分级习题集，涵盖分析题、实证题和编程题并附详解；学生版不含答案，答案另行保存（v2.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/new-skill</code></td>
 <td><code>.codebuddy/skills/new-skill/</code></td>
 <td>按访谈 → 写出 <code>SKILL.md</code> → 运行完整性检查的顺序创建合规技能；README 行、计数、指南和最终门禁另行验收（v2.0）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/diagnose</code></td>
 <td><code>.codebuddy/skills/diagnose/</code></td>
 <td>定位错误或失败实证结果的根因：复现 → 最小化 → 提出假设 → 插桩（二分）→ 修复；<code>--no-fix</code> 只定位，不作修改（v2.0）</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>/submission-disclosures</code></td>
 <td><code>.codebuddy/skills/submission-disclosures/</code></td>
 <td>生成投稿声明块，包括符合期刊政策的 AI 使用声明、CRediT 角色、利益冲突和数据可得性声明（v2.1）</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>/hello</code></td>
 <td><code>.codebuddy/skills/hello/</code></td>
 <td><strong>Harness 自检</strong>技能：写出固定标记文件，由调用方核验技能发现、显式调用、参数与工作目录；不承担科研职责</td>
@@ -8200,7 +8216,7 @@ research_spec_&lt;topic&gt;.md  ──────→  YYYY-MM-DD_&lt;slug&gt;.m
 <h3 data-number="9.5.8" class="anchored" data-anchor-id="计划存到了全局目录不在项目里"><span class="header-section-number">9.5.8</span> 计划存到了全局目录，不在项目里</h3>
 <p><strong>症状：</strong> 计划写入 <code>~/.workbuddy/plans/</code>，而不是 <code>quality_reports/plans/</code>。</p>
 <p><strong>这不是故障，而是本平台的固定行为。</strong> 引擎不识别 <code>plansDirectory</code>。2026-10-30 核查时，客户端引擎中该键的命中数为零，因此在项目中设置它不会产生任何效果，计划总会写入全局目录。若要把某份计划保存到仓库，请手动复制：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ~/.workbuddy/plans/<span class="op">&lt;</span>name<span class="op">&gt;</span>.md quality_reports/plans/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ~/.workbuddy/plans/<span class="op">&lt;</span>name<span class="op">&gt;</span>.md quality_reports/plans/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>复制后的文件<strong>不会</strong>被提交，因为计划属于本地工作记录，模板的 <code>.gitignore</code> 已排除 <code>quality_reports/plans/*</code>。如果需要将某份计划纳入版本控制，请使用 <code>git add -f</code>，或从你 fork 的 <code>.gitignore</code> 中删除对应行。</p>
 <hr>
 </section>

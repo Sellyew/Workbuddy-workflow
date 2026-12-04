@@ -46,6 +46,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash", "Agent", "Task", "Skill
 - **概述／论文引文**：标题、作者和一句话摘要。
 - **数据可得性声明**：逐个数据集说明 public / restricted / proprietary，以及是否在包内重新分发。这是 DCAS 中最常被拒的字段，必须写清楚。
 - **数据集清单**：每个文件一行，表头为 `filename | description | source (URL/citation) | access (public / DUA / purchase) | license | provided in package? (Y/N)`。
+- **机器生成文件清单**：在存放数据的授权机器上运行 `python scripts/data-inventory.py <paths> --format md`，用路径、大小、哈希、格式和行数辅助核对清单。CSV/TSV 只有确认首行确为表头时才加 `--header`；行数可能造成披露时加 `--no-counts`。工具不打印单元格值，但文件名、哈希、行数和列名仍属于数据派生信息，受限数据的**整份输出**必须按协议审查后才能离开本机或发送给模型。
 - **计算需求**：操作系统、软件及版本（R / Stata / Python）、关键包、大致运行时长、内存，以及是否需要 HPC／集群。
 - **逐步运行说明**：先给出调用总控脚本的一条命令，再列出预期产出。
 - **表／图 → 脚本:行映射**：每个展品一行，字段为 `Exhibit | Program | Line | Output file`。有护照时从护照读取；否则在稿件中搜索 `\input{}` / `\includegraphics{}`，逐项追踪生成它的脚本。这张映射是复现者的操作依据，也是复现包的核心。

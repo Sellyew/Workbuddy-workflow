@@ -642,6 +642,26 @@ class CompactionUtf8(_Tmp):
         self.assertIn("keep the 37-cluster wild bootstrap", saved["decisions"])
 
 
+    def test_decision_marker_keeps_only_the_decisions_emphasis(self):
+        cases = [
+            ("**Decision:** choose the fixed effect specification", "choose the fixed effect specification"),
+            ("**Decision: choose the fixed effect specification**", "choose the fixed effect specification"),
+            ("Decision:**choose the fixed effect specification**", "**choose the fixed effect specification**"),
+            ("**Decision:** **choose the fixed effect specification**", "**choose the fixed effect specification**"),
+        ]
+        for i, (line, expected) in enumerate(cases):
+            with self.subTest(i=i):
+                proj = self.path(f"marker{i}")
+                self.write(f"marker{i}/quality_reports/session_logs/2026-11-07_log.md", line + "\n")
+                env = clean_env(self.home, CLAUDE_PROJECT_DIR=proj)
+                fire("pre-compact.py", {"trigger": "auto"}, env)
+                h = hashlib.md5(proj.encode()).hexdigest()[:8]
+                state = os.path.join(self.home, ".workbuddy", "sessions", h, "pre-compact-state.json")
+                with open(state, encoding="utf-8") as f:
+                    saved = json.load(f)
+                self.assertEqual(saved["decisions"], [expected])
+
+
 class HookRunnerDispatch(_Tmp):
     """hook-runner-python-only: the runner could execute a Python hook and nothing else.
 

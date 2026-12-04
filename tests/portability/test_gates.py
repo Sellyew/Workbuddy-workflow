@@ -19,6 +19,7 @@ runner, scripts/portability-tests.py, clears those variables before any case run
 """
 import hashlib
 import importlib.util
+import io
 import json
 import glob
 import os
@@ -29,6 +30,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import _winsim
 
@@ -1368,6 +1370,29 @@ class RFoundsBeyondPath(unittest.TestCase):
                  cwd=ROOT, timeout=180)
         self.assertIn("NOT on PATH", r[1])
         self.assertNotIn("R not found (optional)", r[1])
+
+
+class SyncCheckTests(unittest.TestCase):
+    def test_unrelated_history_is_not_called_a_fast_forward(self):
+        """无共同祖先时，rev-list 的大计数不能被误报成可快进；测试不依赖真实 upstream。"""
+        mod = _load("sync-check.py")
+        def fake_git(*args, check=False):
+            responses = {
+                ("rev-parse", "--git-dir"): (0, ".git\n"),
+                ("remote",): (0, "upstream\n"),
+                ("rev-parse", "--verify", "upstream/main"): (0, "abc123\n"),
+                ("merge-base", "HEAD", "upstream/main"): (1, ""),
+            }
+            rc, out = responses[args]
+            return subprocess.CompletedProcess(["git", *args], rc, out, "")
+        with mock.patch.object(sys, "argv", ["sync-check.py", "--no-fetch"]), \
+             mock.patch.object(mod, "git", side_effect=fake_git), \
+             mock.patch("sys.stdout", new_callable=io.StringIO) as output:
+            rc = mod.main()
+        self.assertEqual(rc, 1)
+        self.assertIn("没有共同祖先", output.getvalue())
+        self.assertIn("不能判断快进", output.getvalue())
+        self.assertNotIn("可以快进", output.getvalue())
 
 
 if __name__ == "__main__":

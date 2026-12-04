@@ -170,67 +170,67 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Edit", "Bash", "Agent", "Task"
 ## 输出格式
 
 ```markdown
-# Manuscript Review: [Paper Title]
+# 稿件评审：[论文标题]
 
-**Date:** [YYYY-MM-DD]
-**Reviewer:** review-paper skill
-**File:** [path to manuscript]
+**日期：** [YYYY-MM-DD]
+**评审者：** review-paper 技能
+**文件：** [稿件路径]
 
-## Summary Assessment
+## 总体评价
 
-**Overall recommendation:** [Strong Accept / Accept / Revise & Resubmit / Reject]
+**总体建议：** [Strong Accept / Accept / Revise & Resubmit / Reject]
 
-[2-3 paragraph summary: main contribution, strengths, and key concerns]
+[用 2–3 段概述主要贡献、优点和关键关切]
 
-## Strengths
+## 优点
 
-1. [Strength 1]
-2. [Strength 2]
-3. [Strength 3]
+1. [优点 1]
+2. [优点 2]
+3. [优点 3]
 
-## Major Concerns
+## 主要关切
 
-### MC1: [Title]
-- **Dimension:** [Identification / Econometrics / Argument / Literature / Writing / Presentation]
-- **Issue:** [Specific description]
-- **Suggestion:** [How to address it]
-- **Location:** [Section/page/table if applicable]
+### MC1：[标题]
+- **维度：** [识别 / 计量 / 论证 / 文献 / 写作 / 呈现]
+- **问题：** [具体说明]
+- **建议：** [如何处理]
+- **位置：** [相关章节、页码或表格]
 
-[Repeat for each major concern]
+[逐条列出主要关切]
 
-## Minor Concerns
+## 次要关切
 
-### mc1: [Title]
-- **Issue:** [Description]
-- **Suggestion:** [Fix]
+### mc1：[标题]
+- **问题：** [具体说明]
+- **建议：** [修改办法]
 
-[Repeat]
+[逐条列出]
 
-## Referee Objections
+## 审稿人反对意见
 
-These are the tough questions a top referee would likely raise:
+以下是顶级期刊审稿人可能提出的尖锐问题：
 
-### RO1: [Question]
-**Why it matters:** [Why this could be fatal]
-**How to address it:** [Suggested response or additional analysis]
+### RO1：[问题]
+**为何重要：** [说明为何可能致命]
+**如何处理：** [建议的回应或补充分析]
 
-[Repeat for 3-5 objections]
+[共列出 3–5 条反对意见]
 
-## Specific Comments
+## 具体意见
 
-[Line-by-line or section-by-section comments, if any]
+[按需逐行或逐节提出意见]
 
-## Summary Statistics
+## 评分汇总
 
-| Dimension | Rating (1-5) |
+| 维度 | 评分（1–5） |
 |-----------|-------------|
-| Argument Structure | [N] |
-| Identification | [N] |
-| Econometrics | [N] |
-| Literature | [N] |
-| Writing | [N] |
-| Presentation | [N] |
-| **Overall** | **[N]** |
+| 论证结构 | [N] |
+| 识别策略 | [N] |
+| 计量设定 | [N] |
+| 文献定位 | [N] |
+| 写作质量 | [N] |
+| 呈现 | [N] |
+| **总体** | **[N]** |
 ```
 
 ---
@@ -263,15 +263,14 @@ Phase 0: Pre-flight
 Phase 1: Critic audit (round N=1,2,3,...)
   │
   ├─ Run the default review above, producing a round-N report
-  ├─ If the report has ZERO Major Concerns and ZERO Referee Objections
-  │  rated "fatal":
+  ├─ 如果报告没有主要关切，也没有评为 "fatal" 的审稿人反对意见：
   │     → VERDICT = APPROVED. Stop the loop. Write final summary.
   │  Else: continue.
   │
 Phase 2: Fixer
   │
-  ├─ For each Major Concern in the round-N report, produce a concrete
-  │  proposed edit (diff or new text block).
+  ├─ 针对第 N 轮报告中的每条主要关切，提出具体的修改方案
+  │  （diff 或新文本块）。
   ├─ Present proposed edits to the user grouped by severity (Critical →
   │  Major → Minor). Ask for approval: "apply all", "apply critical+major
   │  only", "review each", or "abort".
@@ -292,7 +291,7 @@ Phase 3: Re-audit
 
 采用与 `/qa-quarto` 相同的**空轮收敛（loop-until-dry）**原语，见 [`orchestrator-protocol.md`](../../rules/orchestrator-protocol.md)。批评者按共享 schema（[`orchestration-schemas.md`](../../references/orchestration-schemas.md)）返回 `FINDING`。循环在**连续 2 个空轮后收敛**，而不是停在固定轮数。**同一轮内**按 `id = sha1(file:line:locus)` 精确去重；**跨轮**则按 `file + locus` 判断是否为同一关切，因为修复会改变行号，不能用含 `line` 的 id 跨轮去重。空轮指按 `file + locus` 判定新增 0 条 CRITICAL/MAJOR 关切的轮次。
 
-- **收敛：** 某一轮没有 Major Concerns，也没有致命 Referee Objections，即为 APPROVED。
+- **收敛：** 某一轮没有主要关切，也没有致命的审稿人反对意见，即为 APPROVED。
 - **兜底上限：** 不收敛时最多运行 5 轮；第 5 轮后停止并列出剩余关切。
 - **两振出局：** 如果同一 `file + locus` 的关切同时出现在第 N 轮和第 N+2 轮，标为「作者分歧」并交给用户决定：附理由维持原样，或再修一次。见 [`summary-parity.md`](../../rules/summary-parity.md)。
 - **预算逃生：** 累计 token 成本超过花费上限时，默认约 500k，先警告，再由用户决定是否限制后续轮次。这里限制的是花费，不是上下文窗口，因为每次重审都使用独立上下文。
@@ -301,7 +300,7 @@ Phase 3: Re-audit
 
 | 条件 | 动作 |
 |---|---|
-| 零 Major Concerns、零致命 Referee Objections | APPROVED —— 输出最终汇总 |
+| 零主要关切、零致命审稿人反对意见 | APPROVED —— 输出最终汇总 |
 | 达到 5 轮上限 | HALTED —— 列出剩余关切，由用户决定 |
 | 某一轮用户批准的修改数为零 | HALTED —— 用户表示「我不同意这份评审」 |
 | 应用修改后编译失败 | ROLLED BACK 到第 N 轮之前的快照，报告编译错误，由用户决定 |
@@ -311,28 +310,28 @@ Phase 3: Re-audit
 循环结束后，写入 `quality_reports/paper_review_[sanitized_name]_FINAL.md`：
 
 ```markdown
-# Final Review: [Paper Title]
+# 最终评审：[论文标题]
 
-**Rounds:** N
-**Verdict:** APPROVED | HALTED (max rounds) | HALTED (user override) | ROLLED BACK
-**Token cost estimate:** ~XXk
+**轮数：** N
+**裁定：** APPROVED | HALTED (max rounds) | HALTED (user override) | ROLLED BACK
+**Token 成本估计：** ~XXk
 
-## Round Summary
-| Round | Major Concerns | Fatal Objections | Status |
+## 各轮汇总
+| 轮次 | 主要关切 | 致命反对意见 | 状态 |
 |---|---|---|---|
-| 1 | 7 | 2 | Fixed 5, deferred 2 |
+| 1 | 7 | 2 | 已修复 5 条，暂缓 2 条 |
 | 2 | 3 | 1 | ...              |
 | ... | ... | ... | ...         |
 | N | 0 | 0 | APPROVED        |
 
-## Changes Applied
-[link to git diff between the pre-round-1 snapshot and HEAD]
+## 已应用的修改
+[第一轮前快照与 HEAD 之间的 git diff 链接]
 
-## Remaining Concerns (if HALTED)
-[list with severity + rationale]
+## 剩余关切（若 HALTED）
+[逐条列出严重度与理由]
 
-## Next Steps
-[recommended action: submit / one more pass / substantial revision]
+## 下一步
+[建议行动：投稿 / 再评审一轮 / 大幅修改]
 ```
 
 ### 何时不要用对抗模式
@@ -362,14 +361,14 @@ Phase 3: Re-audit
 **开始前报告（Phase 1 之前必须给出）。** 该报告给出 [`orchestrator-protocol.md`](../../rules/orchestrator-protocol.md) 中的 `RUN_CONFIG`。启动独立编辑和审稿 Agent 前，必须确定所有交互式选择，包括期刊、取向、痛点预算、审稿人数 N、跨产物/新意开关和轮次，因为独立子代理无法中途暂停提问。打印报告供用户核对；任何必填项未定，例如未知期刊或缺失脚本，都必须在此停止，不能运行到一半才停：
 
 ```markdown
-## Pre-Flight Report — /review-paper --peer
+## 开始前检查 — /review-paper --peer
 
-**Manuscript:** [path] — [page count, last modified]
-**Target journal:** [JOURNAL_SHORT] → [full name from `.codebuddy/references/journal-profiles.md`]
-**Journal profile loaded:** [yes/no; resolved from `.codebuddy/references/journal-profiles.md`; key adjustments: e.g., "Identification 35 → 40"]
-**Cross-artifact scripts found:** [list referenced .R / .py / .do files]
-**Reproducibility status:** [PASS / FAIL from Phase 0] — [N of M claims within tolerance]
-**Round:** [fresh / r2 / r3 / stress]
+**稿件：** [路径] — [页数，最后修改时间]
+**目标期刊：** [JOURNAL_SHORT] → [`.codebuddy/references/journal-profiles.md` 中的完整名称]
+**期刊画像加载情况：** [yes/no；从 `.codebuddy/references/journal-profiles.md` 解析；关键调整示例：“识别 35 → 40”]
+**发现的跨产物脚本：** [列出引用的 .R / .py / .do 文件]
+**可复现性状态：** [Phase 0 的 PASS / FAIL] — [M 条论断中有 N 条在容差内]
+**轮次：** [fresh / r2 / r3 / stress]
 ```
 
 如果稿件路径不存在、目标期刊不在 `.codebuddy/references/journal-profiles.md` 中，或有跨产物脚本缺失，停下并报告问题，不要继续。

@@ -22,7 +22,9 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash"]
    - 如果脚本以 2 退出，通常表示缺少 Playwright。脚本会打印一次性的 venv 安装命令和需要设置的 `SLIDE_QA_PYTHON` 行。如实说明这一情况，改为阅读内容密集页的渲染 HTML 和用户提供的截图，并明确指出哪些页面需要用户亲眼检查。
 
 3. **对 Beamer（.tex）文件：**
-   - 按 `/compile-latex` 编译，在日志中检查 overfull hbox 警告，并用 Read 查看 PDF 中带图或内容密集的页面。
+   - 按 `/compile-latex` 编译，确认生成了与当前源文件对应的新 PDF。
+   - 运行 `python scripts/beamer-qa.py Slides/<deck>.pdf`。脚本逐页生成截图，把 PDF 页映射到 Beamer frame 与 overlay，并汇总错误、overfull、缺字和未定义引用；页脚带检测只有在主题边界明确时才通过 `--band-mm` 启用，不能照搬其他主题的数值。
+   - 读取报告并查看被标记页、带图页和内容密集页的截图。退出码 1 表示发现日志错误或选定警告，退出码 2 表示 PDF 或 poppler 等运行条件缺失；两者都不能报告为通过。
 
 4. **逐页审计，仅限实际视觉问题：**
 

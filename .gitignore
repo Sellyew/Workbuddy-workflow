@@ -138,3 +138,5 @@ Quarto/*_files/
 # citation/link gates trip on text that is wrong on purpose.
 quality_reports/acceptance/
 quality_reports/paper_review_*
+# 中文真实使用模拟、合成数据和盲读报告仅作本机验收，不作为项目产物分发。
+quality_reports/chinese_readability/

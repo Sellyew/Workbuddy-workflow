@@ -47,22 +47,22 @@ disable-model-invocation: true
 必须包含以下开始前报告块：
 
 ```markdown
-## Pre-Flight Report
+## 开始前报告
 
-**Sources read:**
-- [source 1]: [one-line takeaway — what notation, what result, what diagram]
-- [source 2]: ...
+**已读来源：**
+- [来源 1]：[一句话要点——用了什么记号、什么结果、什么图]
+- [来源 2]：……
 
-**Notation registry check:**
-- New symbols this lecture will introduce: [list]
-- Symbols reused from prior lectures: [list, with the lecture each was introduced in]
-- Conflicts detected: [none / specific clashes]
+**记号登记表检查：**
+- 本讲将引入的新符号：[列表]
+- 沿用往期讲义的符号：[列表，并注明各符号首次出现的讲次]
+- 发现的冲突：[无 / 具体冲突]
 
-**Narrative position:** [Where does this lecture sit in the course arc? What did the previous lecture end on? What does the next lecture need you to set up?]
+**叙事位置：** [本讲在课程叙事弧中的什么位置？上一讲以什么内容结束？下一讲需要本讲铺垫什么？]
 
-**Pedagogical goal:** [one sentence]
+**教学目标：** [一句话]
 
-**Running application:** [which real-world example threads through this deck]
+**贯穿应用：** [哪个现实案例贯穿本讲]
 ```
 
 说明教学目标，取得用户确认后再继续。
@@ -118,17 +118,29 @@ disable-model-invocation: true
 ## 创建后检查清单
 
 ```
-[ ] Lecture compiles without errors
-[ ] No overfull hbox > 10pt
-[ ] All citations resolve
-[ ] Every definition has motivation + worked example
-[ ] Max 2 colored boxes per slide
-[ ] 2-3 Socratic questions embedded
-[ ] Transition slides between sections
-[ ] At least 1 running application threaded throughout
-[ ] New notation added to knowledge base
-[ ] Session log updated
-[ ] Devil's Advocate run
+[ ] 讲义编译无错误
+[ ] 无超过 10pt 的版面溢出警告（overfull hbox）
+[ ] 所有引文均可解析
+[ ] 每个定义都有动机说明和算例
+[ ] 每页最多 2 个彩色框
+[ ] 嵌入 2-3 个苏格拉底式问题
+[ ] 各节之间有过渡页
+[ ] 至少 1 个贯穿全讲的应用
+[ ] 新记号已加入知识库
+[ ] 会话日志已更新
+[ ] 已运行对抗式审读（Devil's Advocate）
+```
+
+## 交付报告
+
+每批交付先用以下三项说明进展，再补充必要细节：
+
+```markdown
+## 交付报告
+
+**做了什么：** [本批完成的内容]
+**结果如何：** [生成文件、验证结果与未解决问题]
+**下一步：** [需要用户确认的事项或下一批工作]
 ```
 
 ## 交叉引用

@@ -33,14 +33,22 @@ python scripts/quality_score.py <changed-file-paths>
 
 ### Step 0b：一致性门禁（提交前）
 
-**无条件运行完整门禁总检。** 全部 12 个门禁包括：surface-sync 校验的 `本模板 19 个代理、63 个技能、37 条规则、11 个钩子` 等计数断言和带标记表格、技能完整性、模型时效、链接、规范一致性、陈旧内容、仓库卫生、派生计数、台账覆盖、钩子回归集、可移植性回归集、幻灯片内容不变量：
+**每次提交都必须经过完整门禁，但不必在本技能和 git hook 中重复运行。** 全部 12 个门禁包括：surface-sync 校验的 `本模板 19 个代理、64 个技能、37 条规则、11 个钩子` 等计数断言和带标记表格、技能完整性、模型时效、链接、规范一致性、陈旧内容、仓库卫生、派生计数、台账覆盖、钩子回归集、可移植性回归集、幻灯片内容不变量。
+
+只有同时满足以下三条，才可跳过本技能内的重复运行，并明确说明提交时将由 `.githooks/pre-commit` 执行同一门禁：
+
+1. `git config --get core.hooksPath` 输出 `.githooks`；
+2. `.githooks/pre-commit` 存在，并且 POSIX 上 `test -x` 成功；Windows 上不能仅凭 `test -x` 推断 Git 会执行它，因此不得据此跳过；
+3. `git status --porcelain -- .githooks` 为空。钩子本身被修改时，必须重新运行，不能把旧钩子的行为当成新钩子的证据。
+
+否则运行：
 
 ```bash
-./scripts/backtest.sh
+python scripts/backtest.py
 ```
 
 - **Exit 0：** 全部门禁通过，继续。
-- **Nonzero：** 至少一个门禁失败，打印输出并停下。修复后重跑。即使用户说了 "commit anyway"，也不能越过失败门禁；失败意味着下一个读者会继承漂移，而小规模计数漂移已多次让后续 PR 付出代价。
+- **Nonzero：** 至少一个门禁失败，打印输出并停下。修复后重跑。即使用户说了 "commit anyway"，也不能越过失败门禁；钩子拒绝提交同样按失败处理，绝不能使用 `--no-verify`。
 
 ### Step 0c：护照检查（提交前）
 
@@ -91,19 +99,21 @@ EOF
 
 没有 `--pr`，用户也没有要求拉取请求时，跳过此步。提交只留在本地，并在报告中明确说明。
 
+先用 `git remote get-url origin` 确认目标仓库，并把 `HOST/OWNER/NAME` 显式传给 `gh pr create --repo`，避免在 fork 或 Enterprise 环境中把 PR 开到上游。无法识别目标仓库时停止，不让 `gh` 自行猜测。
+
 ```bash
 git push -u origin <branch-name>
-gh pr create --title "<short title>" --body "$(cat <<'EOF'
-## Summary
-<1-3 bullet points>
+gh pr create --repo "<HOST/OWNER/NAME>" --title "<简短标题>" --body "$(cat <<'EOF'
+## 摘要
+<1-3 条要点>
 
-## Changed defaults
-<"None", or each default a forker will notice changing: a setting, a threshold, a hook that now fires, a path that moved>
+## 默认设置变更
+<"无"，或逐项列出采用者会注意到的默认变化：设置、阈值、开始触发的钩子、移动的路径>
 
-## Test plan
-<checklist>
+## 验证计划
+<核验清单>
 
-🤖 Generated with WorkBuddy
+🤖 由 WorkBuddy 生成
 EOF
 )"
 ```

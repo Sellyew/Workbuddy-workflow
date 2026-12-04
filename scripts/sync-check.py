@@ -25,6 +25,12 @@ import os
 import subprocess
 import sys
 
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UPSTREAM_REF = "upstream/main"
 
@@ -156,6 +162,16 @@ def main():
     if git("rev-parse", "--verify", UPSTREAM_REF).returncode != 0:
         print(f"sync-check: 找不到 {UPSTREAM_REF}", file=sys.stderr)
         return 2
+
+    # 历史改写、独立快照或两个不同仓库会让 HEAD 与 upstream 没有共同祖先。
+    # 此时三点 diff 和 rev-list 计数仍能打印，但“没有冲突/可以快进”是假结论：
+    # Git 会拒绝无关联历史的合并，rev-list 也只会把两边几乎全部历史都列出来。
+    base = git("merge-base", "HEAD", UPSTREAM_REF)
+    if base.returncode != 0 or not base.stdout.strip():
+        print("\n同步状态：HEAD 与上游没有共同祖先，不能判断快进，也不能按提交计数估算更新量。")
+        print("请按文件内容选择上游改进并人工适配；不要直接 git merge、git pull 或整仓覆盖。")
+        print(f"对照差异可用：git diff HEAD {UPSTREAM_REF} -- <path>")
+        return 1
 
     ahead = git("rev-list", "--count", f"HEAD..{UPSTREAM_REF}").stdout.strip()
     behind = git("rev-list", "--count", f"{UPSTREAM_REF}..HEAD").stdout.strip()

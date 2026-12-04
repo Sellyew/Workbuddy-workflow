@@ -34,21 +34,21 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Edit", "Bash", "Agent", "Task"
 在给用户的回复中输出以下块，位置必须在 Phase 1 之前：
 
 ```markdown
-## Pre-Flight Report
+## 开始前检查报告
 
-**Dataset:** [path]
-- Variables found: [list from head()/names()]
-- Rows: [count]
-- Key types: [e.g., "outcome=numeric, treatment=binary, state=factor"]
-- Missing-data summary: [% missing per key var]
+**数据集：** [路径]
+- 找到的变量：[由 head()/names() 得到的列表]
+- 行数：[数量]
+- 关键变量类型：[例如「结果变量=数值型，处理变量=二分型，州=因子型」]
+- 缺失数据摘要：[各关键变量的缺失百分比]
 
-**Project conventions read:**
-- `.codebuddy/rules/r-code-conventions.md` — [one-line summary of most relevant rule]
-- `.codebuddy/rules/content-invariants.md` — [INV-9, INV-10, INV-11, INV-12 applicable]
+**已读项目约定：**
+- `.codebuddy/rules/r-code-conventions.md` — [最相关规则的一句话摘要]
+- `.codebuddy/rules/content-invariants.md` — [适用的 INV-9、INV-10、INV-11、INV-12]
 
-**Task interpretation:** [one sentence restating what the user asked for]
+**任务理解：** [用一句话复述用户要求]
 
-**Plan:** [3-5 bullet outline of the R script structure]
+**计划：** [R 脚本结构的 3-5 点提纲]
 ```
 
 如果任何输入无法读取，例如文件缺失或格式不可读，先停下来询问用户，不要继续。
@@ -74,9 +74,9 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Edit", "Bash", "Agent", "Task"
 
 ### Phase 3：主分析
 
-主分析必须遵循研究设计、带日期的现行 owner 签核和已批准实现。估计器、标准误与聚类方式、控制变量集合与设定顺序、效应量及报告方式均来自这些材料，本技能不自行选择或推荐。
+主分析必须遵循研究设计、带日期的现行研究负责人签核和经批准的统计方法实现方案。估计器、标准误与聚类方式、控制变量集合与设定顺序、效应量及报告方式均来自这些材料，本技能不自行选择或推荐。
 
-开始每项估计前，记录研究设计出处、签核日期与已批准实现。任一依据缺失时，留下 `CLARIFY: [缺失的研究设计、现行签核或已批准实现]`，暂停相应估计并向用户澄清；不得用默认估计器、聚类方式或控制变量顺序补齐。其他不依赖该决定的已批准步骤仍可继续。
+开始每项估计前，记录研究设计出处、签核日期与经批准的统计方法实现方案。任一依据缺失时，留下 `CLARIFY: [缺失的研究设计、现行签核或经批准的统计方法实现方案]`，暂停相应估计并向用户澄清；不得用默认估计器、聚类方式或控制变量顺序补齐。其他不依赖该决定的已批准步骤仍可继续。
 
 #### 设定台账——每一次估计，无论保留与否
 
@@ -109,7 +109,7 @@ EOF
 **表格：**
 
 - 回归表用 `modelsummary`（首选）或 `stargazer`
-- 表格内容、效应量以及标准误、区间、显著性等报告方式，均由研究设计、带日期的现行 owner 签核和已批准实现决定；不得自行添加显著性星号
+- 表格内容、效应量以及标准误、区间、显著性等报告方式，均由研究设计、带日期的现行研究负责人签核和经批准的统计方法实现方案决定；不得自行添加显著性星号
 - 导出 `.tex` 供 LaTeX 引用，同时导出 `.html` 便于快速查看
 
 **图形：**
@@ -152,7 +152,7 @@ Delegate to the r-reviewer agent:
 # 0. Setup ----
 library(tidyverse)
 library(modelsummary)
-# [仅加载研究设计、现行签核和已批准实现要求的其他包]
+# [仅加载研究设计、现行签核和经批准的统计方法实现方案要求的其他包]
 
 set.seed(20260415)  # YYYYMMDD per r-code-conventions.md (INV-9)
 

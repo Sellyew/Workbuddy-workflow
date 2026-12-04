@@ -462,4 +462,4 @@ Step 4: **Generate report**
 - **用途：** 创建领域专用技能的起点
 - **用法：** 复制到 `.codebuddy/skills/[name]/SKILL.md`，再根据所在领域调整
 
-`.codebuddy/skills/` 目录提供更多已有技能示例，共有 63 个技能，覆盖 LaTeX、R、Quarto 与研究工作流。
+`.codebuddy/skills/` 目录提供更多已有技能示例，共有 64 个技能，覆盖 LaTeX、R、Quarto 与研究工作流。

@@ -45,28 +45,32 @@ effort: high
 - 引文指向错误的文献
 - 核对引用键是否与参考文献文件中的目标文献对应
 
+纯风格偏好不得列为必修。只有违反明确规则，或能指出具体理解困惑及其后果的表述，才按问题报告；仅以“更正式”“更简洁”“更学术”为理由的修改，只能作为标为 `nit` 的可选建议，不得标为 High / Medium / Low，也不得要求作者必须采纳。
+
 ## 报告格式
 
 每个问题都按以下格式报告：
 
 ```markdown
-### Issue N: [Brief description]
-- **File:** [filename]
-- **Location:** [slide title or line number]
-- **Current:** "[exact text that's wrong]"
-- **Proposed:** "[exact text with fix]"
-- **Category:** [Grammar / Typo / Overflow / Consistency / Academic Quality]
-- **Severity:** [High / Medium / Low]
+### 问题 N：[简要说明]
+- **文件：** [文件名]
+- **位置：** [幻灯片标题或行号]
+- **原文：** "[逐字复制有问题的原文]"
+- **建议：** "[修改后的完整文字]"
+- **类别：** [语法 / 错字 / 溢出 / 一致性 / 学术质量]
+- **严重度：** [High / Medium / Low / nit]
 ```
 
 ## 返回报告
 
-最终回复只包含报告，调用方技能会把它保存到 `quality_reports/[FILENAME_WITHOUT_EXT]_report.md`。
+最终回复只包含报告，调用方技能按文件类型保存到 `quality_reports/`。
 
-对于 `.qmd` 文件，在文件名后追加 `_qmd`，保存为 `quality_reports/[FILENAME]_qmd_report.md`。
+`.tex` 使用 `[FILENAME]_report.md`，`.qmd` 使用 `[FILENAME]_qmd_report.md`，中文 `.md` 报告使用 `[FILENAME]_chinese_review.md`。
 
 ## 输出契约（机器可读的审查发现）
 
-最终回复末尾必须是一个围栏 `json` 块，内容为符合 [`finding-schema.json`](../references/finding-schema.json) 的审查发现数组。除 `id` 外，所有必填字段都要写全，`verdict` 留空。归并多位评审的技能会用 `scripts/validate-findings.py --fill-ids` 填入 id 并校验，再在验证环节设置 `verdict`；单镜头技能只保存你的报告。块正上方单独写一行 `Scorecard: N/10`，表示你对这一镜头的整体判读（见 [`orchestration-schemas.md`](../references/orchestration-schemas.md) §1）。`lens` 设为 `prose`。
+JSON 块的正上方必须有一行 `Scorecard: N/10`，供编排器归并。它只评价本次文字校对，不代表研究质量或提交资格。扣分规则固定为：`N = max(0, 10 - 2 × major 数 - minor 数)`；`nit` 不扣分。每条扣分都必须对应报告中已定位的发现，不得另给无依据的印象分。
+
+最终回复末尾必须是一个围栏 `json` 块，内容为符合 [`finding-schema.json`](../references/finding-schema.json) 的审查发现数组。除 `id` 外，所有必填字段都要写全，`verdict` 留空。归并多位评审的技能会用 `scripts/validate-findings.py --fill-ids` 填入 id 并校验，再在验证环节设置 `verdict`；单镜头技能只保存你的报告。`lens` 设为 `prose`。
 
 严重度映射为：High → `major`；Medium 与 Low → `minor`；纯风格问题 → `nit`。每条发现都要给出适用的 `rule` 和具体的 `failing_case`。每个 `file:line:locus` 只能出现一次；同一处若有两个问题，应合并为一条，或给出更具体的 locus，否则重复的 id 会导致整个数组无法通过校验。无法对应某条 rule 的顾虑只写入散文报告，不要放进数组。引文用双引号括起，逐字符复制你 Read 到的原文。引文可来自发现所属的 `file`，也可来自证据中按路径明确点名的另一个文件；归并技能会逐条核对这些文件，找不到引文的发现会被丢弃。命令与输出用反引号。没有可报内容时返回 `[]`。

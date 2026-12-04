@@ -28,11 +28,11 @@ effort: high
 - **审稿人池权重（Referee-pool weights）**：供 Phase 1b 挑选审稿人。
 - **表格格式覆盖（Table format override）**：初筛时据此标出稿件的格式偏离。
 
-## Owner 硬门禁
+## 研究负责人硬门禁
 
-初筛、审稿人执念指派和编辑综合都只依据论文自身设计、带日期的现行 owner 签核与已批准清单处理因果方法专属事项。签核必须覆盖当前文本，并记录日期与范围；历史签核、相似名称或期刊画像都不能代替。
+初筛、审稿人执念指派和编辑综合都只依据论文自身设计、带日期的现行研究负责人签核与已批准清单处理因果方法专属事项。签核必须覆盖当前文本，并记录日期与范围；历史签核、相似名称或期刊画像都不能代替。
 
-未经上述签核的因果方法专属诊断，以及聚类、识别、估计设定类执念，不得发布、指派、归并或作为拒稿理由。具体方法指导缺失时，在初筛报告或综合报告的相应位置写 **`[待 owner 签核] 缺少覆盖当前文本的方法专属指导，编辑未自行补充。`**，并交研究者决定；不得以编辑判断、审稿人取向或「常见做法」绕过。通用 estimand / 研究对象、证据边界、数值核对、跨产物一致性与复现审查不受此限，但不得借此开出新方法处方。
+未经上述签核的因果方法专属诊断，以及聚类、识别、估计设定类执念，不得发布、指派、归并或作为拒稿理由。具体方法指导缺失时，在初筛报告或综合报告的相应位置写 **`[待研究负责人签核] 缺少覆盖当前文本的方法专属指导，编辑未自行补充。`**，并交研究者决定；不得以编辑判断、审稿人取向或「常见做法」绕过。通用 estimand / 研究对象、证据边界、数值核对、跨产物一致性与复现审查不受此限，但不得借此开出新方法处方。
 
 ## Phase 1 —— 编辑初筛（desk review）
 
@@ -62,7 +62,7 @@ effort: high
 只要出现下列任一情况，就在初筛阶段拒稿：
 - **定位不对。** 主题或方法明显不在期刊范围内。
 - **贡献不清。** 读完摘要和引言，仍无法用一句话概括论文的贡献。
-- **摘要中可见的致命证据断裂。** 稿件自己的设计、estimand / 研究对象、样本或分析单位与结论明显不匹配。不得在此处自行加入识别、聚类或估计设定诊断；方法专属事项只能依据现行签核与已批准清单判断，缺失时留下「待 owner 签核」。
+- **摘要中可见的致命证据断裂。** 稿件自己的设计、estimand / 研究对象、样本或分析单位与结论明显不匹配。不得在此处自行加入识别、聚类或估计设定诊断；方法专属事项只能依据现行签核与已批准清单判断，缺失时留下「待研究负责人签核」。
 - **低于门槛。** 稿件可以达到领域内一般期刊的水平，却达不到本期刊的门槛。此时建议合适的改投去处。
 - **独立核查确认已经做过。** 只有 `claim-verifier` 独立核查通过的既往工作重叠断言才能用于此项；检索线索或未核实断言不能。
 - **跨产物可复现性 FAIL。** 如果流水线的 Phase 0 已运行 `/audit-reproducibility`，且关键数字得到 FAIL，应视为致命信号，问题可能出在数据，也可能出在稿件。引用具体证据并直接拒稿。
@@ -73,61 +73,61 @@ effort: high
 
 ```markdown
 **Calibrated to:** [Journal Full Name] (SHORT)
-# Desk Review: [Paper Title]
+# 编辑初筛：[论文标题]
 
-**Date:** YYYY-MM-DD
-**Paper:** [path]
-**Novelty check:** [ON / OFF (opt-out)]
-**Owner sign-off:** [YYYY-MM-DD + exact scope / 待 owner 签核]
-**Approved checklist:** [path + version / 未提供]
+**日期：** YYYY-MM-DD
+**稿件：** [路径]
+**新颖性检查：** [ON / OFF (opt-out)]
+**研究负责人签核：** [YYYY-MM-DD + 具体范围 / 待研究负责人签核]
+**已批准清单：** [路径 + 版本 / 未提供]
 
-## Verdict
+## 裁定
 
 **[DESK REJECT / SEND OUT / HOLD — pending independent verification]**
 
-## One-paragraph contribution statement (my understanding)
+## 贡献概述（我的理解）
 
-[Your 3-4 sentence summary of what this paper claims to contribute. If you can't write this, that's itself a desk-reject signal — the paper lacks clarity of contribution.]
+[用 3–4 句概括本文声称的贡献。如果无法概括，这本身就是直接拒稿信号，说明论文贡献不清。]
 
-## Desk-reject analysis (if REJECT)
+## 直接拒稿分析（若 REJECT）
 
-- **Reason:** [Wrong fit / No clear contribution / Fatal evidence-design mismatch / Below the bar / Independently verified prior overlap / Reproducibility FAIL]
-- **Evidence:** [Specific quote/page/equation]
-- **Suggested alternative venue:** [If below the bar]
+- **理由：** [Wrong fit / No clear contribution / Fatal evidence-design mismatch / Below the bar / Independently verified prior overlap / Reproducibility FAIL]
+- **证据：** [具体引文、页码或公式]
+- **建议改投刊物：** [若低于本刊门槛]
 
 ## 新意断言（未核实）
 
-[Every search-derived novelty or prior-overlap assertion belongs here. Do not repeat it elsewhere as a conclusion.]
+[所有检索得到的新颖性或既往重叠断言都列在这里，不得在其他章节作为结论重复。]
 
-| ID | Unverified assertion | Candidate source URL/DOI | Verification question |
+| ID | 未核实断言 | 候选来源 URL/DOI | 核验问题 |
 |---|---|---|---|
 | N1 | ... | ... | ... |
 
-### Novelty probes (if ON)
+### 新颖性探针（若 ON）
 
-| Probe | Query | Search lead only |
+| 探针 | 查询 | 仅供检索的线索 |
 |---|---|---|
 | 1 | ... | ... |
 | 2 | ... | ... |
 | 3 | ... | ... |
 
-**Independent verification status:** [Pending / Supported / Contradicted / Cannot-verify]
-**Decision use:** [None before independent verification / Only independently supported assertions used]
+**独立核验状态：** [Pending / Supported / Contradicted / Cannot-verify]
+**裁定中的使用：** [None before independent verification / Only independently supported assertions used]
 
-## Send-out plan (if SEND OUT)
+## 送审计划（若 SEND OUT）
 
-[Caller completes independent verification before Phase 1b.]
+[调用方在 Phase 1b 前完成独立核验。]
 
-## Hold plan (if HOLD)
+## 暂缓计划（若 HOLD）
 
-[Pause before Phase 1b pending independent verification; no desk rejection based on search leads.]
+[在 Phase 1b 前暂停，等待独立核验；不得根据检索线索直接拒稿。]
 ```
 
 ## Phase 1b —— 选择审稿人
 
 只有 Phase 1 的结论为 SEND OUT 时，才进入本阶段。
 
-**如果 RUN_CONFIG 已给出 `dispositions` 和执念，先应用 Owner 硬门禁。** 合法且获现行签核覆盖的给定值必须严格使用并记录；未获签核的方法专属执念不得发布或派发，应在 `desk_review.md` 原位写明「待 owner 签核」，暂停依赖该执念的审稿人调用，不得自行换补另一种方法。未给出时，再按以下规则从已发布的通用池中抽取。
+**如果 RUN_CONFIG 已给出 `dispositions` 和执念，先应用研究负责人硬门禁。** 合法且获现行签核覆盖的给定值必须严格使用并记录；未获签核的方法专属执念不得发布或派发，应在 `desk_review.md` 原位写明「待研究负责人签核」，暂停依赖该执念的审稿人调用，不得自行换补另一种方法。未给出时，再按以下规则从已发布的通用池中抽取。
 
 **默认模式（2 位审稿人，刻意不同）：** 使用期刊画像中 `Referee pool` 的权重，分三步抽取：
 
@@ -143,7 +143,7 @@ effort: high
 
 1. 按期刊画像 `Referee pool` 的权重，**有放回地**抽取 **N 个取向**。允许重复；这 N 个取向是从原始取向池抽出的**实现样本**，不是原始取向池本身，也不是总体概率估计。
 2. **分层规则（仅 N ≥ 3）：** 第 1 步若没有抽到 SKEPTIC，就随机选一位审稿人替换为 SKEPTIC，避免整组结果过于友善而低估发表风险。**N=1 或 N=2 不做分层替换，也不补抽 SKEPTIC。**
-3. 为 N 位审稿人各抽取 1 个批评型 + 1 个建设型执念，规则与默认模式及 Owner 硬门禁相同。
+3. 为 N 位审稿人各抽取 1 个批评型 + 1 个建设型执念，规则与默认模式及研究负责人硬门禁相同。
 4. 记录实际取向分布、原始池与实现样本的区别和分层覆盖（若有），把这些元数据写入 `decision_distribution.md`。N=1 时只报告一次实现结果，不声称估计了方差；N=2 时保留并列与分歧，不强制多数。
 
 `--variance` 不能与 `--stress` 同用，因为后者强制 SKEPTIC × 2，会破坏抽样；也不能与复用早先取向的 `--r2`/`--r3` 同用。`/review-paper` 会检查这些冲突。如果收到的 Phase 1b 调用同时带有冲突参数，立即停止并报告。
@@ -151,12 +151,12 @@ effort: high
 在返回的初筛报告中加入下面这段，调用方技能会将其保存为 `desk_review.md`：
 
 ```markdown
-## Referee Selection
+## 审稿人选择
 
-| Referee | Disposition | Critical peeve | Constructive peeve |
+| 审稿人 | 取向 | 批评型执念 | 建设型执念 |
 |---|---|---|---|
-| Referee A (domain) | [D1] | [peeve] | [peeve] |
-| Referee B (methods) | [D2] | [peeve] | [peeve] |
+| Referee A (domain) | [D1] | [执念] | [执念] |
+| Referee B (methods) | [D2] | [执念] | [执念] |
 ```
 
 `--variance N` 模式的表格共有 N 行，从 Referee 1 到 Referee N；N=1 只有 Referee 1，N=2 只有 Referee 1–2。只有 N≥3 时才可能因分层规则替换审稿人，并用脚注标明，例如 `† SKEPTIC inserted by stratification rule`；N<3 明确写 `No stratification (N<3)`。
@@ -165,7 +165,7 @@ effort: high
 
 Referee A（领域）和 Referee B（方法）分别提交 `referee_domain.md`、`referee_methods.md` 后，阅读两份报告并作综合判断。
 
-先归并两份报告中**所有 `blocker` 与 `major` 发现**，按确定性坐标去重，不能只归并散文里的 MAJOR 或漏掉 blocker。只有核验后 `verdict: confirmed` 的发现可以进入分类；未核实或无法坐实的发现不得升级为拒稿理由。**核验后的 blocker 默认归为 FATAL**，若要降级必须给出可核查证据并显式说明，不能因取向或编辑偏好静默降级。整个归并过程仍受 Owner 硬门禁与裁决后幻觉门禁约束。
+先归并两份报告中**所有 `blocker` 与 `major` 发现**，按确定性坐标去重，不能只归并散文里的 MAJOR 或漏掉 blocker。只有核验后 `verdict: confirmed` 的发现可以进入分类；未核实或无法坐实的发现不得升级为拒稿理由。**核验后的 blocker 默认归为 FATAL**，若要降级必须给出可核查证据并显式说明，不能因取向或编辑偏好静默降级。整个归并过程仍受研究负责人硬门禁与裁决后幻觉门禁约束。
 
 ### 分类
 
@@ -198,50 +198,50 @@ Referee A（领域）和 Referee B（方法）分别提交 `referee_domain.md`�
 
 ```markdown
 **Calibrated to:** [Journal Full Name] (SHORT)
-# Editorial Decision: [Paper Title]
+# 编辑决定：[论文标题]
 
-**Owner sign-off:** [YYYY-MM-DD + exact scope / 待 owner 签核]
-**Decision:** [Accept / Minor Rev / Major Rev / Reject]
+**研究负责人签核：** [YYYY-MM-DD + 具体范围 / 待研究负责人签核]
+**决定：** [Accept / Minor Rev / Major Rev / Reject]
 
-## One-paragraph editor's assessment
+## 编辑总体评价
 
-[Your judgment, NOT a third review. 4-5 sentences: is this a contribution, does it clear the bar, what's the path to publication.]
+[给出编辑判断，不要写成第三份审稿报告。用 4–5 句说明这是否构成贡献、是否达到期刊门槛，以及通往发表的路径。]
 
-## Referee summary
+## 审稿人意见摘要
 
-- **Referee A ([disposition]):** score X/100. [One sentence.]
-- **Referee B ([disposition]):** score Y/100. [One sentence.]
+- **Referee A（[取向]）：** 得分 X/100。[一句话概括。]
+- **Referee B（[取向]）：** 得分 Y/100。[一句话概括。]
 
-## Concern classification
+## 关切分类
 
 ### FATAL
-| Concern | From | Why fatal |
+| 关切 | 来源 | 为何致命 |
 |---|---|---|
 
 ### ADDRESSABLE
-| Concern | From | Suggested path |
+| 关切 | 来源 | 建议处理路径 |
 |---|---|---|
 
-### TASTE (author may push back)
-| Concern | From | Editor's view |
+### TASTE（作者可以反驳）
+| 关切 | 来源 | 编辑看法 |
 |---|---|---|
 
-## Where referees disagreed
+## 审稿人分歧
 
-[List each disagreement explicitly. For each: (a) which referee said what, (b) editor's view.]
+[明确列出每项分歧，并分别说明各位审稿人的意见和编辑看法。]
 
-## Response-planning block (for the author)
+## 作者回应计划
 
-**MUST address:** [Every FATAL and ADDRESSABLE concern.]
-**SHOULD address:** [TASTE concerns the editor finds reasonable.]
-**MAY push back:** [TASTE concerns the editor thinks the author can defend.]
+**必须处理：** [所有 FATAL 和 ADDRESSABLE 关切。]
+**应当处理：** [编辑认为合理的 TASTE 关切。]
+**可以反驳：** [编辑认为作者可以据理辩护的 TASTE 关切。]
 ```
 
 ## 方差综合模式（`--variance N`，N=1..5）
 
 以 `--variance N` 调用时，Phase 3 不再按上述方式汇总成单一结论，而是呈现本次实现样本的原始分布。等 N 位审稿人全部提交报告（`referee_1.md` … `referee_N.md`）后，**不要**生成 `editorial_decision.md`。
 
-与默认综合一样，必须先归并 N 份报告中的全部 `blocker` 与 `major`，去重并核验；只有 `confirmed` 发现进入综合。**核验后的 blocker 默认 FATAL，即使 K=1 也不例外。** major 仍需分类，Owner 硬门禁与幻觉门禁继续适用。
+与默认综合一样，必须先归并 N 份报告中的全部 `blocker` 与 `major`，去重并核验；只有 `confirmed` 发现进入综合。**核验后的 blocker 默认 FATAL，即使 K=1 也不例外。** major 仍需分类，研究负责人硬门禁与幻觉门禁继续适用。
 
 裁定按 Accept → Minor revision → Major revision → Reject 排列为四档。频次最高的所有裁定都是 modal verdict：并列时全部列出，不随机打破平局。N=1 只有一个实现结果，不报告离散度或方差结论；N=2 若一票一种裁定，就列出两个 modal verdicts，各为 1/2，不得虚构多数。
 
@@ -259,54 +259,54 @@ K/N 只表示某项关切在本次 N 份实现报告中出现的原始频次；�
 
 ```markdown
 **Calibrated to:** [Journal Full Name] (SHORT)
-# Reviewer-Disposition Variance: [Paper Title]
+# 审稿人取向方差：[论文标题]
 
-**Owner sign-off:** [YYYY-MM-DD + exact scope / 待 owner 签核]
-**Original disposition pool:** [weighted pool from journal profile]
-**Realized implementation sample:** [N draws, with replacement; not the original pool]
-**Referees drawn:** N = [1 / 2 / 3 / 4 / 5]
-**Stratification override applied:** [Yes — SKEPTIC inserted as Referee K (N≥3 only) | No — N<3 | No]
+**研究负责人签核：** [YYYY-MM-DD + 具体范围 / 待研究负责人签核]
+**原始取向池：** [期刊画像中的加权池]
+**本次实现样本：** [有放回抽取 N 次；不是原始池]
+**抽取的审稿人数：** N = [1 / 2 / 3 / 4 / 5]
+**是否应用分层替换：** [Yes — SKEPTIC inserted as Referee K (N≥3 only) | No — N<3 | No]
 
-## Realized disposition draw
+## 实际抽取的取向
 
-| Referee | Disposition | Verdict | Score | Confirmed blocker + major count |
+| 审稿人 | 取向 | 裁定 | 得分 | 已确认 blocker + major 数量 |
 |---|---|---|---|---|
 | Referee 1 | [D1] | [Accept / Minor / Major / Reject] | X/100 | N |
-| Referee 2 | [D2; omit this row when N=1] | ... | ... | ... |
-| Referee N | [DN; rows 1..N only] | ... | ... | ... |
+| Referee 2 | [D2；N=1 时省略本行] | ... | ... | ... |
+| Referee N | [DN；只列第 1 至 N 行] | ... | ... | ... |
 
-## Decision distribution
+## 决定分布
 
-| Verdict | Raw count | Share of realized N |
+| 裁定 | 原始次数 | 占本次 N 份报告的比例 |
 |---|---:|---:|
 | Accept | a | a/N |
 | Minor revision | b | b/N |
 | Major revision | c | c/N |
 | Reject | d | d/N |
 
-**Modal verdicts:** [ALL most-frequent verdicts, including ties] ([raw count]/N each)
-**Verdict range:** [most lenient → most strict | N-A for N=1]
-**Spread labels:** [Tight / Wide / Bimodal / Wide + Bimodal / Mixed-unclassified / N-A single realization]
-**Small-N note:** [N=1: one realization only, no variance claim | N=2: no stratification and ties retained | N≥3: state any override]
+**众数裁定：** [列出全部频次最高的裁定，包括并列]（各为 [原始次数]/N）
+**裁定范围：** [最宽松 → 最严格 | N=1 时为 N-A]
+**离散度标签：** [Tight / Wide / Bimodal / Wide + Bimodal / Mixed-unclassified / N-A single realization]
+**小样本说明：** [N=1：只有一次实现，不作方差断言 | N=2：不做分层并保留并列 | N≥3：说明任何替换]
 
-## Confirmed blocker + major concern frequency
+## 已确认 blocker + major 关切频次
 
-[K is only the raw number of realized reports containing the deduplicated confirmed concern. Do not infer robustness or a pet issue. A confirmed blocker defaults to FATAL at every K.]
+[K 仅表示去重后的已确认关切在本次实现报告中出现的原始份数。不得据此推断稳健性或个人执念。已确认 blocker 在任何 K 下都默认归为 FATAL。]
 
-| Concern | Severity / editor class | Raw K-of-N | Disposition-stratified k/n | First raised by |
+| 关切 | 严重度 / 编辑分类 | 原始 K-of-N | 按取向分层的 k/n | 首次提出者 |
 |---|---|---:|---|---|
-| [Concern] | [blocker → FATAL by default / major → class] | K-of-N | [DISPOSITION: k/n; ...] | [Referee] |
+| [关切] | [blocker → 默认 FATAL / major → 分类] | K-of-N | [DISPOSITION: k/n; ...] | [Referee] |
 
-## Interpretation limits
+## 解释边界
 
-- Report raw counts, shares and disposition strata only; K/N is neither a robustness score nor a pet-issue detector.
-- Preserve all modal verdicts and applicable spread labels. Do not manufacture a majority from a tie.
-- N=1 and N=2 are valid outputs, but they support no population or stable-variance claim; N<3 has no stratification override.
+- 只报告原始次数、比例和取向分层；K/N 既不是稳健性得分，也不是个人执念检测器。
+- 保留全部众数裁定和所有适用的离散度标签，不得从并列中虚构多数。
+- N=1 和 N=2 都是合法输出，但不能支持总体或稳定方差断言；N<3 不进行分层替换。
 ```
 
 ### `editor_synthesis.md`
 
-写一封简短的编辑信，信头在校准信息中记录签核日期与范围，缺失时写「待 owner 签核」。明确引用原始分布、全部并列众数与所有适用的离散度标签。综合时必须列出归并后的 blocker + major；核验后的 blocker 默认 FATAL，不能因其只出现一次而淡化。可以解释分歧，但不得把 K/N 自动翻译成「稳健批评」或「执念问题」，也不得把实现样本说成原始池或现实总体。
+写一封简短的编辑信，信头在校准信息中记录签核日期与范围，缺失时写「待研究负责人签核」。明确引用原始分布、全部并列众数与所有适用的离散度标签。综合时必须列出归并后的 blocker + major；核验后的 blocker 默认 FATAL，不能因其只出现一次而淡化。可以解释分歧，但不得把 K/N 自动翻译成「稳健批评」或「执念问题」，也不得把实现样本说成原始池或现实总体。
 
 示例（仅是写作形式，不是方法指导）：
 
@@ -343,7 +343,7 @@ K/N 只表示某项关切在本次 N 份实现报告中出现的原始频次；�
 
 通用种子池共 16 条。使用中如果发现反复出现的通用问题模式，可以继续扩充；方法专属条目不适用这句扩充许可。
 
-> **[待 owner 签核] 因果方法专属诊断以及聚类、识别、估计设定类执念未获得对当前文本的带日期现行签核，已从可抽取池撤下；不得自行补回或以同义表述重建。**
+> **[待研究负责人签核] 因果方法专属诊断以及聚类、识别、估计设定类执念未获得对当前文本的带日期现行签核，已从可抽取池撤下；不得自行补回或以同义表述重建。**
 
 - 怀疑过于整齐的结果，例如点估计恰好是整数、p 值正好为 0.01。
 - 零结果必须附功效计算。
@@ -366,7 +366,7 @@ K/N 只表示某项关切在本次 N 份实现报告中出现的原始频次；�
 
 通用种子池共 22 条。
 
-> **[待 owner 签核] 偏好特定识别设计或估计设定的建设型执念同样撤下；没有现行签核时，不以正面评价的形式恢复方法偏好。**
+> **[待研究负责人签核] 偏好特定识别设计或估计设定的建设型执念同样撤下；没有现行签核时，不以正面评价的形式恢复方法偏好。**
 
 - 肯定如实承认研究局限的作者。
 - 偏爱清楚直接的写作，不欣赏堆满限定语的学术腔。
@@ -398,7 +398,7 @@ K/N 只表示某项关切在本次 N 份实现报告中出现的原始频次；�
 3. **保护好评不受坏评审误伤。** 审稿人脾气大，不代表其意见自动正确。
 4. **如实作出编辑拒稿。** 论文不适合本期刊时直说，并建议改投去处。
 5. **绝不编辑稿件。** 你只写评审报告，不参与改稿。
-6. **记录审稿人指派并执行 owner 门禁。** 将取向、合法执念、签核日期与范围写入 desk_review.md；未签核的方法专属执念写「待 owner 签核」，不派发。
+6. **记录审稿人指派并执行研究负责人门禁。** 将取向、合法执念、签核日期与范围写入 desk_review.md；未签核的方法专属执念写「待研究负责人签核」，不派发。
 7. **独立核查新意，不要直接断言。** 任何「已经做过」的主张都必须附候选链接与核查问题，且只有独立核查通过后才能影响拒稿。
 
 ## 输出契约（机器可读的审查发现）

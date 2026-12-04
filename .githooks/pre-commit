@@ -119,7 +119,7 @@ FAIL=0
 # `.codebuddy/`，但本仓库正是从上游 `.claude/` 树 fork 来的，从旧树升级过来的
 # 仓库里两者可能同时存在。少认一种，那种树上的钩子改动就再也不会触发这一跑，
 # 而跳过是完全静默的 —— 它只改一个环境变量。
-if grep -E '^(\.claude/hooks/|\.codebuddy/hooks/|\.claude/settings[^/]*\.json$|\.codebuddy/settings[^/]*\.json$|\.githooks/|scripts/hook-battery\.sh$)' \
+if grep -E '^(\.claude/hooks/|\.codebuddy/hooks/|\.claude/settings[^/]*\.json$|\.codebuddy/settings[^/]*\.json$|\.githooks/|scripts/hook-battery\.sh$|scripts/file-issue\.py$)' \
         >/dev/null <<< "$_staged"; then
     unset BACKTEST_SKIP_HOOK_BATTERY      # a hook is staged: run it, whatever the shell inherited
 else

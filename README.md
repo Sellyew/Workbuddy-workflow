@@ -22,17 +22,31 @@
 >
 > **第二次会话起：** 你会用到三层记忆。根 [MEMORY.md](MEMORY.md) 保存**人工筛选、可提交**的通用 `[LEARN]` 经验；WorkBuddy 原生自动记忆位于用户级 `~/.workbuddy/projects/<project>/memory/`，保存与机器和用户有关的经验；项目内 `.workbuddy/memory/` 保存本仓库的按日工作日志与本机状态。最后一层已被 gitignore 排除，请保留在本机，不要删除或提交。三者的区别见 [`.codebuddy/rules/meta-governance.md`](.codebuddy/rules/meta-governance.md)。
 
-### 1. Fork 并克隆
+### 1. 获取模板并克隆
+
+**公开模板或准备公开协作：** 在 GitHub 页面点击 **Fork**，然后克隆你的 fork：
 
 ```bash
-# Fork this repo on GitHub (click "Fork" on the repo page), then:
 git clone https://github.com/YOUR_USERNAME/Workbuddy-workflow.git my-project
 cd my-project
+```
+
+**未发表研究或包含非公开材料：** 不要直接 fork 公开仓库。先克隆模板，再在 GitHub 创建一个**空的私有仓库**，把 `origin` 改到该仓库；公开 fork 不会变成私有仓库。
+
+```bash
+git clone https://github.com/Sellyew/Workbuddy-workflow.git my-project
+cd my-project
+git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
+```
+
+把 `YOUR_USERNAME` 和 `YOUR_PRIVATE_REPO` 换成你的账号与私有仓库名。确认新仓库为 Private 后再推送；未确认前不要推送论文、数据或其他非公开材料。
+
+两种路径都可在本地运行：
+
+```bash
 ./scripts/validate-setup.sh        # reports missing tools with install links
 ./scripts/install-hooks.sh         # activates the pre-commit gate on every commit
 ```
-
-把 `YOUR_USERNAME` 换成你的 GitHub 用户名。
 
 ### 2. 在 WorkBuddy 里打开这个目录
 
@@ -152,6 +166,10 @@ cd my-project
 
 提交前会运行以下几层互补的核验：
 
+- **`/verify`**：只读运行全量门禁与暂存文件质量评分；不提交、不修复。若 git hook 已确认会执行同一门禁，则避免重复运行。
+- **Beamer 页面检查**：`python scripts/beamer-qa.py Slides/<deck>.pdf` 逐页生成截图、映射 frame 并汇总日志问题；`/visual-audit` 使用同一工具。
+- **数据文件清单**：`python scripts/data-inventory.py <paths>` 生成路径、大小、哈希与格式清单，不输出单元格值；受限数据的整份输出仍须通过披露审查。
+- **三角核验**：`templates/triangulation-ledger.md` 在运行检查前冻结支持、削弱和不确定的判读标准，避免事后选择解释。
 - **`/verify-claims`**（v1.7.0）：使用链式核验，并由独立上下文中的核验者检查。核验者从未见过草稿，因此不能沿用草稿作者的自我确认。v1.9.0 加入 HIGH/MED/LOW-WARN 严重度分级。伪造引用、数值矛盾等 HIGH-WARN 发现按失败处理，必须解决后才能关闭，草稿不会被报告为已核验。`/commit` 不读取这些判定，所以你需要在提交前处理它们。
 - **`/audit-reproducibility`**（v1.4.0；Stata 覆盖 v1.9.0）：把稿件中的每条数值断言与生成它的脚本输出交叉核对。v1.9.0 加入 `passport.yaml`，为每篇论文保存一份 YAML 状态文件，逐条标记 PASS/FAIL/STALE/UNVERIFIED。
 - **`/humanize`**（v1.9.0）：在提交前检测套话过渡、限定词堆叠、谄媚等 AI 腔。它按设计只读，因为自动重写会降低质量。
@@ -225,7 +243,7 @@ cd my-project
 ## 包含什么
 
 <details>
-<summary><strong>本模板 19 个代理、63 个技能、37 条规则、11 个钩子</strong>（点击展开）</summary>
+<summary><strong>本模板 19 个代理、64 个技能、37 条规则、11 个钩子</strong>（点击展开）</summary>
 
 代理由 18 个科研/审读代理 + 1 个 Harness 自检代理 `ping` 组成；`ping` 不承担科研或审读职责。
 
@@ -261,7 +279,7 @@ cd my-project
 | `/compile-latex`                 | 3 遍 XeLaTeX 编译，配 bibtex                                                                                                                                                   |
 | `/deploy`                        | 渲染 Quarto + 同步到 GitHub Pages                                                                                                                                              |
 | `/extract-tikz`                  | TikZ 图到 PDF 再到 SVG 的流水线                                                                                                                                                   |
-| `/proofread`                     | 对某个文件启动 proofreader                                                                                                                                                       |
+| `/proofread`                     | 只读校对讲稿或中文报告：语法、错字、溢出、术语，以及读者能否理解结果与下一步                                                                                                    |
 | `/visual-audit`                  | 对一套幻灯片做视觉布局审计（行内跑 `slide-auditor` 的那些检查）                                                                                                                                  |
 | `/pedagogy-review`               | 对某个文件启动 pedagogy-reviewer                                                                                                                                                 |
 | `/review-r`                      | 启动 R 代码审阅者                                                                                                                                                                |
@@ -279,6 +297,7 @@ cd my-project
 | `/validate-bib`                  | 把引用与参考文献表交叉核对                                                                                                                                                             |
 | `/devils-advocate`               | 在确定设计决策前先质疑它                                                                                                                                                              |
 | `/create-lecture`                | 完整的讲义创建工作流                                                                                                                                                                |
+| `/verify`                        | 提交前只读运行全量门禁和暂存文件质量评分；不提交、不推送、不修复                                                                                                                              |
 | `/commit`                        | 运行门禁后在分支上提交；`--pr` 还会推送并创建 PR。不会自动合并，合并需经你批准                                                                                                                              |
 | `/lit-review`                    | 文献检索、综合与缺口识别                                                                                                                                                              |
 | `/research-ideation`             | 生成研究问题与实证策略                                                                                                                                                               |

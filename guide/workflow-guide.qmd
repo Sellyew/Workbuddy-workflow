@@ -156,13 +156,13 @@ WorkBuddy 调用 /data-analysis，它在内部：
 ::: {.callout-important}
 ## 底线
 
-**你说明目标，WorkBuddy 负责协调。** 19 个代理、63 个技能和 37 条规则由系统按需使用，你不必逐一管理。你要做的是说明目标、批准计划并检查结果。
+**你说明目标，WorkBuddy 负责协调。** 19 个代理、64 个技能和 37 条规则由系统按需使用，你不必逐一管理。你要做的是说明目标、批准计划并检查结果。
 :::
 
 ::: {.callout-note}
 ## 你不需要第一天就把这些都上齐
 
-本指南介绍的完整系统包含 19 个代理、63 个技能和 37 条规则，但你不必一次全部采用。**开始时只需 CODEBUDDY.md 加 2--3 个技能**，例如 `/compile-latex`、`/proofread`、`/commit`，之后再按实际需要补充规则和代理。fork 模板并填写占位符后即可开始，其余部件可以逐步采用。
+本指南介绍的完整系统包含 19 个代理、64 个技能和 37 条规则，但你不必一次全部采用。**开始时只需 CODEBUDDY.md 加 2--3 个技能**，例如 `/compile-latex`、`/proofread`、`/commit`，之后再按实际需要补充规则和代理。fork 模板并填写占位符后即可开始，其余部件可以逐步采用。
 :::
 
 ---
@@ -258,15 +258,24 @@ git checkout -- README.md      # undo
 这组命令展示了这一过程：通过、植入缺陷、失败、还原、再次通过。`quality_reports/qualification/LEDGER.md` 记录了各门禁的资格认定结果。
 :::
 
-## 第 1 步：fork 并 clone
+## 第 1 步：获取模板并 clone
+
+公开模板或准备公开协作时，可以在 GitHub 页面点击 **Fork**，再克隆你的 fork：
 
 ```bash
-# Fork this repo on GitHub (click "Fork" on the repo page), then:
 git clone https://github.com/YOUR_USERNAME/Workbuddy-workflow.git my-project
 cd my-project
 ```
 
-把 `YOUR_USERNAME` 换成你的 GitHub 用户名。
+未发表研究或包含非公开材料时，不要直接 fork 公开仓库。先克隆模板，再创建一个**空的私有 GitHub 仓库**，把 `origin` 指向它：
+
+```bash
+git clone https://github.com/Sellyew/Workbuddy-workflow.git my-project
+cd my-project
+git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
+```
+
+把 `YOUR_USERNAME` 和 `YOUR_PRIVATE_REPO` 换成你的账号与私有仓库名。公开 fork 不会变成私有仓库；确认新仓库为 Private 后再推送，未确认前不要推送论文、数据或其他非公开材料。
 
 ## 第 2 步：启动 WorkBuddy 并粘入这段提示词 {#sec-first-session}
 
@@ -486,7 +495,9 @@ APPROVED   NEEDS WORK
 ::: {.callout-note}
 ## 合上视觉回路：先度量渲染，再看一眼
 
-上述批评者与修复者回路比较 LaTeX 源和 Quarto 源。自 v2.6 起，它还会测量*渲染后*的成品：`scripts/slide-qa.py` 在无头 Chrome 中加载 HTML，逐页测量溢出，覆盖每个片段状态和标签页，并为每页保存一张截图供批评者读取。此功能需要 Playwright，安装方法见前置条件；没有 Playwright 时，按编排器协议回退为读取源码。自动测量无法判断 TikZ 是否渲染正确、图是否清晰等问题，因此还要打开成品请用户亲眼确认。`open` 打开的窗口只有用户自己能看到。
+上述批评者与修复者回路比较 LaTeX 源和 Quarto 源。自 v2.6 起，它还会测量*渲染后*的成品：`scripts/slide-qa.py` 在无头 Chrome 中加载 HTML，逐页测量溢出，覆盖每个片段状态和标签页，并为每页保存一张截图供批评者读取。此功能需要 Playwright，安装方法见前置条件；没有 Playwright 时，按编排器协议回退为读取源码。
+
+Beamer 侧使用 `scripts/beamer-qa.py`：对编译后的 PDF 逐页生成截图，把 PDF 页映射到 frame 与 overlay，并汇总日志中的错误、overfull、缺字和未定义引用。`/visual-audit` 会读取这些结果并检查被标记页、带图页和内容密集页。自动测量无法判断 TikZ 是否渲染正确、图是否清晰等问题，因此还要打开成品请用户亲眼确认。`open` 打开的窗口只有用户自己能看到。
 :::
 
 ## 编排器：是运行时，不是守护进程
@@ -526,6 +537,8 @@ APPROVED   NEEDS WORK
 核验协议 `.codebuddy/rules/verification-protocol.md` 要求 WorkBuddy 在报告任务完成前，编译、渲染或以其他方式核验每份产出。实现编排器模式的技能把这项要求作为第 2 步 VERIFY 执行，因此在这些技能中，WorkBuddy **不能**未经实际检查就报告「完成」。
 
 但机械质量门禁的能力有限。它结合静态分析和尽力而为的工具检查：`.tex` 文件只接受静态检查，从不编译；Quarto 渲染或 Rscript 解析不可用或超时时，超时时长由 `QUALITY_QUARTO_TIMEOUT`、`QUALITY_RSCRIPT_TIMEOUT` 控制，门禁会把相应项目列为「未核验的检查」，而不是判定失败。这些注记表示检查*尚未完成*，不能当作通过。执行层面的保证仍要依靠真正会编译文件的核验器代理。
+
+`/verify` 提供单独的只读入口，运行同一套全量门禁和暂存文件质量评分；它不提交、不推送、不修复。只有确认 git hook 会执行同一门禁时才避免重复运行，Windows 上无法证明执行行为时保守重跑。复现包的数据清单使用 `scripts/data-inventory.py`，不输出单元格值，但受限数据的整份派生输出仍须审查。`templates/triangulation-ledger.md` 则在运行稳健性检查前固定支持、削弱和不确定的判读，避免事后选择解释。
 
 ::: {.callout-warning}
 ## 到底强制了什么（以及怎么强制）
@@ -882,16 +895,17 @@ argument-hint: "[filename without .tex extension]"
 |-------|---------|------------|
 | `/compile-latex` | 从 .tex 构建 PDF | 任何 Beamer 改动之后 |
 | `/deploy` | 渲染 Quarto 并同步到 docs/ | 推送到 GitHub Pages 之前 |
-| `/proofread` | 语法与一致性检查 | 每次提交前 |
+| `/proofread` | 语法、一致性与中文读者可理解性检查 | 每次提交或交付前 |
 | `/qa-quarto` | 对抗式 Quarto QA | 把 Beamer 译成 Quarto 之后 |
 | `/slide-excellence` | 完整多代理审读 | 重大节点之前 |
 | `/create-lecture` | 从零做一讲新讲义 | 开一个新主题时 |
+| `/verify` | 只读运行提交前门禁与质量评分 | 提交前需要单独核验时 |
 | `/commit` | 过门禁，然后在分支上提交；`--pr` 开 PR；从不合并 | 任何任务完成之后 |
 
 ::: {.callout-note}
 ## 内置技能
 
-上游 Claude Code 自带 `/batch`、`/simplify`、`/debug` 等内置技能，本平台没有这些技能。本模板用自身的 63 个技能或子代理实现相应能力。
+上游 Claude Code 自带 `/batch`、`/simplify`、`/debug` 等内置技能，本平台没有这些技能。本模板用自身的 64 个技能或子代理实现相应能力。
 :::
 
 如果需要模板之外的技能，可以在 WorkBuddy 中搜索并安装。不过，从市场安装、上传或通过通用创建器生成的技能，默认进入用户技能库，不会自动进入当前项目的 `.codebuddy/skills/`。要随仓库共享，必须显式将技能放入项目目录。本仓库的 `/new-skill` 按本仓库约定生成项目技能；WorkBuddy 内置的 `/skill-creator` 是通用创建器，GUI 路径为**技能 → 添加技能 → 创建技能**。新建方法见下文「第 4 步：创建自定义技能」。
@@ -2939,7 +2953,7 @@ RMSE of ATT estimate. Lower is better. Report coverage rate alongside.
 
 ## 第 4 步：创建自定义技能 {#sec-create-skills}
 
-本指南用 63 个[技能](#skills---reusable-slash-commands)覆盖常见学术任务。如果你的领域还有重复执行的特定流程，可以自行创建技能。
+本指南用 64 个[技能](#skills---reusable-slash-commands)覆盖常见学术任务。如果你的领域还有重复执行的特定流程，可以自行创建技能。
 
 ### 什么时候该造技能
 
@@ -3229,7 +3243,7 @@ WorkBuddy 的**插件**可以把技能、代理、钩子和 MCP 服务器打包�
 | `/deploy` | `.codebuddy/skills/deploy/` | 渲染 Quarto 并同步到 GitHub Pages |
 | `/extract-tikz` | `.codebuddy/skills/extract-tikz/` | 将 TikZ 转换为 SVG |
 | `/new-diagram` | `.codebuddy/skills/new-diagram/` | 从画廊起步搭建 TikZ 图 |
-| `/proofread` | `.codebuddy/skills/proofread/` | 调用校对代理 |
+| `/proofread` | `.codebuddy/skills/proofread/` | 校对文本，并由独立读者检查中文理解与下一步 |
 | `/visual-audit` | `.codebuddy/skills/visual-audit/` | 就地审计视觉版式，即执行 `slide-auditor` 的检查 |
 | `/pedagogy-review` | `.codebuddy/skills/pedagogy-review/` | 调用教学法审读代理 |
 | `/review-r` | `.codebuddy/skills/review-r/` | 调用 R 代码审读代理 |
@@ -3247,6 +3261,7 @@ WorkBuddy 的**插件**可以把技能、代理、钩子和 MCP 服务器打包�
 | `/validate-bib` | `.codebuddy/skills/validate-bib/` | 校验参考文献 |
 | `/devils-advocate` | `.codebuddy/skills/devils-advocate/` | 设计具有挑战性的问题 |
 | `/create-lecture` | `.codebuddy/skills/create-lecture/` | 创建完整讲义 |
+| `/verify` | `.codebuddy/skills/verify/` | 提交前只读运行全量门禁和暂存文件质量评分；不提交、不修复 |
 | `/commit` | `.codebuddy/skills/commit/` | 运行门禁并提交；`--pr` 会推送并创建 pull request；绝不合并 |
 | `/lit-review` | `.codebuddy/skills/lit-review/` | 检索并综述文献 |
 | `/research-ideation` | `.codebuddy/skills/research-ideation/` | 形成研究问题与策略 |

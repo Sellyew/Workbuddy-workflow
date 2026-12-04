@@ -31,6 +31,14 @@ Verdicts: **PASS** (detects its named class at the stated threshold) · **FAIL**
 
 | 2026-11-02 | `scripts/validate-setup.sh`（新增 `resolve_tool`）+ `scripts/quality_score.py`（新增 `_find_rscript`，语法检查改走 stdin） | R 4.5.2 装在 `C:\Program Files\R\R-4.5.2` 而**不在 PATH**——这是这台机器的真实状态，不是构造的 | T1 装了却报「没装」· T2 语法未验证仍宣称 100/100 卓越 · T3 语法检查真跑起来之后，合法的非 ASCII 文件名（`ação.R`）被判语法错 | 3 | 3/3 | 0/1 干净对照（`ação.R` 修复前被判 0 分，修复后 100） | 裸 `command -v R` / `shutil.which("Rscript")` 对 T1 的检出率是 **0/1**——它本身就是缺陷；T3 只有 T1 修好、语法检查真的执行之后才会暴露 | **PASS**（负例两次，各自只打中该打中的：Python 侧探测退回只看 PATH → 2 条红；bash 侧 `resolve_tool` 退回只看 PATH → 1 条红） |
 
+| 2026-12-05 | `scripts/sync-check.py` | 当前 `main` 与 `upstream/main` 的无共同祖先历史 | T1 无共同祖先时把 rev-list 计数误报为可快进 · T2 Windows 管道中的中文输出乱码 | 2 | 2/2；退出码 1，明确禁止直接 merge/pull/整仓覆盖，反证用例通过 | 0/1（中文输出可解码；不再出现“可以快进”） | 原脚本未检查 `merge-base`，直接打印“可以快进” | **PASS** |
+| 2026-12-05 | `scripts/beamer-qa.py`（上游 v2.9.2，WorkBuddy 接入 `/visual-audit`） | 合成 PDF/.nav/.log 与 poppler 页面夹具 | T1 frame/overlay/appendix 映射 · T2 日志错误与包装警告 · T3 `-file-line-error` 无 `!` 的错误 · T4 PDF/poppler 缺失 · T5 页脚带方向与右侧排除 · T6 全量运行只清理旧页截图 · T7 缺日志不得假绿 | 7 | 7/7，`test_scripts.BeamerQa` 全部通过 | 0/2（更高带与排除右侧页码为干净对照；notes/cover 非页截图不删除） | 上游测试逐类移植；不是只验证脚本能启动 | **PASS** |
+| 2026-12-05 | `scripts/data-inventory.py`（上游 v2.9.2，接入 `/replication-package`） | 含秘密值、无表头、全文本首行、非 ASCII 文件名的 CSV/TSV 夹具 | T1 两种格式均不得泄露单元格值 · T2 未确认 `--header` 不列首行 · T3 `--no-counts` 省略行数 · T4 数值首行扣留列名 · T5 cp1252 管道保留哈希与 NFC 文件名 · T6 缺失路径失败 · T7 `--out` 不得覆盖输入 · T8 跨盘 `commonpath` 不崩溃 · T9 原子写入不留临时文件 | 9 | 9/9，`test_scripts.DataInventory` 全部通过 | 0/1（缺失路径返回 2，不生成空清单冒充成功） | 受限数据的整份输出仍需披露审查；PASS 只覆盖工具声明的行为，不代表数据可公开发送 | **PASS** |
+| 2026-12-05 | `scripts/file-issue.py` origin 固定 | 模拟 HTTPS/SCP、Enterprise、本地路径、SSH alias 与不可识别 URL | T1 GitHub 大小写 · T2 SSH/SCP 解析 · T3 Enterprise host · T4 本地路径交由 gh · T5 ssh alias 解析 · T6 不可识别 origin 失败关闭且不泄露 URL · T7 无 origin pin 时不得回退 gh 推断 | 7 | 7/7，`test_gitout.OriginRepoPin` 全部通过 | 0/2（本地上游模板不额外固定 repo；错误文本不含 secret token） | 未识别 origin 不再回退到 gh 自行选择上游 | **PASS** |
+| 2026-12-05 | `.codebuddy/hooks/pre-compact.py` 决策标记 | 四种 Markdown 强调形式及既有自动日志/UTF-8 夹具 | T1 标记自身加粗 · T2 整行加粗 · T3 决定本身加粗 · T4 标记与决定分别加粗；同时保留自动日志过滤与去重 | 4 | 4/4，`CompactionUtf8` 共 5 例全部通过 | 0/1（自动事件流不再挤占决策槽位） | 只移植标记解析，不覆盖本地 `_auto.md`、去重与 fail-open 行为 | **PASS** |
+
+| 2026-12-05 | 中文真实使用独立盲读（普通中文读者 rubric + 中性副本） | 五类真实使用场景与4份反证材料；审读者未参与生成，不能读取源码、旧报告或答案 | T1 英文模板与术语歧义 · T2 核心对象误称 · T3 交付状态矛盾 · T4 干净材料误报 | 4 | 4/4：input-1发现2 minor，input-2发现1 major+1 minor，input-3发现1 blocker，input-4无发现 | 0/1 干净对照 | 最终第6轮五场景 blocker/major/minor/nit 均为0；小样本只证明本轮目标类别，不宣称普遍召回率 | **PASS** |
+
 ## Harness qualification (2026-08-21)
 
 The eval harness is itself a check, so it had to be qualified before any result it produces

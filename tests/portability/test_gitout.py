@@ -598,5 +598,56 @@ class LineEndings(unittest.TestCase):
         self.assertEqual(crlf, [], "checked out with CRLF under core.autocrlf=true")
 
 
+class OriginRepoPin(unittest.TestCase):
+    """fork-issue-origin-pin: issue creation must stay on origin's own host and repository."""
+    @staticmethod
+    def module():
+        path = os.path.join(ROOT, "scripts", "file-issue.py")
+        spec = importlib.util.spec_from_file_location("file_issue_origin", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def origin(self, url):
+        mod = self.module()
+        result = subprocess.CompletedProcess(["git"], 0, (url + "\n").encode(), b"")
+        with mock.patch.object(mod.subprocess, "run", return_value=result):
+            return mod.origin_repo()
+
+    def test_https_scp_enterprise_and_local_paths(self):
+        self.assertEqual(self.origin("https://GitHub.com/Sellyew/Workbuddy-workflow.git"),
+                         "github.com/Sellyew/Workbuddy-workflow")
+        self.assertEqual(self.origin("git@GitHub.com:Sellyew/Workbuddy-workflow.git"),
+                         "github.com/Sellyew/Workbuddy-workflow")
+        self.assertEqual(self.origin("https://git.example.com/team/project.git"),
+                         "git.example.com/team/project")
+        self.assertIsNone(self.origin("F:/论文/workbuddy test"))
+        self.assertIsNone(self.origin("https://github.com/pedrohcgs/claude-code-my-workflow.git"))
+
+    def test_ssh_alias_uses_the_resolved_hostname(self):
+        mod = self.module()
+        result = subprocess.CompletedProcess(["git"], 0, b"git@work:Sellyew/repo.git\n", b"")
+        with mock.patch.object(mod.subprocess, "run", return_value=result), \
+             mock.patch.object(mod, "_ssh_hostname", return_value="github.com"):
+            self.assertEqual(mod.origin_repo(), "github.com/Sellyew/repo")
+
+    def test_unusable_origin_fails_closed_without_repeating_the_url(self):
+        secret = "https://secret-token@github.com"
+        with self.assertRaises(ValueError) as caught:
+            self.origin(secret)
+        self.assertNotIn(secret, str(caught.exception))
+        self.assertNotIn("secret-token", str(caught.exception))
+
+    def test_no_origin_pin_never_falls_back_to_gh_inference(self):
+        mod = self.module()
+        argv = ["file-issue.py", "--title", "private finding", "--body", "evidence", "--dry-run"]
+        with mock.patch.object(sys, "argv", argv), \
+             mock.patch.object(mod.shutil, "which", return_value="gh"), \
+             mock.patch.object(mod, "origin_repo", return_value=None), \
+             mock.patch.object(mod, "search") as search:
+            self.assertEqual(mod.main(), 2)
+        search.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -54,6 +54,16 @@ python scripts/normalize-model-tiers.py --dry-run
 必须逐条阅读上游变更及其 diff，不能只凭 commit 标题决定合并方式。合并后归一化检查应报告
 0 个待改文件；计数反证检查应让所有被植入的错误值被门禁捕获。
 
+### 无共同祖先时按内容同步
+
+历史标题改写或独立快照可能让 `HEAD` 与 `upstream/main` 没有共同祖先。此时
+`HEAD..upstream/main` 的提交计数不是更新量，三点 diff 也不能用来证明可以快进。
+`sync-check.py` 必须在这种情况下停止并报告需要人工处理；维护者应按功能选择上游文件，
+逐项比较 `git diff HEAD upstream/main -- <path>`，完成 WorkBuddy 适配，不得直接合并或整仓覆盖。
+
+本次内容基线：`fe7077463c06e6d1572bb6c13d1b00525a4ff28e`（上游 v2.9.2，2026-11-08 GMT+8）。
+下一次同步先比较该基线之后的上游提交，再检查本仓库尚未吸收的改动。
+
 ### `port-from-claude.py` 用法
 
 机械移植脚本固定保留在 `scripts/port-from-claude.py`。它通过脚本位置解析仓库根目录，
