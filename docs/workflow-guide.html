@@ -2828,6 +2828,7 @@ WorkBuddy 调用 /data-analysis，它在内部：
 <section id="sec-setup" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> 起步</h1>
 <p>开始时需要完成四件事：安装 WorkBuddy；在 GitHub 上复制一份模板仓库（fork），再克隆到本机；运行一次 <code>./scripts/install-hooks.sh</code>，安装提交前自动检查（pre-commit 门禁）；最后粘贴一段提示词。其余配置交给 WorkBuddy 处理。运行安装脚本前，<code>.githooks/pre-commit</code> 不会生效，执行 <code>git commit</code> 时也不会运行这套检查。门禁脚本依赖 Python 3，macOS 和多数 Linux 发行版已经自带。</p>
+<p>下面这类 <code>./scripts/...</code> 命令在 macOS / Linux 的终端直接运行；Windows 请用 Git Bash 运行，需要 PowerShell 的步骤会单独标注。首次出现的安装命令都会说明适用的系统。</p>
 <section id="sec-prerequisites" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="sec-prerequisites"><span class="header-section-number">2.1</span> 前置条件</h2>
 <table class="caption-top table">
@@ -2938,12 +2939,13 @@ WorkBuddy 调用 /data-analysis，它在内部：
 <li><label><input type="checkbox">运行一次 <code>./scripts/install-hooks.sh</code>，安装提交前自动检查（pre-commit 门禁）；之后每次 <code>git commit</code> 前都会运行</label></li>
 <li><label><input type="checkbox">新建任务，点击输入框左下角的<strong>选择工作空间</strong>，选中这个项目目录</label></li>
 <li><label><input type="checkbox">填入项目细节后粘贴起始提示词</label></li>
-<li><label><input type="checkbox">等 WorkBuddy 按项目情况修改 <code>CODEBUDDY.md</code></label></li>
-<li><label><input type="checkbox">批准配置计划</label></li>
+<li><label><input type="checkbox">审阅 WorkBuddy 提出的配置计划，批准后再让它修改 <code>CODEBUDDY.md</code></label></li>
+<li><label><input type="checkbox">确认改动符合获批范围</label></li>
 <li><label><input type="checkbox">让 WorkBuddy 完成一项任务，例如<em>「审一遍我的幻灯片」</em>或<em>「做一讲讲 [topic]」</em></label></li>
 <li><label><input type="checkbox">批准任务计划，观察执行过程并审读产出</label></li>
 </ul>
 <p>完成这些步骤即可。代理、钩子和规则会按各自机制运行；<code>install-hooks.sh</code> 运行成功后，提交门禁才会生效。</p>
+<p>关于“批准后怎么做”：首次配置时，批准的是配置计划，WorkBuddy 会按获批方案修改文件；实施类任务（例如 <code>/create-lecture</code>、<code>/slide-excellence</code>）批准的是任务计划，批准后需要由你再次发起实施命令，它不会自动开始。下文“起步提示词”和对应技能章节会各给一条示例原话。</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">

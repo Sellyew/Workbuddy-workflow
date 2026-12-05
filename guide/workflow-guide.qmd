@@ -185,6 +185,8 @@ WorkBuddy 调用 /data-analysis，它在内部：
 
 开始时需要完成四件事：安装 WorkBuddy；在 GitHub 上复制一份模板仓库（fork），再克隆到本机；运行一次 `./scripts/install-hooks.sh`，安装提交前自动检查（pre-commit 门禁）；最后粘贴一段提示词。其余配置交给 WorkBuddy 处理。运行安装脚本前，`.githooks/pre-commit` 不会生效，执行 `git commit` 时也不会运行这套检查。门禁脚本依赖 Python 3，macOS 和多数 Linux 发行版已经自带。
 
+下面这类 `./scripts/...` 命令在 macOS / Linux 的终端直接运行；Windows 请用 Git Bash 运行，需要 PowerShell 的步骤会单独标注。首次出现的安装命令都会说明适用的系统。
+
 ## 前置条件 {#sec-prerequisites}
 
 | 要求 | 它是什么 | 怎么搞到 |
@@ -243,12 +245,14 @@ $env:SLIDE_QA_PYTHON = "$HOME\.venvs\slide-qa\Scripts\python.exe"
 - [ ] 运行一次 `./scripts/install-hooks.sh`，安装提交前自动检查（pre-commit 门禁）；之后每次 `git commit` 前都会运行
 - [ ] 新建任务，点击输入框左下角的**选择工作空间**，选中这个项目目录
 - [ ] 填入项目细节后粘贴起始提示词
-- [ ] 等 WorkBuddy 按项目情况修改 `CODEBUDDY.md`
-- [ ] 批准配置计划
+- [ ] 审阅 WorkBuddy 提出的配置计划，批准后再让它修改 `CODEBUDDY.md`
+- [ ] 确认改动符合获批范围
 - [ ] 让 WorkBuddy 完成一项任务，例如*「审一遍我的幻灯片」*或*「做一讲讲 [topic]」*
 - [ ] 批准任务计划，观察执行过程并审读产出
 
 完成这些步骤即可。代理、钩子和规则会按各自机制运行；`install-hooks.sh` 运行成功后，提交门禁才会生效。
+
+关于“批准后怎么做”：首次配置时，批准的是配置计划，WorkBuddy 会按获批方案修改文件；实施类任务（例如 `/create-lecture`、`/slide-excellence`）批准的是任务计划，批准后需要由你再次发起实施命令，它不会自动开始。下文“起步提示词”和对应技能章节会各给一条示例原话。
 :::
 
 ::: {.callout-tip collapse="true"}
