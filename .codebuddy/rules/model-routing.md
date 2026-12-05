@@ -8,8 +8,8 @@ paths:
 
 > **[WorkBuddy 适配]** 上游规则以 Claude Code 的四个模型层和 `effort` 轴为基础，其中包括 `Fable`。
 > 本平台**只有三档**：`default` / `lite` / `reasoning`，没有第四层。
-> 本平台也有 `effort` 轴，但它独立于模型档位：代理在 frontmatter 中用 `effort:` 设置，取值范围为 `minimal`–`max`，另有 `/effort` 命令。它调整的是**思考预算**，不会改变模型档位。**写在技能中无效。**
-> 两个轴彼此正交，因此下文先说明模型档位，最后单独说明 effort。
+> 本平台也有 `effort` 配置，但它独立于模型档位：代理在 frontmatter 中用 `effort:` 设置，取值范围为 `minimal`–`max`，另有 `/effort` 命令。它调整的是**思考强度**，不会改变模型档位。**写在技能中无效。**
+> 模型档位和思考强度分别设置，因此下文先说明模型档位，最后单独说明 effort。
 > 上游归属与同步契约见 [`docs/maintenance/UPSTREAM.md`](../../docs/maintenance/UPSTREAM.md)。
 
 **应根据任务需要的判断能力选择模型档位。**机械任务使用 `lite`，审读与批评使用 `default`，只有高度依赖判断的任务才使用 `reasoning`。Aider 的架构师/编辑分工是这种分工在社区中的标准形式。
@@ -20,7 +20,7 @@ paths:
 |---:|---|---|
 | ~70% | **`lite`** | 机械任务：文件改名、引文格式转换、TikZ 抽取、文献库校验、套用校对修正、简单检索和文件查找 |
 | ~20% | **`default`** | 审读与批评：`r-reviewer`、`slide-auditor`、`proofreader`、`quarto-fixer`、`humanize-auditor` |
-| ~10% | **`reasoning`** | 高度依赖判断的任务：`editor`、`methods-referee`、`domain-referee`、`claim-verifier`、`quarto-critic`、`tikz-reviewer`、`domain-reviewer`，以及负责非平凡关卡的 `verifier` |
+| ~10% | **`reasoning`** | 高度依赖判断的任务：`editor`、`methods-referee`、`domain-referee`、`claim-verifier`、`quarto-critic`、`tikz-reviewer`、`domain-reviewer`，以及负责复杂核验的 `verifier` |
 
 在代理的 YAML frontmatter 中，用 `model:` 为每个代理设置档位：
 
@@ -33,7 +33,7 @@ model: default
 
 技能也可以在 `SKILL.md` 的 frontmatter 中使用同一字段。任务本身跨越多个档位的技能可以不设置该字段，此时继承会话默认值。例如，`/review-paper --peer` 会派出使用不同档位的代理。
 
-## effort 与档位是两个正交的轴
+## effort 与模型档位分别设置
 
 模型档位决定**使用哪个模型**，`effort` 决定**该模型投入多少思考**。两者都能控制成本，但不能互相替代：
 
@@ -44,8 +44,8 @@ model: default
 成本控制必须遵守以下顺序：
 
 1. **先降低模型档位，再降低 effort。**换档会更换模型，不同档位的价差通常大于同一档位内不同思考预算的价差；即使把 `effort` 降到 `minimal`，使用的仍是同一个模型。
-2. **关卡代理的模型档位和 effort 都不能降低。**`editor`、`domain-referee`、`methods-referee`、`claim-verifier` 应保持 `reasoning` + `effort: high`。原因见下面的反面模式。
-3. **控制成本应优先缩小上下文，而不是降低模型档位。**独立上下文的子代理只阅读自己负责审读的材料，成本远低于让一个大模型读取整套仓库。这也是 `orchestrator-protocol.md` 的扇出既能降低成本又能提高质量的原因。
+2. **把关代理的模型档位和 effort 都不能降低。**`editor`、`domain-referee`、`methods-referee`、`claim-verifier` 应保持 `reasoning` + `effort: high`。原因见下面的反面模式。
+3. **控制成本应优先缩小上下文，而不是降低模型档位。**独立上下文的子代理只阅读自己负责审读的材料，成本远低于让一个大模型读取整套仓库。这也是 `orchestrator-protocol.md` 的并行审读既能降低成本又能提高质量的原因。
 
 ## 为什么不是所有代理都用 `reasoning`
 
@@ -67,7 +67,7 @@ model: default
 
 - **TikZ → SVG 抽取**：如果把 `/extract-tikz` 的编译与转换步骤交给代理，就使用这一档。该技能目前以内联方式运行，唯一的代理 `tikz-reviewer` 使用 `reasoning` 档。
 - **文献格式 / 引文改写**：如果增加修正路径，就使用这一档。`/validate-bib` 目前只报告问题，不自动修正。
-- **记忆晋升投票**（`promote-memory-council`）。
+- **记忆收录投票**（`promote-memory-council`）。
 - **套用校对修正**：修正属于「把 X 换成 Y」这类机械操作时使用。
 - **文件改名 / 查找替换。**
 
@@ -88,7 +88,7 @@ model: default
 - **Quarto 批评者**（`quarto-critic`）：对抗式对齐 QA 需要较强的判断能力，才能发现细微的视觉漂移。
 - **TikZ 审阅者**（`tikz-reviewer`）：执行测量规则需要精确的空间推理。
 - **领域审阅者**（`domain-reviewer`）。
-- **`verifier`**：为非平凡提交把关时使用。
+- **`verifier`**：为复杂提交把关时使用。
 
 ## 什么时候「不定档位」仍然合理
 
@@ -104,7 +104,7 @@ model: default
 
 Aider 的模式让同一个模型同时规划和执行。我们刻意采用不同做法，因为同一模型自配对会产生相关误差。我们的分工让架构侧与编辑侧使用**不同档位**，这种多样性也是成本控制的一部分。
 
-### 推论：挑战者 ≠ 审计者同档（这是一条防线，不是一项待建功能）
+### 推论：挑战者与审计者不得使用同一模型档位（这是一条防线，不是一项待建功能）
 
 如果将来增加显式的*挑战者 → 审计者*步骤，例如「先审计再打分」或「真相是一个过程」这类验证器，让一个代理反驳断言、另一个代理裁决，那么挑战者**必须**使用与审计者不同的档位。同档模型会共享盲区，同档挑战者因此可能把相关误差包装成「独立确认」。
 
@@ -116,7 +116,7 @@ Aider 的模式让同一个模型同时规划和执行。我们刻意采用不�
 
 ## 交叉引用
 
-- [`.codebuddy/rules/cross-artifact-review.md`](cross-artifact-review.md) —— 论文 ↔ 代码依赖图（与路由正交，但常在相同时刻被调用）。
+- [`.codebuddy/rules/cross-artifact-review.md`](cross-artifact-review.md) —— 论文 ↔ 代码依赖图（与模型路由分别设置，但常在相同时刻被调用）。
 - [`.codebuddy/rules/post-flight-verification.md`](post-flight-verification.md) —— CoVe / 独立上下文核查（按上面「反面模式：把高判断力代理降档」，`claim-verifier` 应留在 `reasoning`）。
 - [`agent-fleet.md`](../references/agent-fleet.md) —— 每个代理钉在哪一档，与这里的分工一致。
 

@@ -56,9 +56,9 @@ WorkBuddy 在你的电脑上运行，可以访问文件系统、终端和 git。
 | 跑 shell 命令 | 编译 LaTeX、运行 R 脚本、渲染 Quarto |
 | 访问 git 历史 | 在对话中处理提交、PR 和分支 |
 | 持久记忆 | 通过 CODEBUDDY.md 和 MEMORY.md 跨会话保留信息 |
-| 编排器运行时 | `/seven-pass-review`、`/deep-audit`、`/review-paper --peer` 等技能在内部执行扇出、归并和裁判；`/qa-quarto` 与 `/review-paper --adversarial` 执行批评、修复和空轮收敛 |
-| 多代理工作流 | 18 个科研或审读代理，加上 1 个 Harness 自检代理 `ping`，共 19 个；科研或审读代理覆盖校对、版面、教学法、代码审查、事实核查、AI 文风审计、模拟和 R 包审查 |
-| 质量审读 | `/commit` 在内部给出建议性评分，未达到阈值时停止并询问是否覆盖；目标为提交 80 分、PR 90 分、优秀 95 分 |
+| 编排器运行时 | `/seven-pass-review`、`/deep-audit`、`/review-paper --peer` 等技能会同时安排多个审阅者，汇总结果后交给裁判裁定；`/qa-quarto` 与 `/review-paper --adversarial` 反复批评和修复，连续两轮没有新的重要发现就停止 |
+| 多代理工作流 | 18 个科研或审读代理，加上 1 个系统自检代理 `ping`，共 19 个；科研或审读代理覆盖校对、版面、教学法、代码审查、事实核查、AI 文风审计、模拟和 R 包审查 |
+| 质量审读 | `/commit` 在内部给出建议性评分；未达到阈值时会停止，并询问你是否仍要越过分数阈值继续。目标为提交 80 分、PR 90 分、优秀 95 分 |
 | 无头 / 脚本化 | 桌面端不提供此能力；需另装 CodeBuddy Code CLI，再运行 `codebuddy -p "compile all lectures" -y` |
 | 浏览器桥接 | 用 `/remote-control` 在手机上继续会话 |
 
@@ -70,11 +70,11 @@ WorkBuddy 在你的电脑上运行，可以访问文件系统、终端和 git。
 这个案例以幻灯片为主，但代理、编排器和质量门禁同样适用于研究论文、数据分析与项目申请书。
 :::
 
-## 整套东西怎么咬合在一起
+## 各部分如何协作 {#整套东西怎么咬合在一起}
 
 安装前需要先理解一点：**技能封装了大部分执行细节**。你用日常语言说明目标，WorkBuddy 选择合适的技能，技能再调用相应的代理和检查。仓库中没有等待计划批准的全局守护进程，具体工作由你调用的技能在内部完成。
 
-### 你做什么 vs 技能做什么
+### 你做什么，技能做什么 {#你做什么-vs-技能做什么}
 
 | 你做 | 技能做（一旦被调用） |
 |--------|-------------------------------|
@@ -138,10 +138,10 @@ WorkBuddy 调用 /data-analysis，它在内部：
 
 :::
 
-### 你从不直接碰的东西
+### 日常使用无需直接调用的部件 {#你从不直接碰的东西}
 
-- **代理**：由技能调用的专职审阅者，不由你直接调用。
-- **钩子**：按事件自动触发，你无需手动运行。
+- **代理**：通常由技能调用的专职审阅者，日常使用时无需你直接调用。
+- **钩子**：通常按事件自动触发，你无需手动运行。
 - **规则**：按文件路径自动加载。
 
 ### 技能：你唯一可能亲手敲的命令
@@ -183,7 +183,7 @@ WorkBuddy 调用 /data-analysis，它在内部：
 
 # 起步 {#sec-setup}
 
-开始时需要完成四件事：安装 WorkBuddy，fork 仓库，运行一次 `./scripts/install-hooks.sh` 以启用真正的 pre-commit 门禁，再粘贴一段提示词。其余配置交给 WorkBuddy 处理。运行安装脚本前，`.githooks/pre-commit` 不会生效。门禁脚本依赖 Python 3，macOS 和多数 Linux 发行版已经自带。
+开始时需要完成四件事：安装 WorkBuddy；在 GitHub 上复制一份模板仓库（fork），再克隆到本机；运行一次 `./scripts/install-hooks.sh`，安装提交前自动检查（pre-commit 门禁）；最后粘贴一段提示词。其余配置交给 WorkBuddy 处理。运行安装脚本前，`.githooks/pre-commit` 不会生效，执行 `git commit` 时也不会运行这套检查。门禁脚本依赖 Python 3，macOS 和多数 Linux 发行版已经自带。
 
 ## 前置条件 {#sec-prerequisites}
 
@@ -202,7 +202,30 @@ WorkBuddy 调用 /data-analysis，它在内部：
 | [Quarto](https://quarto.org) | 制作网页幻灯片 | [quarto.org/docs/get-started](https://quarto.org/docs/get-started/) |
 | R | 绘图与数据分析 | [r-project.org](https://www.r-project.org/) |
 | [gh CLI](https://cli.github.com/) | 处理 PR 工作流 | `brew install gh`（macOS） |
-| Playwright for Python | 用 `scripts/slide-qa.py` 在真实浏览器中测量幻灯片溢出 | `python3 -m venv ~/.venvs/slide-qa && ~/.venvs/slide-qa/bin/pip install playwright`，然后 `export SLIDE_QA_PYTHON=~/.venvs/slide-qa/bin/python`，使用已安装的 Chrome |
+| Playwright for Python | 用 `scripts/slide-qa.py` 在真实浏览器中测量幻灯片溢出 | 使用已安装的 Chrome；按下方对应系统的步骤安装并设置 `SLIDE_QA_PYTHON` |
+
+**macOS / Linux（bash 或 zsh）：**
+
+```bash
+python3 -m venv ~/.venvs/slide-qa && ~/.venvs/slide-qa/bin/pip install playwright
+export SLIDE_QA_PYTHON=~/.venvs/slide-qa/bin/python
+```
+
+`export` 只对当前终端有效。要让以后新开的终端也使用这项设置，把同一行 `export` 命令写入你所用 shell 的启动文件，再新开终端。
+
+**Windows PowerShell：**
+
+```powershell
+py -m venv "$HOME\.venvs\slide-qa"
+& "$HOME\.venvs\slide-qa\Scripts\python.exe" -m pip install playwright
+$env:SLIDE_QA_PYTHON = "$HOME\.venvs\slide-qa\Scripts\python.exe"
+```
+
+`$env:` 这一行只对当前 PowerShell 窗口有效。要为当前 Windows 用户持久设置，再运行下面这条命令，然后新开 PowerShell 窗口：
+
+```powershell
+[Environment]::SetEnvironmentVariable("SLIDE_QA_PYTHON", "$HOME\.venvs\slide-qa\Scripts\python.exe", "User")
+```
 
 ::: {.callout-note}
 ## 这要花多少钱？
@@ -216,8 +239,8 @@ WorkBuddy 调用 /data-analysis，它在内部：
 ## 第 1 天清单
 
 - [ ] 安装 WorkBuddy 桌面客户端（[官网](https://www.workbuddy.cn/)）
-- [ ] fork 仓库并 clone 到本地
-- [ ] 运行一次 `./scripts/install-hooks.sh`，启用真正的 pre-commit 门禁
+- [ ] 在 GitHub 上复制一份模板仓库（fork），再克隆（clone）到本机
+- [ ] 运行一次 `./scripts/install-hooks.sh`，安装提交前自动检查（pre-commit 门禁）；之后每次 `git commit` 前都会运行
 - [ ] 新建任务，点击输入框左下角的**选择工作空间**，选中这个项目目录
 - [ ] 填入项目细节后粘贴起始提示词
 - [ ] 等 WorkBuddy 按项目情况修改 `CODEBUDDY.md`
@@ -235,7 +258,7 @@ WorkBuddy 调用 /data-analysis，它在内部：
 
 **WorkBuddy 似乎没有读取配置文件：**确认任务的工作空间是项目目录**本身**，不是它的父目录。WorkBuddy 从工作空间根目录读取 `.codebuddy/` 和 `CODEBUDDY.md`；如果把父目录设为工作空间，这两处配置都不会读到。
 
-**钩子不触发，也没有通知或提醒：**用 `python3 --version` 检查 Python 3 是否已安装，再用 `chmod +x .codebuddy/hooks/*` 确认钩子文件可以执行。
+**钩子不触发，也没有通知或提醒：**先用 `python3 --version` 检查 Python 3 是否已安装。macOS / Linux 下，再运行 `chmod +x .codebuddy/hooks/*` 赋予钩子文件执行权限，然后重新触发一次钩子；若仍无反应，检查 Python 和钩子注册。Windows 不使用 `chmod`，直接检查 Python 和[附录中的钩子注册](#hooks---automated-enforcement)。
 
 **不知道怎样批准计划：**WorkBuddy 会给出带编号的计划并征求意见。你可以回答「批准」「看着不错」，或要求「第 3 步改一下」，不需要特殊命令。
 
@@ -328,7 +351,7 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 2. **应用数据库**：记录你引用的数据集、论文和 R 包。
 3. **设计原则**：记录已经批准和否决的设计。
 
-**配置权限：**检查 `.codebuddy/settings.json`。模板提供七条兜底 allow 规则：`Bash(*)`、`Edit(**)`、`Write(**)`、`MultiEdit(**)`、`Read(**)`、`WebFetch(*)`、`WebSearch`，同时提供空的 `deny` 列表，因此你不必再添加工具。定制时应按需收窄权限：删除不需要的 allow，或添加 `deny` 规则。例如，可以让受限数据无法进入模型，详见 `TROUBLESHOOTING.md` 中的 "Keep restricted data off the model"。
+**配置权限：**检查 `.codebuddy/settings.json`。模板提供七条兜底 allow 规则：`Bash(*)`、`Edit(**)`、`Write(**)`、`MultiEdit(**)`、`Read(**)`、`WebFetch(*)`、`WebSearch`，同时提供空的 `deny` 列表，因此你不必再添加工具。定制时应按需收窄权限：删除不需要的 allow，或添加 `deny` 规则。例如，要阻止 WorkBuddy 读取受限数据，或将数据、路径和截图发送给模型服务，请在 `.codebuddy/settings.json` 的 `permissions.deny` 中添加供合作者共用的规则；只保护本机时，则写入 `.codebuddy/settings.local.json`。配置后运行 `/permission-check` 检查规则，再尝试读取一个受限路径，确认它被拒绝。`deny` 不能覆盖所有脚本和递归搜索，也不能代替 `/disclosure-check`；完整边界和验证步骤见 `TROUBLESHOOTING.md` 的[「让受限数据不进入模型」](../TROUBLESHOOTING.md#让受限数据不进入模型)。
 
 **试一下：**
 
@@ -349,7 +372,11 @@ python scripts/quality_score.py Slides/MyFirstLecture.tex
 1. **复制所需文件。**复制 `.codebuddy/`、`scripts/`、`templates/`、`.githooks/`、`Preambles/`、`CODEBUDDY.md`、`MEMORY.md`、`TROUBLESHOOTING.md` 和 `CHANGELOG.md`，模板中的文件会链接到后两个文件。还要复制 `quality_reports/`，但只保留目录骨架和 `qualification/LEDGER.md`，不要带入模板自己的计划与日志。最后，把模板的 `.gitignore` 合并到你的 `.gitignore`。
 2. **为你的项目重写 `CODEBUDDY.md`。**填写项目名称、目录树和当前状态，因为这是 WorkBuddy 首先读取的文件。其中指向模板 README 技能表的链接 `README.md#skills-claudeskills` 无法在你的仓库中解析，请改为指向自己的索引，或删除该链接。
 3. **把项目目录和根文件告知仓库卫生门禁。**将自己的每个顶层目录，例如 `paper/`、`code/`，加入 `scripts/check-repo-hygiene.py` 的 `ROOT_ALLOW_DIRS`；将根目录中尚未允许的文件，例如 `Makefile`、`.Rproj`，加入 `ROOT_ALLOW`，并分别写明理由。`output/`、`data/`、`R/`、`tests/` 等布局目录，以及 `DESCRIPTION`、`renv.lock`、`requirements.txt` 等常见 R、Python 环境文件，已经默认允许。
-4. **删除两项专门检查模板文档的检查。**在 `scripts/gate-manifest.py` 的 `GATES` 清单中删除 `name` 为 `surface-sync` 和 `derived-counts` 的两个条目；不要从 `scripts/backtest.sh` 删除 `run` 行，该脚本只负责转发，不包含门禁清单。这两项检查核对的是模板 README、指南和变更日志中的技能、门禁及用例数量，你的项目没有这些文档。删除条目后，还要同步更新 `quality_reports/qualification/LEDGER.md` 中的对应台账行，以及文档中的门禁总数和编号引用。其余检查仍可按原样用于你的项目。
+4. **删除两项专门检查模板文档的检查。**这两项检查核对模板 README、指南和变更日志中的技能、门禁及用例数量，你的项目没有这些文档。请分四步处理：
+   1. 在 `scripts/gate-manifest.py` 的 `GATES` 清单中，删除 `name` 为 `surface-sync` 和 `derived-counts` 的两个条目。不要从 `scripts/backtest.sh` 删除 `run` 行；该脚本只负责转发，不包含门禁清单。
+   2. 删除 `quality_reports/qualification/LEDGER.md` 中与这两项检查对应的台账行。
+   3. 在仍保留的 `README.md`、`guide/workflow-guide.qmd`、`docs/index.html` 和 `CHANGELOG.md` 当前版本段落中，搜索旧门禁总数、`surface-sync`、`derived-counts` 和「第 9–12 道」等编号引用，按新清单更新；不要改写历史版本记录。生成 HTML 应重新渲染，不要手工修改。
+   4. 运行 `./scripts/backtest.sh`，确认其余检查通过，且门禁清单与台账一一对应。其余检查仍可按原样用于你的项目。
 5. **按名称暂存复制进来的文件：**`git add .codebuddy .githooks scripts templates Preambles CODEBUDDY.md MEMORY.md TROUBLESHOOTING.md CHANGELOG.md quality_reports .gitignore`。台账检查要求 git 跟踪钩子文件，模板自带的防线也会拒绝不加区分的 `git add -A`。
 6. **依次运行** `./scripts/validate-setup.sh`、`./scripts/install-hooks.sh` 和 `./scripts/backtest.sh`。
 
@@ -407,7 +434,7 @@ WorkBuddy 先问 3-5 个问题，再把整理好的需求说明写入 `quality_r
 - **MAY**：可以选择的增强项。
 - **清晰度状态**：每个方面标为 CLEAR、ASSUMED 或 BLOCKED。
 
-你批准需求说明后，WorkBuddy 才会规划实现。这能把执行计划期间的方向调整减少 30-50%。
+你批准需求说明后，WorkBuddy 才会规划实现。先确认需求，可以减少执行中的方向变更和返工。
 
 **模板：** `templates/requirements-spec.md`
 
@@ -419,7 +446,7 @@ WorkBuddy 先问 3-5 个问题，再把整理好的需求说明写入 `quality_r
 
 | 层级 | 你用到 | 你得到 | 若……就停在这里 |
 |---|---|---|---|
-| **0 — 一件安全的任务** | 简单提示词；接受前先读 diff | 了解 WorkBuddy 会如何修改*你的*文件 | 你主要需要偶尔协助的助手 |
+| **0 — 一件安全的任务** | 简单提示词；接受修改前，先查看文件差异（diff），确认哪些行被新增、删除或改写，以及是否只改了预期文件 | 了解 WorkBuddy 会如何修改*你的*文件 | 你主要需要偶尔协助的助手 |
 | **1 — 可重复** | 定制过的 `CODEBUDDY.md` + 你真会反复用的 2–3 个技能 | 每次保持一致的质量，无需重新解释 | 你的工作主要是写作与幻灯片 |
 | **2 — 机械门禁** | `install-hooks.sh`、门禁总检套件、编译和渲染检查 | 防止提交内容与仓库实际状态不一致 | 你独立工作，并且信得过自己的审读 |
 | **3 — 对抗式审读** | 独立上下文审阅者、`/vaccinate`、审读回路 | 获得未接触过你推理过程的读者所提出的问题 | 成果只用于内部教学或草稿 |
@@ -435,7 +462,7 @@ WorkBuddy 先问 3-5 个问题，再把整理好的需求说明写入 `quality_r
 
 假设你要校对一份 140 页的讲义，可以这样要求 WorkBuddy：
 
-> 「审一遍这些幻灯片：语法、版面、数学正确性、代码质量、教学流线。」
+> 「审一遍这些幻灯片：语法、版面、数学正确性、代码质量、讲解顺序与节奏。」
 
 WorkBuddy 会通读全文并发现一些问题，但也可能漏掉：
 
@@ -493,7 +520,7 @@ APPROVED   NEEDS WORK
 :::
 
 ::: {.callout-note}
-## 合上视觉回路：先度量渲染，再看一眼
+## 补全视觉检查：先测量渲染结果，再人工查看
 
 上述批评者与修复者回路比较 LaTeX 源和 Quarto 源。自 v2.6 起，它还会测量*渲染后*的成品：`scripts/slide-qa.py` 在无头 Chrome 中加载 HTML，逐页测量溢出，覆盖每个片段状态和标签页，并为每页保存一张截图供批评者读取。此功能需要 Playwright，安装方法见前置条件；没有 Playwright 时，按编排器协议回退为读取源码。
 
@@ -504,13 +531,17 @@ Beamer 侧使用 `scripts/beamer-qa.py`：对编译后的 PDF 逐页生成截图
 
 每个代理负责一个方面，`/slide-excellence`、`/qa-quarto` 等技能则针对具体任务协调多个代理。日常使用时，你不必自己选择代理，合适的技能会完成调用。
 
-**编排器协议**（`.codebuddy/rules/orchestrator-protocol.md`）是一个**实际运行的协议**，基于每个 WorkBuddy 会话都提供的 `Agent` 子代理机制。技能并行调用分叉出去的审阅者，通过确定性门禁归并结构化审查发现，再交给裁判裁定；裁判之后还有一道检查，用来发现裁判编造的结论。流程持续迭代，直到空轮收敛。**触发过程并不自动**：没有后台守护进程会自行启动这个回路，批准计划也**不会**自动触发它。你需要调用 `/qa-quarto`、`/review-paper --adversarial`、`/seven-pass-review` 等技能，由技能在自身范围内运行协议。回路出现分歧时由人裁定，它不会作为自主守护进程运行。
+**编排器协议**（`.codebuddy/rules/orchestrator-protocol.md`）是一个**实际运行的协议**，基于每个 WorkBuddy 会话都提供的 `Agent` 子代理机制。技能先同时安排多个审阅者，再由脚本按固定规则汇总结构化审查发现，交给裁判判断哪些发现成立。另一项检查复核裁判有没有编造结论。连续两轮没有新的重要发现就停止；出现分歧时由你裁定。
 
-目前已由代码实现的流程包括：`/commit`（核验器 + quality_score）、`/qa-quarto`（批评者与修复者回路）、`/review-paper --adversarial`（批评者与修复者回路）、`/slide-excellence`（多代理扇出）、`/review-paper --peer`（编辑 + 2 位审稿人 + 跨产物）、`/seven-pass-review`（7 个透镜扇出 + 幻觉门禁）、`/deep-audit`（扇出 → 裁判 → 修复，空轮收敛）。完整工作流见 [Pattern 2](#pattern-2-contractor-mode-orchestrator)。
+**流程不会自行启动。**没有后台进程会启动这个回路，批准计划也**不会**自动触发它。你需要调用 `/qa-quarto`、`/review-paper --adversarial`、`/seven-pass-review` 等技能，由技能在自身范围内运行协议。它不会在后台持续推进任务。
+
+目前已由代码实现的流程包括：`/commit`（核验器 + quality_score）、`/qa-quarto`（批评者与修复者回路）、`/review-paper --adversarial`（批评者与修复者回路）、`/slide-excellence`（并行派出多个代理）、`/review-paper --peer`（编辑 + 2 位审稿人 + 跨产物）、`/seven-pass-review`（7 个审查视角 + 幻觉核验）、`/deep-audit`（并行审读 → 裁判 → 修复，连续两轮没有新的真问题就停止）。完整工作流见[模式 2](#pattern-2-contractor-mode-orchestrator)。
 
 ## 质量审读：80/90/95 体系 {#sec-quality}
 
-[质量门禁规则](#sec-blocks)（`quality-gates.md`）定义了 `/commit` 和各审读技能使用的评分阈值。这些阈值在技能内部属于**建议性标准**。运行 `./scripts/install-hooks.sh` 后，真正的 git pre-commit 钩子 `.githooks/pre-commit` 还会在每次提交时执行门禁总检套件和质量门禁，要求分数 ≥80。只有暂存内容包含 `.codebuddy/hooks/`、`.githooks/`、钩子设置或用例集本身时，pre-commit 才运行钩子用例集；CI 则始终全部运行。确需绕过时，应谨慎使用 `SKIP_QUALITY_GATE=1` 或 `--no-verify`。每份实质产物，包括 `.tex`、`.qmd`、`.R`，都有 0 到 100 的质量分：
+[质量门禁规则](#sec-blocks)（`quality-gates.md`）定义了 `/commit` 和各审读技能使用的评分阈值。技能内部的 80/90/95 分只是建议；`/commit` 未达到阈值时会停止，并询问你是否仍要继续。
+
+安装 pre-commit 钩子后，情况不同：`.githooks/pre-commit` 会在每次提交前强制检查已暂存文件，低于 80 分则拒绝提交。先运行 `./scripts/install-hooks.sh` 才会启用它。只有暂存内容包含 `.codebuddy/hooks/`、`.githooks/`、钩子设置或用例集本身时，pre-commit 才运行钩子用例集；CI 则始终全部运行。确需跳过检查时，应谨慎使用 `SKIP_QUALITY_GATE=1` 或 `--no-verify`，并在提交说明或审读记录中写明理由。每份实质产物，包括 `.tex`、`.qmd`、`.R`，都有 0 到 100 的质量分：
 
 | 分数 | 阈值 | 含义 | 动作 |
 |-------|-----------|---------|--------|
@@ -538,7 +569,9 @@ Beamer 侧使用 `scripts/beamer-qa.py`：对编译后的 PDF 逐页生成截图
 
 但机械质量门禁的能力有限。它结合静态分析和尽力而为的工具检查：`.tex` 文件只接受静态检查，从不编译；Quarto 渲染或 Rscript 解析不可用或超时时，超时时长由 `QUALITY_QUARTO_TIMEOUT`、`QUALITY_RSCRIPT_TIMEOUT` 控制，门禁会把相应项目列为「未核验的检查」，而不是判定失败。这些注记表示检查*尚未完成*，不能当作通过。执行层面的保证仍要依靠真正会编译文件的核验器代理。
 
-`/verify` 提供单独的只读入口，运行同一套全量门禁和暂存文件质量评分；它不提交、不推送、不修复。只有确认 git hook 会执行同一门禁时才避免重复运行，Windows 上无法证明执行行为时保守重跑。复现包的数据清单使用 `scripts/data-inventory.py`，不输出单元格值，但受限数据的整份派生输出仍须审查。`templates/triangulation-ledger.md` 则在运行稳健性检查前固定支持、削弱和不确定的判读，避免事后选择解释。
+`/verify` 提供单独的只读入口，运行同一套全量门禁和暂存文件质量评分；它不提交、不推送、不修复。不确定钩子是否已运行时，就直接运行 `/verify`；Windows 上默认重跑。只有本次提交的钩子输出或 CI 日志明确列出同一套门禁已通过，才无需重复运行。复现包的数据清单使用 `scripts/data-inventory.py`，不输出单元格值，但受限数据的整份派生输出仍须审查。`templates/triangulation-ledger.md` 则在运行稳健性检查前固定支持、削弱和不确定的判读，避免事后选择解释。
+
+全部技能与代理的用户报告遵循中文输出契约：标题、字段、示例、失败原因和下一步使用中文，FINDING、Scorecard、代码、原始日志和状态枚举保持原样。`claim-verifier` 与 `/verify-claims` 的报告已按此契约实测；检索不到来源只表示无法核验，不构成伪造证据。完整清单与机器边界见 `.codebuddy/references/output-contracts-zh.md`。
 
 ::: {.callout-warning}
 ## 到底强制了什么（以及怎么强制）
@@ -547,7 +580,7 @@ Beamer 侧使用 `scripts/beamer-qa.py`：对编译后的 PDF 逐页生成截图
 
 | 检查 | 机制 | 范围 | 失败行为 | 绕过 | 留下的证据 |
 |---|---|---|---|---|---|
-| 门禁总检（12 个门禁） | 脚本，pre-commit + CI | 全仓库一致性和时效性，**以及门禁层自身**：台账覆盖率与钩子接线（第 9 道门禁）、针对目标失效重放防线钩子（第 10 道门禁）、更换宿主后结果是否一致（第 11 道门禁）、幻灯片内容不变量，即引文可解析与每页框数（第 12 道门禁） | **阻断**：拒绝提交 | `--no-verify` | 门禁输出、CI 日志 |
+| 门禁总检（12 个门禁） | 脚本，pre-commit + CI | 全仓库一致性和时效性，**以及门禁层自身**：台账覆盖率与钩子接线（第 9 道门禁）、向每道防线钩子输入预先设计的故障事件，确认它仍会拦截原本要防的操作；再输入正常事件，确认不会误拦（第 10 道门禁）、更换宿主后结果是否一致（第 11 道门禁）、幻灯片内容不变量，即引文可解析与每页框数（第 12 道门禁） | **阻断**：拒绝提交 | `--no-verify` | 门禁输出、CI 日志 |
 | 质量分 ≥ 80 | 脚本，pre-commit | 已暂存的 `.tex`/`.qmd`/`.R` | **阻断**；渲染检查尽力而为，无法完成时记为 `UNVERIFIED`，不判失败 | `SKIP_QUALITY_GATE=1` | 评分报告 |
 | 破坏性 git 防线 | PreToolUse 钩子 | 会话内的 `git` 命令 | **阻断**：拒绝调用 | 你自己在终端里运行 | 钩子消息 |
 | 信任根防线 | PreToolUse 钩子（`Bash`） | 会话内通过 shell 静默写入 `.codebuddy/settings*.json`、`.codebuddy/hooks/`、`.githooks/`；这是尽力而为的绊线，`Edit`/`Write` 仍可通过 | **阻断**：拒绝调用 | `ALLOW_ROOT_OF_TRUST_WRITE=1` | 钩子消息 |
@@ -576,7 +609,7 @@ Anthropic 曾公开承认一次模型质量回退，见[他们 2026 年 4 月 23
 - **跨产物审读规则**要求用生成论文断言的代码核查断言，而不是凭模型直觉判断它们是否「合理」。
 - **HIGH-WARN 使核验报告失败。**编造的引文或数值矛盾会被优先报告；即使模型显得很自信，草稿也不能标为已核验。这条规则只约束报告：`/commit` 和 pre-commit 钩子都不读取 `/verify-claims` 的判定，因此作者仍须自行决定在提交前解决 HIGH-WARN。
 
-Anthropic 那篇文章还提示了一种实证检查方法：运行 `/review-paper --peer <journal> --variance N`（Pass 2C E），观察「我该不该信这份输出？」的答案是否稳定。单个任务上的一次模型质量点估计会掩盖输出方差，而本模板的对抗式审读模式可以显示这种方差。
+Anthropic 那篇文章还提示了一种实证检查方法：同一任务只运行一次，看不出回答会波动。使用 `/review-paper --peer <journal> --variance N`（Pass 2C E）重复运行同一任务，比较各轮对「这份输出可信吗」的结论是否一致。本模板的对抗式审读模式可以显示这种波动。
 :::
 
 ## 当 AI 核对数学时，谁来核对 AI？ {#sec-vaccinate}
@@ -608,13 +641,19 @@ Anthropic 那篇文章还提示了一种实证检查方法：运行 `/review-pap
 5. **与更简单的基线比较。**如果五人代理小组还不如 `grep -n`，就不值得承担它的成本。
 6. **在台账中写一行。**未出现在 `quality_reports/qualification/LEDGER.md` 中的检查器尚未获得资格，其通过结果没有意义。
 
-资格认定还容易漏掉两项工作。第一是测量**噪声底**，即对照完全正确时检查器多久触发一次；有了它，召回率才容易解释。第二是预先标明**运行标签**：预先指定、验证性，还是探索性。运行前写下标签，才能防止日后把探索性扫描当成确认性证据。
+资格认定还容易漏掉两项工作。第一是测量**噪声底**：在完全正确的输入上，检查器误报的频率。有了它，召回率才容易解释。第二是在运行前标明**运行标签**：
+
+- **预先指定**：查看结果前，已经写明要检查什么、怎样判定。
+- **验证性**：用独立材料检验已有断言。
+- **探索性**：用于寻找线索，不能当作确认性证据。
+
+标签要在运行前写入台账，而不是看到结果后补选。例如，在 `quality_reports/qualification/LEDGER.md` 对应行的「测试材料」单元格开头写「运行标签：探索性」。这样可避免日后把探索性扫描当成确认性证据。
 
 ### 越界之后会怎样
 
-只有越界会产生后果，资格边界才有意义。如果一次实测未达到事先确定的边界，应当**撤回**相应默认值：把未通过的功能改为必须显式选择加入，边界本身**绝不**放宽。看到数字后移动边界，只是在描述结果；之后再引用这个边界支持断言，就构成循环论证。
+只有越界会产生后果，资格边界才有意义。如果一次实测低于事先确定的阈值，就取消该功能的默认启用状态，保留用户手动开启；**不要修改阈值**。看到数字后移动边界，只是在描述结果；之后再引用这个边界支持断言，就构成循环论证。
 
-这里选择降级而不是删除，是因为已经读过并接受该数字的人仍可使用它，删除则会破坏记录。完成撤回必须同时满足几个条件：把失败数字、未达到的边界和处置方式发布在用户会看到的发布说明*与*判定产物中；把失败运行保存为负向校准证据；把每个相邻表分别标为受影响或明确不受影响。
+这里选择降级而不是删除，是因为已经读过并接受该数字的人仍可使用它，删除则会破坏记录。完成降级必须同时满足三个条件：把失败数字、未达到的边界和处置方式发布在用户会看到的发布说明*与*判定产物中；保存失败运行及其输入，作为该默认值不可靠的证据；逐一检查所有使用该默认值的表格，分别标注「受影响」或「不受影响」，并说明理由。
 
 ::: {.callout-important collapse="true"}
 ## 被撤回的那个默认值
@@ -647,7 +686,7 @@ Anthropic 那篇文章还提示了一种实证检查方法：运行 `/review-pap
 | [`verification-ladder.md`](https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/references/verification-ladder.md) | 需要完整了解 7 级阶梯：检查器资格认定、确定性门禁、四层产物阶梯、独立性、解析核验、台账和外部裁判 |
 | [`external-oracle-process.md`](https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/references/external-oracle-process.md) | 要把论文或证明交给外部前沿模型，并需要提示词契约、覆盖率清单和裁定协议 |
 | [`provenance-and-ground-truth.md`](https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/references/provenance-and-ground-truth.md) | 正在移植、复现或升级，并准备用「数字对得上」支持一条断言 |
-| [`release-engineering.md`](https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/references/release-engineering.md) | 交付软件而非结果，例如一个包、一个 `.ado` 或一件带版本的复现产物；需要普查提交信息与静默处理、为移植冻结特性矩阵、用哈希声明继承测试，并按 commit 固定下游版本 |
+| [`release-engineering.md`](https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/references/release-engineering.md) | 交付软件而非结果，例如一个包、一个 `.ado` 或一件带版本的复现产物。逐项审查提交信息，以及未报错却跳过问题的处理；固定一份「特性矩阵」，明确移植必须支持的功能；记录每项「继承测试」（沿用上游或既有实现的测试）所对应文件的哈希，用哈希指明测试针对哪个文件版本；用 commit 固定下游版本 |
 
 下面这条命令可以完成其中所有机械检查：
 
@@ -776,7 +815,7 @@ AI 辅助实证工作的常见错误，不只是算错一个数字，还包括�
 ```
 
 ::: {.callout-important}
-## 保持精瘦
+## 保持精简
 
 CODEBUDDY.md 会在每次会话中加载。官方指引建议控制在约 200 行以内；文件越长，指令遵循度越低，内容过载时部分规则可能被静默忽略。详细标准应放入 `.codebuddy/rules/` 中按路径作用域加载的规则，这样只有 WorkBuddy 处理匹配文件时才占用指令预算。
 :::
@@ -928,7 +967,7 @@ argument-hint: "[filename without .tex extension]"
 +-- domain-reviewer.md    # YOUR domain-specific substance review
 ```
 
-### 代理的解剖
+### 代理文件的组成 {#代理的解剖}
 
 每个代理文件由 YAML frontmatter 和详细指令组成：
 
@@ -966,7 +1005,7 @@ Save findings to: quality_reports/[FILENAME]_report.md
 上游 Claude Code 另有实验性的 **Agent Teams** 特性，截至 2026 年 8 月仍处于研究预览阶段，本平台没有该特性。这里使用的是编排器与子代理模式。
 :::
 
-### 多模型策略：成本 vs 质量 {#multi-model-strategy-cost-vs-quality}
+### 多模型策略：成本与质量 {#multi-model-strategy-cost-vs-quality}
 
 ::: {.callout-note}
 ## 三档模型，不是上游的四层
@@ -977,13 +1016,13 @@ Save findings to: quality_reports/[FILENAME]_report.md
 - **`default`**：审读与批评，例如 r-reviewer、slide-auditor、proofreader、quarto-fixer。
 - **`reasoning`**：需要较强判断力的任务，例如 editor、审稿人、claim-verifier 和稿件审读。
 
-代理档位直接在 `.codebuddy/agents/<name>.md` 的 `model:` 字段中指定。技能也会读取 `model:`，但更常见的做法是继承会话默认档位。完整路由配置和「不得降档」反模式见 `.codebuddy/rules/model-routing.md`。**不要在这里硬编码具体型号**，因为型号会变化，档位才是稳定接口；具体型号以 `model-versions.md` 为单一真源。
+代理档位直接在 `.codebuddy/agents/<name>.md` 的 `model:` 字段中指定。技能也会读取 `model:`，但更常见的做法是继承会话默认档位。完整路由配置和「不得降档」反模式见 `.codebuddy/rules/model-routing.md`。**不要在这里硬编码具体型号**，因为型号会变化，档位才是稳定接口。通用模型档位与版本说明的唯一权威来源是 `.codebuddy/references/model-versions.md`；此处只说明配置方式。
 :::
 
 ::: {.callout-tip}
 ## 怎么提示高档位（取自 Anthropic 的 Opus 5.5 提示指南）
 
-- **通过换档调整深度。**需要更短、更快的回答时降到 `lite`，问题更难时升到 `reasoning`。与直接换档相比，「再想想」或「别想太多」这类提示作用更弱，还可能产生反效果。
+- **通过换档调整模型。**需要更短、更快的回答时降到 `lite`，问题更难时升到 `reasoning`。与直接换档相比，「再想想」或「别想太多」这类提示作用更弱，还可能产生反效果。
 - **清楚说明一次，并给出理由。**模型会严格按字面遵循指令，因此应说明目标、约束、约束成立的理由，以及你将如何核验结果。大量使用 `MUST`/`CRITICAL`，或沿用为旧模型编写的冗长分步脚本，如今容易引起过度触发和僵硬执行。
 - **不要要求模型把推理过程写进回答。**这种要求可能被拒绝；可以改为要求论证、证据或一句简短理由。
 - **把粘贴的文本当作数据。**粘贴审稿报告、邮件或网页时，应说明文本类型。其中的指令是要处理的内容，不是需要遵从的指示。
@@ -1018,14 +1057,14 @@ model: reasoning   # pinned per agent-fleet.md (v2.0: no agent inherits)
 
 ### 高级代理配置 {#sec-agent-config}
 
-除模型选择外，代理定义还支持以下配置字段：
+除模型选择外，代理定义还支持以下配置字段。这里先区分两个术语：**工作树**是当前检出的项目文件及未提交改动；**Git worktree** 是连接到同一仓库的额外工作目录。清理工作树不等于删除 Git worktree。
 
 | 字段 | 用途 | 例子 |
 |-------|---------|---------|
 | `model` | 强制指定模型档位 | `lite`, `default`, `reasoning` |
 | `maxTurns` | 限制代理迭代次数 | `10`（避免无限迭代） |
 | `isolation` | 在 git worktree 里运行 | `worktree`（见 [Pattern 12](#pattern-12-branch-isolation)） |
-| `effort`（代理读、技能不读） | 代理 frontmatter 的 `effort:` 调整同一档内的思考预算，不改变模型档位；技能中设置无效 | 见 `.codebuddy/rules/model-routing.md` |
+| `effort`（代理读、技能不读） | 代理 frontmatter 的 `effort:` 调整同一档内的思考强度，不改变模型档位；技能中设置无效 | 见 `.codebuddy/rules/model-routing.md` |
 | `permissionMode` | 限制权限 | `plan`（只读代理） |
 | `tools` | 用白名单指定工具 | `["Read", "Grep", "Glob"]` |
 | `disallowedTools` | 用黑名单指定工具 | `["Write", "Edit"]` |
@@ -1045,7 +1084,7 @@ tools: ["Read", "Grep", "Glob"]
 
 `maxTurns` 用于防止审阅代理无限循环，`tools` 用于确保只应生成报告的代理无法修改文件。
 
-### 成本意识组合：路由与深度预算 {#sec-cost}
+### 成本意识组合：模型档位与思考强度 {#sec-cost}
 
 控制成本主要有两种方法，按影响大小排列如下。
 
@@ -1059,7 +1098,7 @@ tools: ["Read", "Grep", "Glob"]
 
 在 `.codebuddy/agents/<name>.md` 的 frontmatter 中用 `model:` 按代理设置。上游项目采用这种路由后，与全部使用 `reasoning` 相比通常可节省 **50–80%**，机械任务阶段没有观察到质量损失。这个数字是经验估计，不是基准测试结果，尚未在 WorkBuddy 复验。[Augment Code 的路由数据](https://augmentcode.com)记录了社区中相近的分配比例，Aider 的架构者与编辑者分工也采用类似思路；Anthropic 2026 年 4 月 8 日的["解耦大脑与双手"](https://www.anthropic.com/engineering)是这一模式的一手来源。
 
-**2. 控制深度预算。**下面的[深度档位](#sec-effort)一节介绍本平台的**三档**：`default` / `lite` / `reasoning`。**`effort` 是另一项独立设置**：代理 frontmatter 的 `effort:` 可取 `minimal`--`max`，调整同一模型档位内的思考预算，不改变档位；技能中设置它无效。平台没有 `maxEffortLevel` 这类上限设置。
+**2. 控制思考强度（`effort`）。**下面的[模型档位与思考强度](#sec-effort)一节分别介绍两项设置。模型档位为 `default` / `lite` / `reasoning`，决定使用哪个模型；代理 frontmatter 的 `effort:` 可取 `minimal`--`max`，调整同一模型档位内的思考强度，不改变档位。技能中设置 `effort` 无效。平台没有 `maxEffortLevel` 这类上限设置。
 
 日常任务默认使用 `default`，机械任务降到 `lite`。只有假 PASS 代价高昂的检查才指定 `reasoning`。本模板对编辑、两位审稿人和断言核验器采用这一安排，也用于 `/audit-reproducibility`、`/seven-pass-review`、`/simulation-study` 等核验门禁或正确性关键技能，完整清单见 `model-routing.md`。深度搜索、大型重构和最复杂的 `/review-paper` 运行等扩展探索，不必整体换用更高档位；可以把工作拆成范围明确的小调用，只在需要判断的环节使用 `reasoning`。
 
@@ -1074,12 +1113,14 @@ tools: ["Read", "Grep", "Glob"]
 
 ### 无头运行：桌面客户端没有命令行 {#sec-headless}
 
+无头运行指由脚本或定时任务自动调用，不需要你在桌面客户端中逐轮操作；这类用法需要另装 CodeBuddy Code CLI。只在桌面端手动使用模板时，不必安装它。
+
 ::: {.callout-warning}
-WorkBuddy 桌面客户端**不提供命令行入口**，只提供工作空间和任务。如果要在脚本、cron 或例行任务中运行这套工作流，需要另装独立产品 CodeBuddy Code CLI。安装命令为 `npm i -g @tencent-ai/codebuddy-code`，命令为 `codebuddy` 或 `cbc`，配置目录为 `~/.codebuddy`，文档见 <https://www.workbuddy.cn/docs/cli/headless>。非交互调用必须带 `-y`。两者共用引擎，因此 `-p`、`--output-format`、`--setting-sources`、`--disallowedTools` 等标志都可用，但**配置目录彼此独立**。安装前请阅读官方关于「与 WorkBuddy 共存时避免配置冲突」的说明。
+WorkBuddy 桌面客户端**不提供命令行入口**，只提供工作空间和任务。如果要在脚本、定时任务（cron）或例行任务中运行这套工作流，需要另装独立产品 CodeBuddy Code CLI。安装命令为 `npm i -g @tencent-ai/codebuddy-code`，命令为 `codebuddy` 或 `cbc`，配置目录为 `~/.codebuddy`，文档见 <https://www.workbuddy.cn/docs/cli/headless>。非交互调用必须带 `-y`。两者共用引擎，因此 `-p`、`--output-format`、`--setting-sources`、`--disallowedTools` 等标志都可用，但**配置目录彼此独立**。安装前请阅读官方关于「与 WorkBuddy 共存时避免配置冲突」的说明。
 
 本仓库只有 `scripts/run-skill-eval.sh` 依赖 CLI。该脚本用于技能 A/B 评测：分别运行带技能和不带技能的同一个提示词，检查技能是否改变输出。脚本按 `EVAL_CLI` → `codebuddy` → `cbc` → `claude` 的顺序探测；全部找不到时，以 `2` 退出并给出安装命令。**它不参与任何门禁**，因此未安装 CLI 不影响模板的正常使用。
 
-无头运行还有两项环境差异。会话交接钩子和启动时列出未关闭 issue 的功能都根据环境变量判断当前是否为无头运行，而桌面端**不设置** `CLAUDE_CODE_ENTRYPOINT`，引擎中也没有这个变量，所以这两个判断在桌面端不会自动生效。如果要在 cron 中停用它们，应显式导出 `CODEBUDDY_HANDOFF=off` 和 `CODEBUDDY_ISSUES_AT_START=off`，不能依赖平台自动识别。
+无头运行还有两项环境差异。会话交接钩子和启动时列出未关闭 issue 的功能都根据环境变量判断当前是否为无头运行，而桌面端**不设置** `CLAUDE_CODE_ENTRYPOINT`，引擎中也没有这个变量，所以这两个判断在桌面端不会自动生效。如果要在定时任务（cron）中停用它们，应显式导出 `CODEBUDDY_HANDOFF=off` 和 `CODEBUDDY_ISSUES_AT_START=off`，不能依赖平台自动识别。
 :::
 
 ## 设置 --- 权限与钩子 {#settings---permissions-and-hooks}
@@ -1146,7 +1187,7 @@ CLI 不使用桌面选择器，而是按官方优先级确定默认模式：**�
 
 遇到这种情况时，按以下顺序排查：
 
-1. **查看模式选择器。**桌面端只有**默认权限**和**完全访问权限**两档，界面对应键为 `sandbox.defaultPermission` / `sandbox.fullAccessPermission`。上游的 Manual / Auto / Plan / Accept edits / Bypass 五档没有暴露为桌面可选档位，因此遇到「设了 `bypassPermissions` 却没生效」时，应先确认选择器位于哪一档。本仓库**不配置状态行**。已核实桌面渲染层不消费 `statusLine`；引擎是否读取该设置键尚未证实。2026-10-30 核查时，本机客户端包中 `statusLine` 的 8 次命中全是 HTTP 状态行，不能作为引擎读取证据。因此，不要指望状态栏显示模式徽标。
+1. **查看模式选择器。**桌面端只有**默认权限**和**完全访问权限**两档，界面对应键为 `sandbox.defaultPermission` / `sandbox.fullAccessPermission`。上游的 Manual / Auto / Plan / Accept edits / Bypass 五档没有暴露为桌面可选档位，因此遇到「设了 `bypassPermissions` 却没生效」时，应先确认选择器位于哪一档。本仓库**不配置状态行**。已核实桌面界面不读取 `statusLine`；引擎是否读取该设置键尚未证实。2026-10-30 核查时，本机客户端包中 `statusLine` 的 8 次命中全是 HTTP 状态行，不能作为引擎读取证据。因此，不要指望状态栏显示模式徽标。
 2. **运行 `/permission-check`**，分别查看三类信息：`permissions.allow` / `deny` 命中了哪些规则，钩子链拒绝了哪条命令，以及选择器位于哪一档。它不会给出「解析后的模式」，因为本平台没有这一项输出。
 3. **检查会话是否过期。**如果设置在会话开始后修改过，旧会话仍按旧模式运行。请重载窗口，路径为 `Cmd+Shift+P` → "Developer: Reload Window"，再开启新会话。
 4. **检查 `deny` 列表。**任何一层 `deny` 命中都会拦截工具，无论其他位置的 `allow` 如何配置。
@@ -1208,7 +1249,7 @@ You invoke the implementing skill; only then does its orchestrator start executi
 | `Ctrl+G`（计划模式下） | 在 `$EDITOR` 中打开当前计划文件，批准前直接编辑 | 需要精确微调计划，而不必把修改要求口述给 WorkBuddy |
 | 点任务卡片继续 | 回到已有任务继续对话；侧边栏任务列表就是最近几次对话，无需记住 id | 继续跨多天的项目，把任务当作分支使用 |
 | `/checkpoint <slug>` | 将结构化状态快照写入 `quality_reports/checkpoints/`，这是本模板的功能，不是 Anthropic 的 | 停止或交接前，与叙事式会话日志配套使用 |
-| `/goal <verifiable condition>`（CLI / Web UI ACP；桌面端未证实） | [CodeBuddy Code CLI 官方文档](https://www.workbuddy.cn/docs/cli/goal)描述了跨轮目标评估；本机桌面共享引擎有命令注册和 `GoalService`（L2），但没有桌面运行时观测 | 可在官方文档明确覆盖的产品线使用；桌面端不要当作已证实可用的步骤 |
+| `/goal <verifiable condition>`（CLI / Web UI ACP；桌面端未证实） | [CodeBuddy Code CLI 官方文档](https://www.workbuddy.cn/docs/cli/goal)描述了跨轮目标评估；本机桌面共享引擎有命令注册和 `GoalService`，但这只是代码路径证据（L2：找到读取或发射它的函数），没有运行时实测证据（L3：本机真实触发并留下输出）。分级说明见 [`platform-facts.md`](../.codebuddy/references/platform-facts.md#观测级别) | 可在官方文档明确覆盖的产品线使用；桌面端不要当作已证实可用的步骤 |
 | `/fork` | 将对话复制到新的后台会话，同时让你继续当前工作（2026 年 7 月） | 尝试分析的高风险变体，同时保留主线 |
 | `/doctor`（别名 `/checkup`） | 全面检查配置，诊断并修复配置问题（2026 年 7 月） | 更新后，原本正常的功能出现异常 |
 | `/skill-doctor` | 显示每个技能的上下文成本和使用频次（2026 年 9 月） | 清理从不使用的技能，或查看新技能的上下文成本 |
@@ -1218,7 +1259,7 @@ You invoke the implementing skill; only then does its orchestrator start executi
 - **子代理可以在后台运行，分叉模式在交互式会话中默认开启。**子代理运行时，WorkBuddy 可以继续工作；`/fork` 会把对话复制到后台会话。分叉会*继承那段对话*，因此断言核验、审稿等必须独立的审读应使用独立上下文子代理，不能使用分叉。
 - **输出风格：**`/output-style` 用于切换 WorkBuddy 的写作方式。**Concise** 直接给出结果，省略开场白；**Learning** 留出一部分内容由你自己写，适合与 `/scaffold-exercises` 配合用于教学。
 - **`/skill-doctor`** 显示每个技能的上下文成本和使用情况。**`plugin eval`** 用于评估插件在测试用例上的表现，并与无插件基线比较；它属于上游命令行产品，桌面客户端没有对应命令。本仓库可用 `scripts/run-skill-eval.sh` 进行测量，见[上文「无头运行」](#sec-headless)。
-- **控制更新版本：**在 `~/.workbuddy/settings.json` 中设置 `"autoUpdatesChannel": "stable"`，也可同时设置 `minimumVersion`，详见 TROUBLESHOOTING。本平台没有深度上限设置，深度由 `lite` / `default` / `reasoning` 档位决定。
+- **控制更新版本：**在 `~/.workbuddy/settings.json` 中设置 `"autoUpdatesChannel": "stable"`，也可同时设置 `minimumVersion`，详见 TROUBLESHOOTING。本平台没有 `maxEffortLevel` 这类思考强度上限设置；模型档位由 `model:` 决定，思考强度由 `effort` 决定。
 
 **三种常用组合：**
 
@@ -1234,31 +1275,38 @@ You invoke the implementing skill; only then does its orchestrator start executi
 
 **Stop 钩子**在每次回复后运行快速 Python 脚本 `.codebuddy/hooks/log-reminder.py`，不调用 LLM，也不增加模型调用延迟。如果工作树自上次记录以来发生变化，它会向 `quality_reports/session_logs/YYYY-MM-DD_auto.md` 追加一条记录，包括修改过的文件、当前生效的计划，以及任何比编译产物更新的 `Slides/*.tex` 或 `Quarto/*.qmd`。设置 `CODEBUDDY_COMPILE_GATE=block` 后，未编译的产出会阻止会话停止。核验、Beamer-Quarto 同步等行为规范则由 `.codebuddy/rules/` 中自动加载的规则执行，因为这些细微判断需要 WorkBuddy 结合上下文评估。
 
-## 深度档位 --- 成本 vs 彻底程度 {#sec-effort}
+## 模型档位与思考强度 --- 成本与彻底程度 {#sec-effort}
 
-**本平台有两项相互独立的设置：模型档位决定路由，`effort` 决定思考预算。**详见 `.codebuddy/rules/model-routing.md`。模型档位有 `default` / `lite` / `reasoning` 三档，换档会改变模型路由；`effort` 有 `minimal` / `low` / `medium` / `high` / `xhigh` / `max` 六档，也可以用 `/effort` 修改当前会话。代理 frontmatter 中的 `effort:` 会生效，技能中的相同设置不生效。平台没有 `maxEffortLevel` 这类上限设置，见[成本意识组合](#sec-cost)。
+**本平台有两项相互独立的设置：模型档位决定路由，`effort` 决定思考强度。**详见 `.codebuddy/rules/model-routing.md`。模型档位有 `default` / `lite` / `reasoning` 三档，换档会改变模型路由。代理 frontmatter 中的 `effort:` 会生效，技能中的相同设置不生效。平台没有 `maxEffortLevel` 这类上限设置，见[成本意识组合](#sec-cost)。
 
-| 档位 | 深度从哪来 | 学术用途 | 相对成本 |
+**模型档位：**
+
+| 模型档位 | 工作方式 | 学术用途 | 相对成本 |
 |-------|----------|-------------------|---------------|
 | `lite` | 单遍、范围明确，不为多步推理预留 | 快速排版、grep、文件改名 | $ |
 | `default` | 一遍通读 + 局部复核（**默认档**） | 多数起草、分析与审读 | $$ |
 | `reasoning` | 多步推理与自查 | 假 PASS 代价高昂的门禁：审稿报告、断言核验、复现审计 | $$$ |
-| 技能 frontmatter 的 `model:` | 按技能固定档位，调用时使用指定档位 | 让技能始终使用所需深度 | 由指定档位决定 |
-| 代理 frontmatter 的 `model:` | 按代理固定档位，扇出时分别使用各自档位 | 混合配置：批评者 `reasoning`、修复者 `default` | 由指定档位决定 |
+
+**思考强度（`effort`）：**
+
+| 设置方式 | 可选值 | 作用 |
+|---|---|---|
+| 代理 frontmatter 的 `effort:` | `minimal` / `low` / `medium` / `high` / `xhigh` / `max` | 调整同一模型档位内的思考强度，不改变模型档位；技能中设置无效 |
+| 会话中的 `/effort` | 上述档位，另有 `ultracode` | 修改当前会话的思考强度，不改变模型 |
 
 **设置方法：**
 
-- **按会话：**换档会改变本次会话使用的模型档位。`/effort` 可以修改会话内的思考预算，包含一个 `ultracode` 档，但不会改变模型。
-- **按技能：**在技能 frontmatter 中设置 `model:`，不要填写深度数字，见[技能 frontmatter 参考](#skill-frontmatter)。
-- **按代理：**在代理 frontmatter 中设置 `model:`，扇出时对各代理分别生效，见[高级代理配置](#sec-agent-config)。
-- **在提示中：**没有 `ultrathink` 这类可以分配额外深度的关键词，"think hard" 等说法只会被当作普通指令。需要更深入时，应把该步骤交给 `reasoning`，或把任务拆成范围明确的小块。
-- **没有环境变量：**本平台不存在 `CLAUDE_CODE_EFFORT_LEVEL` 这种全局深度开关。模型档位写在配置的 `model:` 字段中，不写在环境中。
+- **按会话：**换档会改变本次会话使用的模型档位。`/effort` 可以修改会话内的思考强度，包含一个 `ultracode` 档，但不会改变模型。
+- **按技能：**在技能 frontmatter 的 `model:` 中只填写 `default`、`lite` 或 `reasoning`，见[技能 frontmatter 参考](#skill-frontmatter)。
+- **按代理：**在代理 frontmatter 中设置 `model:`，并行派发时对各代理分别生效，见[高级代理配置](#sec-agent-config)。
+- **在提示中：**没有 `ultrathink` 这类可以分配额外思考强度的关键词，"think hard" 等说法只会被当作普通指令。需要更深入时，应把该步骤交给 `reasoning`，或把任务拆成范围明确的小块。
+- **没有环境变量：**本平台不存在 `CLAUDE_CODE_EFFORT_LEVEL` 这种全局思考强度开关。模型档位写在配置的 `model:` 字段中，不写在环境中。
 - **钩子读不到档位：**钩子输入中没有 `effort.level` 这类字段，Bash 子进程中也没有 `$CLAUDE_EFFORT`。如果钩子需要按档位分支，应在钩子自己的配置中写明档位。
 
 ::: {.callout-tip}
-## 档位与模型选择搭配
+## 怎样选择模型档位
 
-档位本身就是模型路由，因此不存在两个独立旋钮相乘的「搭配」。对于排版等范围明确的任务，`default` 比 `reasoning` 便宜，也可能得到相近结果，`lite` 的成本则更低。只有真正需要多步推理的任务才值得使用 `reasoning`，例如复杂证明、棘手的数据流水线调试或全面的论文批评。
+先选择模型档位，再按需设置 `effort`；两者分别配置。对于排版等范围明确的任务，`default` 比 `reasoning` 便宜，也可能得到相近结果，`lite` 的成本则更低。只有真正需要多步推理的任务才值得使用 `reasoning`，例如复杂证明、棘手的数据流水线调试或全面的论文批评。
 :::
 
 ## 记忆 --- 跨会话持久化 {#memory---cross-session-persistence}
@@ -1293,9 +1341,9 @@ WorkBuddy 的原生自动记忆位于用户级目录 `~/.workbuddy/projects/<pro
 
 用户 fork 并 `git clone` 后，只会获得通用的根 `MEMORY.md`。原生自动记忆和 `.workbuddy/memory/` 都留在各自本机，不随仓库克隆。
 
-#### `/promote-memory` --- 让经验毕业（v1.9.0）
+#### `/promote-memory` --- 把本机经验整理为通用经验（v1.9.0） {#promote-memory-让经验毕业v1.9.0}
 
-把原生自动记忆中的内容写入根 `MEMORY.md` 前，需要判断哪些 `[LEARN]` 条目能从本机经验变成可提交的通用经验。模板用**五批评者议事会**完成评审，最终仍由用户批准。项目按日工作日志不会自动晋升。
+把原生自动记忆中的内容写入根 `MEMORY.md` 前，需要判断哪些 `[LEARN]` 条目能从本机经验变成可提交的通用经验。模板用**五人评审组**完成评审，最终仍由用户批准。项目按日工作日志不会自动晋升。
 
 `/promote-memory [filter]` 并行运行五个批评者，分别检查：
 
@@ -1305,7 +1353,7 @@ WorkBuddy 的原生自动记忆位于用户级目录 `~/.workbuddy/projects/<pro
 4. **证据**：条目是否说明通用理由和适用边界，并提供现存文件、可运行命令或当前行为作为可复核证据？单次事故或具体案例仅作可选补充。
 5. **格式**：是否以 `[LEARN:category] <原则/总结>` 开头，并包含通用理由、适用边界和当前可复核证据？不强制采用 wrong → right。
 
-5 票中有 3 票以上 YES 时，议事会建议晋升，最终移动仍须用户批准。批评者运行在*隔离的独立上下文*中，看不到彼此的投票，因此可以分别评估各维度，减少相互影响。按照 [model-routing.md](https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/rules/model-routing.md)，这项审读偏机械，批评者使用 `lite`。
+5 票中有 3 票以上 YES 时，五人评审组建议收录，最终移动仍须用户批准。批评者运行在*隔离的独立上下文*中，看不到彼此的投票，因此可以分别评估各维度，减少相互影响。按照 [model-routing.md](https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/rules/model-routing.md)，这项审读偏机械，批评者使用 `lite`。
 
 可以每月进行一次记忆维护，也可以在分享 fork 前或一轮论文、课程交付后运行。记忆维护需要设置提醒并在本地会话中手动调用，因为它由用户触发并读取本机自动记忆，定时例行任务无法代为运行。
 
@@ -1319,7 +1367,7 @@ MEMORY.md 保存长期项目事实，**计划**保存具体任务的执行策略
 
 完整协议见「工作流模式」中的 Pattern 1（[Workflow Patterns](#sec-patterns)）。
 
-### 会话日志 --- 为什么而不只是什么的历史（自动写入）
+### 会话日志 --- 记录决策原因，而不只记录改动（自动写入） {#会话日志-为什么而不只是什么的历史自动写入}
 
 git 提交记录说明改了什么，却不记录*为什么*。会话日志用于补充决策原因。WorkBuddy 在三个时点写入 `quality_reports/session_logs/`：计划刚批准后、实现过程中每当决策发生时，以及会话结束时。只要确实遵守增量记录规则，日志就能在自动压缩丢弃上下文前保存*当时形成*的推理。
 
@@ -1386,6 +1434,8 @@ CODEBUDDY.md、MEMORY.md、计划、会话日志和 GitHub issue 共同构成五
 下面两条防线源于实际事故，不只是偏好。**git 防线**在工作树有未提交改动时拒绝 merge、rebase 或 pull，因为这些操作可能中途终止，也可能在没有明确提示的情况下把未提交工作合并进结果。请先创建带标签且包含未跟踪文件的 stash（`git stash push -u -m <label>`），或先另行处理未跟踪文件；如果确实需要在非干净工作树上操作，可以设置 `ALLOW_DIRTY_MERGE=1`。`--abort` 和 `--continue` 直接豁免，因为它们用于*退出*尚未完成的操作。`--autostash` 不在豁免范围内，只有 `git status --porcelain` 不含任何未跟踪条目时才允许。原因是 `git stash` 默认不会保存未跟踪文件，存在 `??` 行时，autostash 后这些文件仍留在原处。
 
 即使同一条命令会先清理工作树，钩子也会拒绝。例如，`git stash push -m wip && git merge` 必须拆成两步分别运行。早期版本曾尝试根据链式命令文本*预测* merge 运行时工作树是否干净，但多轮对抗式审读不断发现遗漏：stash 参数、stash 子命令、中间插入的命令段、输出重定向、命令替换，以及 `git stash` 默认不保存未跟踪文件这一事实。即使解析器正确判断某条命令会清理工作树，这个判断也可能不成立。因此，现在改为读取工作树的*实际*状态后再决定是否拒绝。
+
+被钩子拦截后，把 `git merge`、`rebase`、`pull` 分别单独运行。不要与其他命令串联、加管道或重定向，也不要在同一行先 `cd` 或赋值；拆成多条命令后再执行。
 
 读取实际状态也有前提，这就是**第 0 条规则：命令必须独立，否则直接拒绝。**`PreToolUse` 钩子在 bash 执行命令前运行，此时读取的状态无法代表后续操作开始时的状态。例如，`printf '\n# note\n' >> analysis.R && git merge main` 在钩子运行时可能仍是干净工作树，到 merge 执行时却已有改动。因此，只有识别为*独立简单命令*的 merge、rebase 或 pull 才会进入工作树检查。只要存在第二个 shell 命令段、管道、重定向、参数中的命令替换或进程替换、分组、`cd`，或同一行上的变量赋值，钩子就直接拒绝，不再读取工作树。
 
@@ -1480,7 +1530,7 @@ Session running → context fills up → PreCompact fires
 |-------|----------|---------|
 | 计划路径 | 会话缓存 | 让 WorkBuddy 能读取计划文件 |
 | 当前任务 | 会话缓存 | 第一个未勾选的 `- [ ]` 条目 |
-| 近期决策 | 会话缓存 | 最新会话日志最后 50 行中至多 3 条类似决策的条目，取最先找到的条目 |
+| 近期决策 | 会话缓存 | 优先打开修改时间最新的人工日志（文件名不以 `_auto.md` 结尾；没有人工日志时才选自动日志），取最后 50 行，按文件原顺序从上到下扫描，选取最先出现的至多 3 条不重复决策；不是从末尾倒序选取 |
 | 压缩注记 | 会话日志 | 供参考的时间戳标记 |
 
 #### 上下文监控
@@ -1526,7 +1576,7 @@ Session running → context fills up → PreCompact fires
 ::: {.callout-note}
 ## 2026 年特性覆盖
 
-了解这些部件后，可以继续查看新增功能：用于成本控制的[深度档位](#sec-effort)、[扩展的钩子事件](#hooks---automated-enforcement)、用于细粒度技能配置的[技能 frontmatter 字段](#skill-frontmatter)、用于控制 WorkBuddy 自主权的[权限模式](#settings---permissions-and-hooks)、[高级代理配置](#sec-agent-config)、[插件](#extending-with-plugins)，以及无头 CLI 模式。每一项都有独立小节，多数位于上文；技能 frontmatter 和插件则在后面的[为你的领域定制](#sec-customize)中介绍。
+了解这些部件后，可以继续查看新增功能：用于成本控制的[模型档位与思考强度](#sec-effort)、[扩展的钩子事件](#hooks---automated-enforcement)、用于细粒度技能配置的[技能 frontmatter 字段](#skill-frontmatter)、用于控制 WorkBuddy 自主权的[权限模式](#settings---permissions-and-hooks)、[高级代理配置](#sec-agent-config)、[插件](#extending-with-plugins)，以及无头 CLI 模式。每一项都有独立小节，多数位于上文；技能 frontmatter 和插件则在后面的[为你的领域定制](#sec-customize)中介绍。
 :::
 
 ---
@@ -1546,7 +1596,7 @@ Session running → context fills up → PreCompact fires
 
 Pattern 7–8、11–12 可以加入任何路线。先跑顺基础顺序，再按需使用这些强化模式。
 
-## Pattern 1 — 计划先行开发 {#pattern-1-plan-first-development}
+## Pattern 1（模式 1）— 计划先行开发 {#pattern-1-plan-first-development}
 
 计划先行要求 WorkBuddy 在处理非琐碎任务时先想清楚，再动手改文件。
 
@@ -1585,7 +1635,7 @@ Non-trivial task arrives
 
 ### 上下文保全
 
-把计划写入磁盘，就是为了让它扛过上下文压缩。规则是：**同一个任务内，让压缩带着你走**，用 `/compact <要保留什么>` 引导压缩；**切换无关任务时用 `/clear`**。两种情况下，计划都仍在磁盘上。
+把计划写入磁盘，就是为了让它扛过上下文压缩。**同一任务继续时，用 `/compact <要保留什么>` 引导压缩**，明确要保留的信息；**切换无关任务时用 `/clear`**。两种情况下，计划都仍在磁盘上。
 
 系统如何在压缩期间自动保存并恢复上下文，详见「构成部件」一节的[上下文存活系统](#context-survival-system-advanced)。
 
@@ -1615,7 +1665,7 @@ Non-trivial task arrives
 如果你同时推进多个项目，可以在每周开头让 WorkBuddy 读取过去一周的所有会话日志，汇总成一份状态报告，列出优先级和未决问题。会话日志已经保存了所需材料，每周复盘只需一个汇总提示词：*「读这周所有会话日志。总结：完成了什么、卡住了什么、我下一步该优先什么？」*
 :::
 
-## Pattern 2 — 任务托管模式（编排器） {#pattern-2-contractor-mode-orchestrator}
+## Pattern 2（模式 2）— 任务托管模式（编排器） {#pattern-2-contractor-mode-orchestrator}
 
 你批准计划并调用负责实现的技能后，编排器会在该技能内部接手。它延续 Pattern 1：计划规定*做什么*，编排器负责*怎么做*，并在技能范围内自主执行。仅批准计划不会触发任何操作，详见「是运行时，不是守护进程」。
 
@@ -1691,7 +1741,7 @@ User: "Translate Lecture 5 to Quarto"
 
 > 「把 Lecture 5 译成 Quarto。直接干。」
 
-在这个模式下，编排器仍执行完整的扇出 → 归并 → 裁判 → 空轮收敛流程，不缩减质量检查，但会跳过当前技能最后的批准停顿。达到质量分数、技能完成或「直接干」均不构成交付授权；提交、推送、发布和部署分别需要你另行明确授权。编排器最后仍会给出摘要，说明完成了什么。
+在这个模式下，编排器仍执行完整的并行派发 → 汇总归并 → 裁判 → 无新增问题轮次流程，连续两轮没有新的重要发现就停止。它不缩减质量检查，但会跳过当前技能最后的批准停顿。达到质量分数、技能完成或「直接干」均不构成交付授权；提交、推送、发布和部署分别需要你另行明确授权。编排器最后仍会给出摘要，说明完成了什么。
 
 ### 与既有技能的关系
 
@@ -1742,7 +1792,7 @@ Follow-up skills you invoke yourself afterwards:
 
 从零编写 TikZ 时，标签经常压住箭头，而编译器不会对此告警。模板提供三层防错措施：
 
-- **[`templates/tikz-snippets/`](https://github.com/Sellyew/Workbuddy-workflow/tree/main/templates/tikz-snippets)**：8 个开箱即用的 TikZ 片段（基础 DAG、中介 DAG、两期 DiD、事件研究、时间轴、回归散点、三步流程图、供需）。每个片段都内置防碰撞规则，包括显式节点尺寸、坐标图和带方位关键词的边标签。
+- **[`templates/tikz-snippets/`](https://github.com/Sellyew/Workbuddy-workflow/tree/main/templates/tikz-snippets)**：8 个开箱即用的 TikZ 片段（基础有向无环图（DAG）、中介有向无环图（DAG）、两期双重差分（DiD）、事件研究、时间轴、回归散点、三步流程图、供需）。每个片段都内置防碰撞规则，包括显式节点尺寸、坐标图和带方位关键词的边标签。
 - **规则 `tikz-prevention.md` + `tikz-measurement.md`**：前者规定上游写作要求（P1–P6），后者给出带公式的六遍碰撞检查协议，涵盖贝塞尔深度、字符宽度和 0.4 cm 边界间隙。两者改编自 Scott Cunningham 的 [MixtapeTools](https://github.com/scunning1975/MixtapeTools)。
 - **[`/new-diagram`](#all-skills) 技能**：从画廊搭建骨架，在编译前运行 P3/P4 预检（`scripts/check-tikz-prevention.py`），再调用 `tikz-reviewer` 并要求它引用度量，重复检查直到 APPROVED。
 
@@ -2017,7 +2067,7 @@ WorkBuddy 可以用 `Agent` 工具**同时创建多个代理**。这不仅适用
 
 [`templates/executor-contract.md`](https://github.com/Sellyew/Workbuddy-workflow/blob/main/templates/executor-contract.md) 规定可派发任务应包含哪些内容：**目标**、判定完成与否的**验收线**、允许改动的具体**路径**、必须通过的**门禁**、必须交回的**产出契约**，以及代理可以**拒绝**任务的条件和方式。代理如果不知道验收线，往往会直接报告成功，因为任务内部没有其他结果可报。
 
-[`templates/screening-rubric.md`](https://github.com/Sellyew/Workbuddy-workflow/blob/main/templates/screening-rubric.md) 处理另一类任务：从论文、数据集、设定或发现中决定保留哪些候选。它要求**明确选择默认判定，而不是把默认值当作固定常量**。以精确率为优先目标时，短名单默认 EXCLUDE；除非候选符合某条书面标准，否则就排除。以召回率为优先目标时不能这样做，因为错误排除不会在下游留下可追溯的记录。两种情况下都要记录每个候选的证据。
+[`templates/screening-rubric.md`](https://github.com/Sellyew/Workbuddy-workflow/blob/main/templates/screening-rubric.md) 处理另一类任务：从论文、数据集、设定或发现中决定保留哪些候选。它要求**明确选择默认判定，而不是把默认值当作固定常量**。**精确率优先**表示宁可少收，尽量避免错收，因此短名单默认 EXCLUDE；除非候选符合某条书面标准，否则就排除。**召回率优先**表示尽量找全、避免漏收，因此不能沿用这一默认值，因为错误排除不会在下游留下可追溯的记录。两种情况下都要记录每个候选的证据。
 
 筛选最后生成一张裁定表，派发者还要抽查少数决定。只有细则的编写者才能判断细则是真正得到执行，还是仅仅被代理引用。一次扇出也必须整波裁定：收齐所有返回，统一核对后再决定，不能哪个代理先完成就先采纳哪个结果。
 
@@ -2133,9 +2183,9 @@ Decision point (1-2 hours):
 |---|---|---|
 | `reduced-form` | 识别可信度、稳健性范围 | 符号、量级、聚类层级、样本构造 |
 | `structural` | 模型设定、参数识别、估计 | 参数是否合理、对未用于校准的矩的拟合、支持范围内的反事实、形式化的识别论证 |
-| `theory+empirics` | 模型-数据对应、预测的锐度、检验设计 | 预测的锐度、检验功效、对非确认性预测的诚实报告 |
+| `theory+empirics` | 模型-数据对应、预测是否具体且能被数据检验、检验设计 | 预测是否具体且能被数据检验、检验功效、对非确认性预测的诚实报告 |
 | `descriptive` | 构念效度、构造、验证 | 构念效度、构造的透明度、对照相关测度的验证 |
-| `formal-theory`（v1.8.0） | 模型的原创性、比较静态的锐度 | 均衡存在性、假设的可处理性、放松假设下的稳健性 |
+| `formal-theory`（v1.8.0） | 模型的原创性、比较静态结论是否明确且可检验 | 均衡存在性、假设是否便于求解和解释、放松假设下的稳健性 |
 | `survey-experiment`（v1.8.0） | 设计、抽样、流失 + 操控检验 | 平衡性、操控检验通过率、流失的不对称、抽样框效度 |
 
 技能内置 R&R 续审：`--r2` / `--r3` 用于回复审稿人的后续轮次，`--stress` 用于敌意编辑压力测试。经济学和政治学的默认设置见 `.codebuddy/references/discipline-cards.md`，包括论文类型频次、主导期刊、预注册规范和代码惯例。fork 者可以扩展到心理学、社会学或公共卫生。
@@ -2185,7 +2235,7 @@ Decision point (1-2 hours):
 6. **「不用 `reset --hard` 怎么撤销？」** 撤销单个文件用 `git checkout -- <file>`，暂时搁置全部改动用 `git stash`。模板的 git 防线正是为了避免破坏性写法。
 :::
 
-Git worktree 会创建一个连接到同一仓库的**独立工作目录**。每个目录可以签出自己的分支，同时共享提交历史。子代理可以通过 `isolation: worktree` 字段使用 worktree，详见[高级代理配置](#sec-agent-config)。
+Git worktree 会创建一个连接到同一仓库的**额外工作目录**。每个目录可以签出自己的分支，同时共享提交历史。子代理可以通过 `isolation: worktree` 字段使用 worktree，详见[高级代理配置](#sec-agent-config)。
 
 ```
 your-project/                     ← main branch (stays clean)
@@ -2327,9 +2377,9 @@ Pattern 5 要求在扩展之前先复现*别人的*结果。本模式处理相�
 
 `passport.yaml`（v1.9.0）以机器可读形式记录**表/图映射**所需的信息：每条数值断言 → 脚本 + 行号 + 输出文件 + 容差 + 核验时间戳。数据编辑模板要求*表格*记录，护照提供*程序化*记录。两者互补，投稿时可以从护照生成 AEA 表格。
 
-护照还包含 AEA 映射未要求的 `appears_in` 字段（v2.5.1），用于防止存缴内容悄悄过期。该字段登记显示某个数字的**每一件**产物，而不只登记生成该数字的表或图。系统按较粗的 `display_precision` 逐对比较显示值；已登记却无法定位的显示判为 FAIL，不能跳过；任何已登记显示在上次核验后被编辑，也会触发 `STALE`，不再局限于脚本或输出发生变化的情况。
+护照还包含 AEA 映射未要求的 `appears_in` 字段（v2.5.1），用于防止提交并存档的复现包内容悄悄过期。该字段登记显示某个数字的**每一件**产物，而不只登记生成该数字的表或图。系统按较粗的 `display_precision` 逐对比较显示值；已登记却无法定位的显示判为 FAIL，不能跳过；任何已登记显示在上次核验后被编辑，也会触发 `STALE`，不再局限于脚本或输出发生变化的情况。
 
-如果存缴中的表格已经重新生成，而某页幻灯片、某张海报或某段摘要仍引用上一版，它可能通过竖向映射，却无法通过横向映射。这正是预期结果。
+如果复现包存档中的表格已经重新生成，而某页幻灯片、某张海报或某段摘要仍引用上一版，它可能通过竖向映射，却无法通过横向映射。这正是预期结果。
 
 #### 用哪种数据许可？按顺序问五个问题
 
@@ -2337,7 +2387,7 @@ Pattern 5 要求在扩展之前先复现*别人的*结果。本模式处理相�
 2. **是否有第三方条款约束某个组成部分？** 商业数据源、行政记录和 DUA 都属于这种情况。这些部分应提供访问说明，而不是直接交付文件。
 3. **你可以公开再分发吗？** 只有可以公开再分发时，才可考虑开放许可，例如 CC-BY，而且许可只适用于你拥有的部分。
 4. **是否存在隐私、IRB 或合同约束？** 如果存在，应采用受限访问或合成数据方案，并在数据可得性声明中写明。
-5. **发表场合实际要求什么？** 区分*强制政策*（完整存缴、DAS）、*推荐模板*和*仓库默认设置*。确实不确定时，应咨询数据提供方或法务，不要猜测。
+5. **发表场合实际要求什么？** 区分*强制政策*（提交并存档的完整复现包、数据可得性声明（DAS））、*推荐模板*和*仓库默认设置*。确实不确定时，应咨询数据提供方或法务，不要猜测。
 
 #### 投稿前清单
 
@@ -2474,7 +2524,7 @@ slide-auditor 检查*技术*质量，例如溢出和间距；pedagogy-reviewer �
 2. **引言结构：** 引言是否遵循某个认可的模板，例如经典式、谜题先行式或贡献先行式？
 3. **逐节审计：** 独立检查数据描述、识别、结果和稳健性。
 4. **论证审计：** 检查逻辑缺口、替代解释和缺失的限定。
-5. **散文质量：** 检查被动语态、层层限定、术语密度和段落衔接。
+5. **行文质量：** 检查被动语态、层层限定、术语密度和段落衔接。
 6. **引文保真：** 每条断言是否都有引文？每条引文是否真实且引用正确？
 7. **「那又怎样」测试：** 回答五个问题：问题是什么？为什么重要？你发现了什么？你怎么知道的？这意味着什么？
 
@@ -2495,7 +2545,7 @@ WorkBuddy: [运行 7 项并行独立审读，每项均看不到其他审读]
 
 ### Pattern 16 — 预注册与投稿纪律 {#pattern-16-preregistration}
 
-**原则：** 在看到实际数据**之前**，固定假设、设计和分析计划。预注册用于防范 p-hacking、HARKing 和分叉小径，在社会科学发表场合也日益成为可信度要求。可以配合 `/checkpoint`，在会话侧记录你承诺了什么以及何时承诺。但如果一份真正的预注册需要充当争议凭据，就必须保留已提交的产物或登记条目。检查点文件只是被 gitignore 的会话状态，不能作为证据。
+**原则：** 在看到实际数据**之前**，固定假设、设计和分析计划。这里要固定的是分析中所有依赖数据的选择路径（分叉小径），例如样本筛选、变量构造、模型和协变量选择；无法事先指定的路径应标为探索性。预注册用于防范 p-hacking、HARKing 和这类事后选择，在社会科学发表场合也日益成为可信度要求。可以配合 `/checkpoint`，在会话侧记录你承诺了什么以及何时承诺。但如果一份真正的预注册需要充当争议凭据，就必须保留已提交的产物或登记条目。检查点文件只是被 gitignore 的会话状态，不能作为证据。
 
 #### 预注册何时要紧
 
@@ -2612,7 +2662,7 @@ research_spec_<topic>.md  ──────→  YYYY-MM-DD_<slug>.md
 **模式。** 请另一家厂商的前沿模型担任审稿人，把它返回的内容视为**候选意见**，不能直接当作判定。
 
 - **先交底：** 说明问题、范围、哪些事项为 HELD（已有裁定，不再重开）、完成标准、所需证据和升级触发条件。
-- **分配覆盖面：** 使用断言清单和跨轮台账，确保各轮意见的并集覆盖率达到 100%，不要只关注最容易阅读的部分。
+- **分配覆盖面：** 使用断言清单和跨轮台账，确保清单中的每一项都至少被一轮审阅，并在台账中勾销；不要只关注最容易阅读的部分。
 - **要求证据：** 每条反对意见都要给出位置、缺陷描述和一个**失败用例**。对意见分类，说明它涉及哪个可信度问题，并计算所有可计算的内容。
 - **裁定：** 使用 CONFIRMED / REFUTED / DOWNGRADED，机械检查优先。
 - **打包修复**，然后最多运行一轮确认。
@@ -2621,13 +2671,13 @@ research_spec_<topic>.md  ──────→  YYYY-MM-DD_<slug>.md
 
 先完成穷尽的内部覆盖，再把外部裁判用于**确认，而不是发现**。这样成本更低，得到的答案也更明确。
 
-**持久归档对话记录。** 外部裁判的每一轮交流都是决策输入；缺少记录，就无法重建该决策。原始记录保存到本机 `quality_reports/oracle_audits/YYYY-MM-DD_topic/`，默认不入库。公开前必须做披露检查；公开断言依赖某次咨询时，提供可重开的脱敏证据，确需公开原始记录时在审查后显式提交。任何依赖咨询的断言都应引用归档证据，而不是聊天窗口或会话记忆。
+**持久归档对话记录。** 外部裁判的每一轮交流都是决策输入；缺少记录，就无法重建该决策。原始记录保存到本机 `quality_reports/oracle_audits/YYYY-MM-DD_topic/`，默认不入库。公开前必须做披露检查；公开断言依赖某次咨询时，提供足以让他人重新核查该结论的脱敏材料，包括所用证据、判定和必要输出；确需公开原始记录时，在审查后显式提交。任何依赖咨询的断言都应引用归档证据，而不是聊天窗口或会话记忆。
 
 ---
 
 ### Pattern 19 — 挑战你自己的结果 {#pattern-19-challenge}
 
-**问题。** 单一设定只是从一个你尚未观察的分布中得到的一次抽样结果。审读无法替代稳健性分析：一项对照研究发现，AI 同行评审基本没有改变跨分析者方差。审读用于发现错误，稳健性则处理另一个问题。
+**问题。** 只运行一种分析设定，无法知道换一组合理选择后结果是否改变。审读无法替代稳健性分析：一项对照研究发现，AI 同行评审基本没有改变跨分析者方差。审读用于发现错误，稳健性则处理另一个问题。
 
 **模式。** 在运行任何分析**之前**，列出称职分析者可能选择的全部分叉，运行完整网格，并报告结果分布。
 
@@ -2636,7 +2686,7 @@ research_spec_<topic>.md  ──────→  YYYY-MM-DD_<slug>.md
 ```
 
 - **给每个分叉标上 `estimand` 或 `estimate`。** 有些选择会改变*被估计的对象*，而不只是估计值，对这些分叉求平均没有意义。估计目标类分叉应单独记录，并在报告中说明。
-- **只有当你愿意在研讨会上为分叉的两个分支辩护时，才把它纳入网格。** 加入无法辩护的备选，只会稀释那些脆弱的格子。
+- **只有当你愿意在研讨会上为分叉的两个分支辩护时，才把它纳入网格。** 加入无法辩护的方案会增加无关结果，掩盖少数真正导致结论变化的设定。
 - **报告哪个分叉驱动了离散度。** 「除了美元成交量与份额成交量之间的选择之外都稳健」，比一整段笼统的稳健性说明更有信息量。
 - **设定曲线用于描述结果分布；具名敏感性统计量用于评估结果对识别假设的敏感性并为其划界**，例如 E-value、Cinelli–Hazlett RV、Oster δ。
 - **预先承诺解读。** 在运行网格**之前**，写下什么结果会支持或削弱这条断言。
@@ -2726,7 +2776,7 @@ WorkBuddy 可以在客户端内创建、预览并托管发布**微信小程序**
 **作者：** Hugo Sant'Anna（UAB）
 **来源：** 上游原项目的 fork
 
-clo-author 将整套工作流的重心从幻灯片转向**研究论文**，以论文（`Paper/main.tex`）为单一真源，并从中生成报告和附录。它的关键架构设计是**对抗式 worker-critic 代理配对**：每个创作型代理都配一名专职批评代理，两者职责严格分开，批评代理不负责创作，创作代理也不评价自己的成果。
+clo-author 将整套工作流的重心从幻灯片转向**研究论文**，以论文（`Paper/main.tex`）为唯一权威版本，并从中生成报告和附录。其他格式由它生成或与之同步，而不是各自维护。它的关键架构设计是**对抗式 worker-critic 代理配对**：每个创作型代理都配一名专职批评代理，两者职责严格分开，批评代理不负责创作，创作代理也不评价自己的成果。
 
 **主要新增能力：**
 
@@ -2878,7 +2928,7 @@ RMSE of ATT estimate. Lower is better. Report coverage rate alongside.
 
 上游 Claude Code 提供多项一方（first-party）命令，包括 `/team-onboarding`、`/autofix-pr`、`/powerup`、Ultraplan、`/loop`、`/fewer-permission-prompts`、`claude agents`。本平台的桌面客户端**没有命令行**，因此无法使用这些命令。本模板用技能或仓库自定义提供相应能力，例如用 `/permission-check` 诊断反复出现权限弹窗的问题，用 `/commit` 执行提交前质量门禁，以及通过 fork 和自定义完成团队接入。
 
-`/goal` 需要单独说明，不能与上述已确认不可用的命令并列。[CodeBuddy Code CLI 官方文档](https://www.workbuddy.cn/docs/cli/goal)明确支持该命令，并介绍了 Web UI / ACP 面板；本机桌面共享引擎也注册了 `/goal` 命令，并实现了 `GoalService`（L2）。不过，截至 2026-11-07，尚无 WorkBuddy 桌面端的运行时观测证据，因此桌面支持状态仍为**未证实**，本指南也不声称「桌面可用」。证据和复核命令见 [`platform-facts.md`](https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/references/platform-facts.md)。
+`/goal` 需要单独说明，不能与上述已确认不可用的命令并列。[CodeBuddy Code CLI 官方文档](https://www.workbuddy.cn/docs/cli/goal)明确支持该命令，并介绍了 Web UI / ACP 面板；本机桌面共享引擎也注册了 `/goal` 命令，并实现了 `GoalService`，但这只是代码路径证据（L2）。不过，截至 2026-11-07，尚无 WorkBuddy 桌面端的运行时实测证据（L3），因此桌面支持状态仍为**未证实**，本指南也不声称「桌面可用」。「未证实」不等于「已确认不可用」。证据和复核命令见 [`platform-facts.md`](https://github.com/Sellyew/Workbuddy-workflow/blob/main/.codebuddy/references/platform-facts.md)。
 
 ## 社区采用情况 {#sec-community}
 
@@ -3013,12 +3063,12 @@ Solution: [How to fix]
 | `disable-model-invocation` | 禁止 WorkBuddy 自动触发技能 | `true` |
 | `user-invocable` | 控制技能是否出现在 `/` 菜单中；菜单不可见不代表引擎没有发现技能，也不代表无法通过 `/name` 调用 | `true`（默认） |
 
-单一真源 [`.codebuddy/references/skill-fields.md`](../.codebuddy/references/skill-fields.md) 列出了全部字段，并将它们分为三类：系统会读取、写了也不生效、会被读取但有害。
+唯一权威来源 [`.codebuddy/references/skill-fields.md`](../.codebuddy/references/skill-fields.md) 列出了全部字段，并将它们分为三类：系统会读取、写了也不生效、会被读取但有害。其他文档引用这份清单，而不是各自维护一份字段定义。
 
 ::: {.callout-warning}
 ## `allowed-tools` 白名单不是绝对安全边界
 
-[WorkBuddy 开放平台](https://open.workbuddy.cn/docs/skill)将 `allowed-tools` 定义为「工具白名单（逗号分隔）」。[CodeBuddy Code CLI 文档](https://www.workbuddy.ai/docs/cli/skills)则写明 “Allowlist of permitted tools” 和 “Restrict which tools a Skill can use”。因此，这里只列技能允许使用的工具，未列出的工具不在白名单内。若要让技能保持只读，应在 `allowed-tools` 中只列只读工具，排除写入工具，同时在正文中声明「不修改被审文件」。白名单和正文约束可以降低误写风险，却不能提供绝对安全保证。你仍须核验模型实际调用了哪些工具，并检查项目的 `permissions.deny` 规则与 PreToolUse 钩子。目前没有 L3 证据表明桌面端存在相反行为。如果某个版本的实测结果不同，必须单独列出客户端版本、最小探针和实际输出。完整说明见 `templates/skill-template.md`。
+[WorkBuddy 开放平台](https://open.workbuddy.cn/docs/skill)将 `allowed-tools` 定义为「工具白名单（逗号分隔）」。[CodeBuddy Code CLI 文档](https://www.workbuddy.ai/docs/cli/skills)则写明 “Allowlist of permitted tools” 和 “Restrict which tools a Skill can use”。因此，这里只列技能允许使用的工具，未列出的工具不在白名单内。若要让技能保持只读，应在 `allowed-tools` 中只列只读工具，排除写入工具，同时在正文中声明「不修改被审文件」。白名单和正文约束可以降低误写风险，却不能提供绝对安全保证。你仍须核验模型实际调用了哪些工具，并检查项目的 `permissions.deny` 规则与 PreToolUse 钩子。目前没有运行时实测证据（L3）表明桌面端存在相反行为。如果某个版本的实测结果不同，必须单独列出客户端版本、一个不会改变文件或配置的最小测试，以及输入和实际输出。完整说明见 `templates/skill-template.md`。
 :::
 
 ::: {.callout-note}
@@ -3168,7 +3218,7 @@ description: Helps with citations
 
 `/deep-audit` 本身就是 `/learn` 从重复工作中提炼出的技能。最初，这套流程靠手工执行了 7 轮一致性审计，每轮并行启动 4 个代理，分别检查指南准确性、钩子代码质量、技能与规则的一致性，以及跨文档计数，随后把这套做法固化为技能。
 
-最初的仓库清理流程现在保留为 `/deep-audit` 的仓库基础设施应用，见 `.codebuddy/skills/deep-audit/references/repo-infrastructure-audit.md`。它仍然启动同样的 4 个代理，随后分诊审查发现、实施修复，并循环到干净为止。空轮收敛（loop-until-dry）规则是连续 2 轮空轮即收敛，同时另设兜底上限。历次审计发现的已知 bug 模式也已整理成表，帮助后续轮次更快发现回归。
+最初的仓库清理流程现在保留为 `/deep-audit` 的仓库基础设施应用，见 `.codebuddy/skills/deep-audit/references/repo-infrastructure-audit.md`。它仍然启动同样的 4 个代理，随后分诊审查发现、实施修复，并循环到干净为止。无新增问题轮次（loop-until-dry）规则是连续 2 轮没有新的真问题即停止，同时另设兜底上限。历次审计发现的已知 bug 模式也已整理成表，帮助后续轮次更快发现回归。
 
 这个技能后来扩展为逐部件的对抗式审计：先拆解产物，为每个部件安排一名独立巡查者，为每条审查发现安排一名独立裁判，再修复并复核。它适用于论文、证明、代码库和一组组论断。
 
@@ -3210,7 +3260,7 @@ WorkBuddy 的**插件**可以把技能、代理、钩子和 MCP 服务器打包�
 
 ## 全部代理
 
-本附录与 README 采用相同的计数口径：18 个科研/审读代理 + 1 个 Harness 自检代理 `ping`，共 19 个。`ping` 是自检子代理，后文列出的 `/hello` 是自检技能。二者只用于证明系统能够发现、派发和调用相应组件，不承担科研或审读职责。
+本附录与 README 采用相同的计数口径：18 个科研/审读代理 + 1 个系统自检代理 `ping`，共 19 个。`ping` 是自检子代理，后文列出的 `/hello` 是自检技能。二者只用于证明系统能够发现、派发和调用相应组件，不承担科研或审读职责。
 
 | 代理 | 文件 | 用途 |
 |-------|------|---------|
@@ -3229,10 +3279,10 @@ WorkBuddy 的**插件**可以把技能、代理、钩子和 MCP 服务器打包�
 | Domain Referee | `.codebuddy/agents/domain-referee.md` | 为 `/review-paper --peer` 按预设审稿取向进行实质审稿（v1.5.0） |
 | Methods Referee | `.codebuddy/agents/methods-referee.md` | 为 `/review-paper --peer` 按论文类型进行方法审稿（v1.5.0；v1.8.0 加入 formal-theory 与 survey-experiment） |
 | Humanize Auditor | `.codebuddy/agents/humanize-auditor.md` | 由 `/humanize` 调用，只读审计学术行文中的 AI 腔（v1.9.0） |
-| Promote-Memory Council | `.codebuddy/agents/promote-memory-council.md` | 五位批评者组成议会，从通用性、陈旧度、冗余、证据和格式五个方面把关，决定是否将 `[LEARN]` 从原生自动记忆晋升到 MEMORY.md；由 `/promote-memory` 调用（v1.9.0） |
+| Promote-Memory Council | `.codebuddy/agents/promote-memory-council.md` | 五人评审组从通用性、陈旧度、冗余、证据和格式五个方面把关，决定是否将 `[LEARN]` 从原生自动记忆晋升到 MEMORY.md；由 `/promote-memory` 调用（v1.9.0） |
 | Sim Reviewer | `.codebuddy/agents/sim-reviewer.md` | 审读蒙特卡洛研究：检查 DGP/估计量匹配、蒙特卡洛标准误、覆盖率与真值对比，以及论断与表格的一致性（v1.10.0） |
 | R Package Reviewer | `.codebuddy/agents/r-package-reviewer.md` | 审读 R 包源码：检查 DESCRIPTION/NAMESPACE 卫生、roxygen、testthat 和 CRAN 政策红线（v1.10.0） |
-| Ping | `.codebuddy/agents/ping.md` | **Harness 自检**子代理：回传固定标记，验证系统能否发现并派发 `.codebuddy/agents/` 中的代理；不承担科研或审查职责 |
+| Ping | `.codebuddy/agents/ping.md` | **系统自检**子代理：回传固定标记，验证系统能否发现并派发 `.codebuddy/agents/` 中的代理；不承担科研或审查职责 |
 
 ## 全部技能 {#all-skills}
 
@@ -3280,15 +3330,15 @@ WorkBuddy 的**插件**可以把技能、代理、钩子和 MCP 服务器打包�
 | `/preregister` | `.codebuddy/skills/preregister/` | 根据研究需求说明生成预注册文档（OSF / AsPredicted / AEA RCT Registry）（v1.8.0） |
 | `/humanize` | `.codebuddy/skills/humanize/` | 只读检测学术行文中的 AI 腔，不改写文本（v1.9.0） |
 | `/compress-session` | `.codebuddy/skills/compress-session/` | 在自动压缩前将当前会话提炼为结构化笔记，记录决策、文件、未决问题、下一步，以及因判为噪声而丢弃的内容（v1.9.0） |
-| `/promote-memory` | `.codebuddy/skills/promote-memory/` | 由五位批评者组成的议会对候选 `[LEARN]` 条目投票，决定是否将其从原生自动记忆晋升到 MEMORY.md（v1.9.0） |
+| `/promote-memory` | `.codebuddy/skills/promote-memory/` | 由五人评审组对候选 `[LEARN]` 条目投票，决定是否将其从原生自动记忆晋升到 MEMORY.md（v1.9.0） |
 | `/stata-replication` | `.codebuddy/skills/stata-replication/` | 搭建端到端 Stata 流水线，并通过 `stata-mcp` MCP 服务器执行；对应 R 优先项目中的 `/data-analysis`（v1.9.0） |
 | `/simulation-study` | `.codebuddy/skills/simulation-study/` | 开展可复现的蒙特卡洛研究：设置 DGP、估计量网格和带种子的重复，计算偏差/RMSE/覆盖率/检验水平/功效，并附上蒙特卡洛标准误（v1.10.0） |
 | `/r-package-check` | `.codebuddy/skills/r-package-check/` | 执行 R 包发布门禁：`devtools::document()` + 测试 + `R CMD check --as-cran` + CRAN 政策分诊（v1.10.0） |
 | `/replication-package` | `.codebuddy/skills/replication-package/` | 组装可直接投稿的 DCAS / openICPSR 复现包；调用 `/audit-reproducibility`，一旦 FAIL 就阻断（v2.0） |
-| `/challenge` | `.codebuddy/skills/challenge/` | 用尚未采用的选择压测一个发现：沿各项离散分析选择绘制设定曲线以描述结果分布，再用 E-value、Cinelli–Hazlett RV、Oster δ 等具名敏感性统计量评估结果对识别假设的敏感性并为其划界 |
+| `/challenge` | `.codebuddy/skills/challenge/` | 检验结果在其他合理分析选择下是否仍成立：沿各项离散分析选择绘制设定曲线以描述结果分布，再用 E-value、Cinelli–Hazlett RV、Oster δ 等具名敏感性统计量评估结果对识别假设的敏感性并为其划界 |
 | `/capture-environment` | `.codebuddy/skills/capture-environment/` | 为计算环境创建快照，包括 renv.lock / sessionInfo / requirements.txt / uv.lock、可选 Dockerfile 和种子（v2.0） |
 | `/power-analysis` | `.codebuddy/skills/power-analysis/` | 为研究设计计算功效、所需样本量或最小可检测效应，支持 RCT、聚类/ICC、多臂或基于模拟的设计，并生成一段供 `/preregister` 使用的方法说明（v2.0） |
-| `/disclosure-check` | `.codebuddy/skills/disclosure-check/` | 对受限数据产出预筛 SDL 违规，包括小格子、dominance 和 PII；出现任何 CRITICAL 即阻断（v2.0） |
+| `/disclosure-check` | `.codebuddy/skills/disclosure-check/` | 对受限数据产出预筛统计披露限制（SDL）违规，包括小样本单元格、少数主体占比过高（dominance）和个人可识别信息（PII）带来的披露风险；出现任何 CRITICAL 即阻断（v2.0） |
 | `/grant-proposal` | `.codebuddy/skills/grant-proposal/` | 根据 `/interview-me` 的研究需求说明撰写基金申请书（NSF/NIH/ERC/基金会），委派 DMP 与设施部分，并检查目标↔方法↔预算是否一致（v2.0） |
 | `/data-management-plan` | `.codebuddy/skills/data-management-plan/` | 起草符合资助方要求的数据管理计划（NSF/NIH 2023/ERC/Horizon）（v2.0） |
 | `/coauthor-brief` | `.codebuddy/skills/coauthor-brief/` | 为合作者生成交接简报，包括 git 差异、逐产物状态、未决问题、本地复现和受限数据步骤（v2.0） |
@@ -3299,9 +3349,9 @@ WorkBuddy 的**插件**可以把技能、代理、钩子和 MCP 服务器打包�
 | `/respond-to-eval` | `.codebuddy/skills/respond-to-eval/` | 将学生课程评教转化为分类的教学改进方案：保留、改变、调查或超范围（v2.0） |
 | `/scaffold-exercises` | `.codebuddy/skills/scaffold-exercises/` | 搭建分级习题集，涵盖分析题、实证题和编程题并附详解；学生版不含答案，答案另行保存（v2.0） |
 | `/new-skill` | `.codebuddy/skills/new-skill/` | 按访谈 → 写出 `SKILL.md` → 运行完整性检查的顺序创建合规技能；README 行、计数、指南和最终门禁另行验收（v2.0） |
-| `/diagnose` | `.codebuddy/skills/diagnose/` | 定位错误或失败实证结果的根因：复现 → 最小化 → 提出假设 → 插桩（二分）→ 修复；`--no-fix` 只定位，不作修改（v2.0） |
+| `/diagnose` | `.codebuddy/skills/diagnose/` | 定位错误或失败实证结果的根因：复现 → 最小化 → 提出假设 → 在关键位置加入临时输出或断言，用二分法缩小出错范围 → 修复；`--no-fix` 只定位，不作修改（v2.0） |
 | `/submission-disclosures` | `.codebuddy/skills/submission-disclosures/` | 生成投稿声明块，包括符合期刊政策的 AI 使用声明、CRediT 角色、利益冲突和数据可得性声明（v2.1） |
-| `/hello` | `.codebuddy/skills/hello/` | **Harness 自检**技能：写出固定标记文件，由调用方核验技能发现、显式调用、参数与工作目录；不承担科研职责 |
+| `/hello` | `.codebuddy/skills/hello/` | **系统自检**技能：写出固定标记文件，由调用方核验技能发现、显式调用、参数与工作目录；不承担科研职责 |
 
 ## 全部规则
 
@@ -3348,7 +3398,7 @@ WorkBuddy 的**插件**可以把技能、代理、钩子和 MCP 服务器打包�
 | Model Routing | `model-routing.md` | `.codebuddy/agents/**/*.md`、`.codebuddy/skills/**/SKILL.md`；规定 70/20/10 的架构师/编辑分工，以及逐代理 `model:` 字段的写法（v1.9.0） |
 | Review Fencing | `review-fencing.md` | `*.tex`、`*.qmd`、`master_supporting_docs/**`、`quality_reports/` 审计目录、`claim-verifier.md`；将审阅者独立性视为**环境**的属性：在检出目录之外提供中性副本、隐去既有结论、先自行审读再看先前发现，并将阳性对照与已提交的答案隔离（v2.5.1） |
 | Stata Code Conventions | `stata-code-conventions.md` | `**/*.do`、`scripts/stata/**`；规范文件头脚手架、带编号的流水线、esttab 表格、聚类纪律和 AEA 合规（v1.9.0） |
-| Simulation Conventions | `simulation-conventions.md` | `**/*simulation*.R`、`**/*_sim.R`、`**/*_mc.R`、`scripts/**/simulations/**`、`explorations/**/*.R`；规定蒙特卡洛纪律：DGP/估计量、L'Ecuyer 播种、蒙特卡洛标准误、覆盖率与真值对比、原始结果留存（v1.10.0）；同时规定**假设体制纪律**：每个脚本的文件头写明估计量、维持的假设、本次放宽的那一条，以及如何核验设定正确，另设假设内/假设外防火墙，并在严重性网格上「只放宽一条」（v2.5.1） |
+| Simulation Conventions | `simulation-conventions.md` | `**/*simulation*.R`、`**/*_sim.R`、`**/*_mc.R`、`scripts/**/simulations/**`、`explorations/**/*.R`；规定蒙特卡洛纪律：DGP/估计量、L'Ecuyer 播种、蒙特卡洛标准误、覆盖率与真值对比、原始结果留存（v1.10.0）；同时规定三类假设条件要求：**文件头必填项**为估计量、维持的假设、本次放宽的假设及设定核验方式；**允许与禁止的假设组合**通过隔离规则区分，基准组合与测试组合只能有一条假设不同；**按严重程度排列测试组合**，每次只放宽一条。例如，基准为「假设 A 成立，假设 B 成立」，测试为「假设 A 成立，放宽假设 B」，不得同时放宽 A（v2.5.1） |
 | R Package Conventions | `r-package-conventions.md` | `R/**`、`tests/**`、`DESCRIPTION`、`NAMESPACE`、`man/**`；规定包源码标准：`R/` 中不写 `library()`、由 roxygen 管理 NAMESPACE，并规范 Imports/Suggests、testthat 3e 和 CRAN 政策（v1.10.0） |
 | Confidential Data | `confidential-data.md` | 受限/涉密数据路径；规定涉密原始数据不得进入 git，并说明避免披露的纪律，供 `/disclosure-check` / `/replication-package` / `/data-management-plan` 使用（v2.0） |
 
@@ -3390,7 +3440,7 @@ WorkBuddy 的**插件**可以把技能、代理、钩子和 MCP 服务器打包�
 **症状：** `xelatex` 报错，或找不到宏包。
 
 **处理方法：**
-1. 用 `which xelatex` 确认已经安装 XeLaTeX
+1. macOS / Linux 用 `which xelatex` 确认已经安装 XeLaTeX；Windows PowerShell 用 `Get-Command xelatex`
 2. 用 `/compile-latex` 编译，也可以直接运行 `scripts/compile-beamer.sh <名字>`；脚本会处理 `TEXINPUTS` 与 `BIBINPUTS`，**包括不同平台使用的分隔符**
 3. 如果缺少宏包，用 TeX Live 安装：`tlmgr install [package]`
 
@@ -3412,9 +3462,10 @@ WorkBuddy 的**插件**可以把技能、代理、钩子和 MCP 服务器打包�
 **症状：** 没有上下文告警或自动会话日志，git 护栏也没有生效。
 
 **处理方法：**
-1. 用 `cat .codebuddy/settings.json | grep hooks` 检查钩子配置
-2. 用 `which python3` 确认 Python 3 可用
-3. 用 `ls -la .codebuddy/hooks/` 检查钩子文件权限
+1. 检查钩子配置：macOS / Linux 运行 `cat .codebuddy/settings.json | grep hooks`；Windows PowerShell 运行 `Select-String -Path .codebuddy/settings.json -Pattern hooks`
+2. 确认 Python 3 可用：macOS / Linux 运行 `which python3`；Windows PowerShell 运行 `Get-Command python`
+3. 检查钩子文件：macOS / Linux 运行 `ls -la .codebuddy/hooks/` 查看权限；Windows PowerShell 运行 `Get-ChildItem -Force .codebuddy/hooks/`，Windows 不使用 POSIX 执行权限
+4. 如果修改了权限或注册，重新触发一次钩子，再观察是否恢复
 
 ### WorkBuddy 不理规则
 
@@ -3439,9 +3490,10 @@ WorkBuddy 的**插件**可以把技能、代理、钩子和 MCP 服务器打包�
 **症状：** 分数低于 80，无法提交。
 
 **处理方法：**
-1. 运行 `/slide-excellence`，取得逐项问题清单
-2. 优先修复关键问题，每条会扣 10 到 20 分
-3. 询问 WorkBuddy：*「还剩哪些关键问题？」*
+1. 先阅读评分报告，定位具体扣分项，不要直接套用某一种产物的修复流程
+2. 按产物选择审读技能：幻灯片用 `/slide-excellence`，论文用 `/review-paper`，R 代码用 `/review-r`，分别取得逐项问题清单
+3. 优先修复关键问题，每条会扣 10 到 20 分；原因不明时再用 `/diagnose`
+4. 修复后重新评分，并询问 WorkBuddy：*「还剩哪些关键问题？」*
 
 ### 技能没被自动调用
 

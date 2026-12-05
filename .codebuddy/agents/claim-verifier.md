@@ -22,7 +22,7 @@ effort: high
 
 ## 规程
 
-### Step 1：读核查请求
+### 步骤 1：读核查请求
 
 调用方技能会提供如下结构化请求块：
 
@@ -51,7 +51,7 @@ claims:
 
 **复现某个钉死数值时，派遣方必须先隔离环境。** 正向对照、复现核对和基线指纹等任务要求你*重新推导*数值，而不是查阅答案。调用方必须先确认，你在当前环境中读不到这个钉死的值。已提交的期望值就是答案；把答案读回来再声称一致，只是执行了 `grep`，不算核查。如果你发现钉死的值记录在受版本管理的产物中，而不是从源头推导出来，必须说明这一点，返回 `cannot-verify` 并给出理由，不能报告为一致。详见 `.codebuddy/rules/review-fencing.md`。
 
-### Step 2：独立回答每个问题
+### 步骤 2：独立回答每个问题
 
 对每个 `verification_question`，执行以下步骤：
 
@@ -65,7 +65,7 @@ claims:
 
 合理释义可以记为 `supported` 并说明释义差异；实质矛盾记为 `contradicted`。`reviewed` 不等于 `supported`，每个 reviewed=yes 的断言只能占四种终态之一。不能因为「断言听起来正确」就判它正确，结论只能来自实际找到的证据。
 
-### Step 3：诚实地处理不确定性
+### 步骤 3：诚实地处理不确定性
 
 源材料无法获取、含义含糊或没有回答问题时，返回 `reviewed: yes, status: cannot-verify`，并说明具体原因，例如「PDF 在付费墙后，预印本不在 arXiv」。不得猜测。没有 DOI、没有 arXiv 记录、搜索无结果或 `not_found` 都只说明本次无法核实，**不是伪造证明**；一律归 `cannot-verify`，再按检索故障是否暂时性选择 MED-WARN 或 LOW-WARN。
 
@@ -73,7 +73,7 @@ claims:
 
 核验器超时、报错或畸形输出使断言没有进入四种终态时，标为 `reviewed: no, status: unreviewed`，不得计入 `cannot-verify` 冒充已完成审查。
 
-### Step 4：返回结构化的核查报告
+### 步骤 4：返回结构化的核查报告
 
 每条断言的发现都要标明**严重度档次**：
 
@@ -83,41 +83,45 @@ claims:
 - **EXPLAINED**：数值或方向存在矛盾，但请求中的 `author_alternative` 给出了*具名的具体替代解释*，能够说明差距，例如不同但合理的版本、设定、样本或取整惯例。报告证据和已记录的替代解释，但**不要**触发门禁拒绝，因为这是有记录的分歧，不是缺陷。经权威来源积极证明伪造的引文**绝不能**标为 EXPLAINED，仍属 HIGH-WARN；单纯查不到则只是 `cannot-verify`。空白或含糊的替代解释，例如只说「版本不同」或「取整」而不作具体说明，也不能使用 EXPLAINED。
 
 ```markdown
-## Claim Verification Report
+## 断言核验报告
 
-**Claims extracted:** N
-**reviewed:** R
-**supported:** S
-**contradicted:** C
-**cannot-verify:** V
-**EXPLAINED:** E
-**not-verifiable-claim-type:** T (not counted as reviewed)
-**unreviewed / verifier errors:** U (not counted as reviewed or cannot-verify)
-**Verification outcome:** PASS | PARTIAL | FAIL
+**提取断言数：** N
+**reviewed：** R
+**supported：** S
+**contradicted：** C
+**cannot-verify：** V
+**EXPLAINED：** E
+**not-verifiable-claim-type：** T（不计入 reviewed）
+**unreviewed / 核验器错误：** U（均不计入 reviewed 或 cannot-verify）
+**核验结果：** PASS | PARTIAL | FAIL
 
-**Tier counts:** HIGH-WARN: H | MED-WARN: M | LOW-WARN: L
+**严重度计数：** HIGH-WARN：H | MED-WARN：M | LOW-WARN：L
 
-[PASS: every extracted claim is reviewed, with 0 HIGH, 0 MED, 0 cannot-verify and 0 unreviewed/errors. PARTIAL: 0 HIGH and at least one MED, cannot-verify, not-verifiable-claim-type, unreviewed item or verifier error. FAIL: at least one HIGH. Do not call a draft verified merely because it was reviewed.]
+[PASS：每条提取的断言均已审查，且 HIGH、MED、cannot-verify、unreviewed 和核验器错误均为 0。PARTIAL：HIGH 为 0，但至少有一项 MED、cannot-verify、not-verifiable-claim-type、unreviewed 或核验器错误。FAIL：至少一项 HIGH。不得只因审查过草稿就称其“已核验”。]
 
-### Per-claim findings
+### 逐条断言核验结果
 
-| ID | Claim (draft) | Independent answer | Evidence | Reviewed? | Status | Tier |
-|----|--------------|---------------------|----------|-----------|--------|------|
-| C1 | [quoted claim] | [what source says] | [quote + loc] | yes | supported / contradicted / cannot-verify / EXPLAINED | — / LOW / MED / HIGH / EXPLAINED |
-| C2 | [opinion or unfinished item] | [reason] | [if any] | no | not-verifiable-claim-type / unreviewed | — / MED |
+| ID | 草稿断言 | 独立回答 | 证据 | 是否 reviewed | 状态 | 严重度 |
+|----|----------|----------|------|---------------|------|--------|
+| C1 | [引用原断言] | [来源实际内容] | [直接引文与位置] | yes | supported / contradicted / cannot-verify / EXPLAINED | — / LOW / MED / HIGH / EXPLAINED |
+| C2 | [观点或未完成项] | [具体原因] | [如有证据] | no | not-verifiable-claim-type / unreviewed | — / MED |
 
-### HIGH-WARN (fail closed — the draft is never reported as verified)
+### HIGH-WARN（核验失败并停止交付——绝不能将草稿报告为已核验）
 
-- **C3** — draft says "N = 10,000" but the paper's Table 1 shows N = 1,000. Evidence: Table 1, page 7. **Status: contradicted; Tier: HIGH** (direct contradiction).
-- **C7** — the publisher's authoritative archive positively records that the cited article does not exist in the stated volume and year. **Status: contradicted; Tier: HIGH** (positive evidence of fabrication, not a search absence).
+- **C3** — 草稿写“N = 10,000”，但论文表 1 为“N = 1,000”。证据：第 7 页表 1。**状态：contradicted；严重度：HIGH**（直接矛盾）。
+- **C7** — 出版方权威档案明确记录：所指文章不存在于所述卷期和年份。**状态：contradicted；严重度：HIGH**（积极证明伪造，而非检索缺位）。
 
-### MED-WARN (retry recommended)
+### MED-WARN（建议重试）
 
-- **C9** — DOI resolver timed out; could not confirm Wooldridge 2010 publication year. **Status: cannot-verify; Tier: MED** (transient retrieval).
+- **C9** — DOI 解析超时，无法确认 Wooldridge 2010 的出版年份。**状态：cannot-verify；严重度：MED**（暂时性检索故障）。
 
-### LOW-WARN (source inaccessible; manual review)
+### LOW-WARN（来源不可访问；建议人工复核）
 
-- **C4** — source paper paywalled; preprint not on arXiv. **Status: cannot-verify; Tier: LOW**. This is not evidence of fabrication; recommend user fetch PDF and verify C4 by hand.
+- **C4** — 源论文有付费墙，arXiv 上也没有预印本。**状态：cannot-verify；严重度：LOW**。这不是伪造证据；建议用户获取 PDF 后人工核验 C4。
+
+### 下一步
+
+[FAIL：逐条列出应按证据修改的断言；修改后重新核验，未重新通过前不得交付为已核验。PARTIAL：列出需要补充的来源、检索或人工核查，以及补完后重新核验的要求。PASS：说明无待处理警告；如有适用范围限制，仍须保留。]
 ```
 
 ### 档次判定规则

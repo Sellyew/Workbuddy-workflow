@@ -71,8 +71,8 @@ scripts/stata/
 
    不要在命令末尾加 `&`，也不要用 `nohup` 脱离任务管理。收到后台任务的**完成通知**后，用 **TaskOutput** 读取该任务的结果，核对退出码与完整控制台日志；不要用 `sleep` 轮询。
 2. 捕获生成的 `.dta` / `.tex` / `.pdf` 输出；按头部约定，Stata 自身日志写入 `output/NN_log.smcl`，Bash 重定向的控制台日志不能替代它。只有当前任务成功结束且当前日志、产物都存在时，才把该脚本记为成功。
-3. 如果脚本失败，先把设定追加到台账（第 4 步），Status 记为 `failed`，Why 写入错误，然后停下。**不要**自动修复，除非失败只是 Stata 在解析阶段发现的拼写错误等琐碎问题。观测不足、矩阵奇异、协变量缺失等实质性失败要交给用户。
-4. 把每个估计型 `.do` 文件运行过的所有设定，无论保留、丢弃还是失败，都追加到 `quality_reports/spec-ledger.md`。列、提交戳和只追加区块与 [`/data-analysis`](../data-analysis/SKILL.md) Phase 3 的「设定台账」相同。失败运行也占一行，Status 记为 `failed`，Why 写入错误。
+3. 如果脚本失败，先把设定追加到台账（第 4 步），状态（Status）记为 `failed`，原因（Why）写入错误，然后停下。**不要**自动修复，除非失败只是 Stata 在解析阶段发现的拼写错误等琐碎问题。观测不足、矩阵奇异、协变量缺失等实质性失败要交给用户。
+4. 把每个估计型 `.do` 文件运行过的所有设定，无论保留、丢弃还是失败，都追加到 `quality_reports/spec-ledger.md`。列、提交戳和只追加区块与 [`/data-analysis`](../data-analysis/SKILL.md) Phase 3 的「设定台账」相同。失败运行也占一行，状态（Status）记为 `failed`，原因（Why）写入错误。
 
 ### Phase 3：核验
 

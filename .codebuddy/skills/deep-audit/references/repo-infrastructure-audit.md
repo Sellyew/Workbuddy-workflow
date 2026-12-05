@@ -149,22 +149,22 @@ cp guide/workflow-guide.html docs/workflow-guide.html
 每轮之后，报告：
 
 ```
-## Round N Audit Results
+## 第 N 轮审计结果
 
-### Issues Found: X genuine, Y false alarms
+### 发现的问题：X 个真问题，Y 个误报
 
-| # | Severity | File | Issue | Status |
+| # | 严重度 | 文件 | 问题 | 状态 |
 |---|----------|------|-------|--------|
-| 1 | Critical | file.py:42 | Description | Fixed |
-| 2 | Medium | file.qmd:100 | Description | Fixed |
+| 1 | Critical | file.py:42 | [问题说明] | Fixed |
+| 2 | Medium | file.qmd:100 | [问题说明] | Fixed |
 
-### Verification
-- [ ] No stale counts (grep confirms)
-- [ ] All hooks have fail-open + future annotations
-- [ ] Guide renders successfully
-- [ ] docs/ updated
+### 验证
+- [ ] 无过期计数（grep 已确认）
+- [ ] 所有钩子均有 fail-open 与 future annotations
+- [ ] 指南渲染成功
+- [ ] docs/ 已更新
 
-### Result: [CLEAN | N issues remaining]
+### 结果：[CLEAN | 还剩 N 个问题]
 ```
 
 ## 发现要经过验证，而不只是写下来（v2.5）

@@ -129,45 +129,45 @@ effort: high
 返回结构化报告。**不要编辑任何文件。**
 
 ```markdown
-# Humanize Audit: <filename>
+# AI 腔审计：<文件名>
 
-**Word count:** <N>
-**Findings:** <total> (<H> HIGH, <M> MED, <L> LOW)
+**词数：** <N>
+**发现：** <总数>（<H> HIGH，<M> MED，<L> LOW）
 
-## Per-category summary
+## 分类汇总
 
-| Category | HIGH | MED | LOW |
+| 类别 | HIGH | MED | LOW |
 |---|---:|---:|---:|
-| 1. Boilerplate transitions | … | … | … |
-| 2. AI-cliché lexicon | … | … | … |
-| 3. Em-dash / punctuation | … | … | … |
-| 4. Symmetric paragraph shapes | … | … | … |
-| 5. Tricolon abuse | … | … | … |
-| 6. Hedging stacking | … | … | … |
-| 7. "Not only X but also Y" | … | … | … |
-| 8. Formulaic openers | … | … | … |
-| 9. Hyphenation excess | … | … | … |
-| 10. Sycophancy | … | … | … |
+| 1. 套话式过渡词 | … | … | … |
+| 2. AI 陈词词库 | … | … | … |
+| 3. 破折号与标点 | … | … | … |
+| 4. 对称的段落结构 | … | … | … |
+| 5. 三连排滥用 | … | … | … |
+| 6. 模糊限定语叠加 | … | … | … |
+| 7. “Not only X but also Y”句式 | … | … | … |
+| 8. 公式化开头 | … | … | … |
+| 9. 连字符过多 | … | … | … |
+| 10. 谄媚与自我抬高 | … | … | … |
 
-## Findings
+## 发现
 
-| Line | Cat | Sev | Current text | Suggested |
+| 行号 | 类别 | 严重度 | 当前文字 | 建议 |
 |---:|---|---|---|---|
-| 42 | 1 | HIGH | "Moreover, this approach demonstrates…" | remove "Moreover," |
-| 87 | 2 | MED | "navigate the complexities of identification" | rephrase as "handle identification challenges" |
-| 123 | 6 | HIGH | "might potentially be argued that the effect could be substantial" | "the effect is substantial" |
+| 42 | 1 | HIGH | "Moreover, this approach demonstrates…" | 删除“Moreover,” |
+| 87 | 2 | MED | "navigate the complexities of identification" | 改为更具体的识别挑战表述 |
+| 123 | 6 | HIGH | "might potentially be argued that the effect could be substantial" | 直接陈述效应及其证据，删除堆叠限定语 |
 
-## Concentration
+## 集中位置
 
-Top 3 paragraphs by finding density:
+发现密度最高的 3 个段落：
 
-1. ¶ near line 87–105 — 6 findings (3 HIGH + 2 MED + 1 LOW). Consider rewriting from scratch.
-2. ¶ near line 132–145 — 4 findings (2 HIGH + 2 MED).
-3. ¶ near line 201–212 — 4 findings (1 HIGH + 3 MED).
+1. 第 87–105 行附近的段落 — 6 条发现（3 HIGH + 2 MED + 1 LOW）。建议从头重写。
+2. 第 132–145 行附近的段落 — 4 条发现（2 HIGH + 2 MED）。
+3. 第 201–212 行附近的段落 — 4 条发现（1 HIGH + 3 MED）。
 
-## Recommendation
+## 建议
 
-- **<N> HIGH per 1000 words** → [rewrite affected sections | strip tells in place | cosmetic cleanup]
+- **每 1000 词 <N> 条 HIGH** → [重写受影响章节 | 就地删除标记 | 表面清理]
 ```
 
 ## 不该标记的东西

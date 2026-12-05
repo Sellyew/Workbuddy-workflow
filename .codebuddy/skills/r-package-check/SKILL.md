@@ -32,14 +32,14 @@ metadata:
 ### Phase 0: 开始前报告
 
 ```markdown
-## Pre-Flight Report — R Package Check
+## 开始前报告 — R 包检查
 
-**Package:** [name + version from DESCRIPTION]
-**Root:** [path]
-**Exported functions:** [from NAMESPACE / `@export` count]
-**Dependencies:** Imports [list] · Suggests [list] · Depends [list]
-**Toolchain available:** devtools [✓/✗], roxygen2 [✓/✗], testthat [✓/✗], R CMD [✓/✗], covr [✓/✗]
-**Plan:** document → test → check --as-cran → triage → review
+**包：** [DESCRIPTION 中的名称 + 版本]
+**根目录：** [路径]
+**导出函数：** [来自 NAMESPACE / `@export` 计数]
+**依赖：** Imports [列表] · Suggests [列表] · Depends [列表]
+**工具链可用性：** devtools [✓/✗]、roxygen2 [✓/✗]、testthat [✓/✗]、R CMD [✓/✗]、covr [✓/✗]
+**计划：** document → test → check --as-cran → triage → review
 ```
 
 先快速探测工具链。缺少 `devtools` 或 `R CMD` 时，停下并告诉用户需要安装什么。
@@ -111,18 +111,18 @@ Delegate to the r-package-reviewer agent:
 用 **Write 工具**把第二份报告保存到 `quality_reports/[package]_package_check.md`，并给出判定。该文件与 Phase 5 的源码审查报告都要存在；Bash 只写程序日志，不写这两份 Markdown 报告：
 
 ```markdown
-## Release Gate — [package] [version]
-- R CMD check --as-cran: E errors, W warnings, N notes
-- Tests: P passed, F failed
-- Coverage: X% of exported functions
-- r-package-reviewer: C critical, H high
-- **Verdict:** RELEASABLE / FIX-FIRST / POLICY-VIOLATION
+## 发布门禁 — [包名] [版本]
+- R CMD check --as-cran：E 个 ERROR、W 个 WARNING、N 个 NOTE
+- 测试：P 个通过、F 个失败
+- 覆盖率：导出函数的 X%
+- r-package-reviewer：C 个 Critical、H 个 High
+- **判定：** RELEASABLE / FIX-FIRST / POLICY-VIOLATION
 
-### CRAN-submission checklist
-[ ] 0 errors, 0 warnings; each note justified in cran-comments.md
-[ ] Version bumped + NEWS.md updated
-[ ] devtools::check_win_devel() / R-hub on other platforms (note: run separately)
-[ ] Reverse-dependency check if this is an update (revdepcheck)
+### CRAN 投稿清单
+[ ] 0 个 ERROR、0 个 WARNING；每条 NOTE 均在 cran-comments.md 中说明理由
+[ ] 已升版本号并更新 NEWS.md
+[ ] 已在其他平台运行 devtools::check_win_devel() / R-hub（注意：需单独运行）
+[ ] 若为更新版本，已运行反向依赖检查（revdepcheck）
 ```
 
 ---

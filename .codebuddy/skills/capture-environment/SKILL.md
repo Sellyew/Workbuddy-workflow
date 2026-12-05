@@ -1,7 +1,7 @@
 ---
 name: capture-environment
-description: 为复现包对计算环境做快照 —— 探测分析技术栈（R / Stata / Python），输出相应的锁文件（renv.lock + sessionInfo.txt、requirements.txt / environment.yml / uv.lock、Stata 版本 + ado 包清单），记录随机种子与 RNG 类型，可选地写一份用于钉住版本的 Dockerfile，并产出一段可直接粘贴的「Computational requirements」块。当用户说 "capture the environment"、"snapshot my dependencies"、"pin the versions"、"make a renv.lock / requirements.txt"、"make this byte-reproducible"，或在向 openICPSR / AEA Data Editor 发布复现包之前使用。
-description_zh: 为复现包对计算环境做快照 —— 探测分析技术栈（R / Stata / Python），输出相应的锁文件（renv.lock + sessionInfo.txt、requirements.txt / environment.yml / uv.lock、Stata 版本 + ado 包清单），记录随机种子与 RNG 类型，可选地写一份用于钉住版本的 Dockerfile，并产出一段可直接粘贴的「Computational requirements」块。当用户说 "capture the environment"、"snapshot my dependencies"、"pin the versions"、"make a renv.lock / requirements.txt"、"make this byte-reproducible"，或在向 openICPSR / AEA Data Editor 发布复现包之前使用。
+description: 为复现包对计算环境做快照 —— 探测分析技术栈（R / Stata / Python），输出相应的锁文件（renv.lock + sessionInfo.txt、requirements.txt / environment.yml / uv.lock、Stata 版本 + ado 包清单），记录随机种子与 RNG 类型，可选地写一份用于钉住版本的 Dockerfile，并产出一段可直接粘贴的「计算需求（Computational requirements）」块。当用户说 "capture the environment"、"snapshot my dependencies"、"pin the versions"、"make a renv.lock / requirements.txt"、"make this byte-reproducible"，或在向 openICPSR / AEA Data Editor 发布复现包之前使用。
+description_zh: 为复现包对计算环境做快照 —— 探测分析技术栈（R / Stata / Python），输出相应的锁文件（renv.lock + sessionInfo.txt、requirements.txt / environment.yml / uv.lock、Stata 版本 + ado 包清单），记录随机种子与 RNG 类型，可选地写一份用于钉住版本的 Dockerfile，并产出一段可直接粘贴的「计算需求（Computational requirements）」块。当用户说 "capture the environment"、"snapshot my dependencies"、"pin the versions"、"make a renv.lock / requirements.txt"、"make this byte-reproducible"，或在向 openICPSR / AEA Data Editor 发布复现包之前使用。
 argument-hint: "[project-dir] [--docker] [--no-verify] (project-dir defaults to repo root)"
 allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash"]
 
@@ -61,7 +61,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash"]
 
 ### Phase 1b：记录随机种子与 RNG
 
-用 grep 查找分析脚本中的主种子和 RNG 类型，并写入「Computational requirements」块：
+用 grep 查找分析脚本中的主种子和 RNG 类型，并写入「计算需求（Computational requirements）」块：
 - **R**：`set.seed(YYYYMMDD)` 和 `RNGkind()`；如果有并行/蒙特卡洛工作，标出 `"L'Ecuyer-CMRG"`，见 [`simulation-conventions.md`](../../rules/simulation-conventions.md)。
 - **Stata**：`set seed` 与 `set sortseed`。
 - **Python**：`numpy.random.default_rng(seed)` / `random.seed()` / 框架种子。
@@ -91,14 +91,14 @@ FAIL 表示锁文件引用了无法解析的包版本，例如发行版已撤回
 打印一段可直接粘贴的块，并写到 `output/computational_requirements.md`：
 
 ```markdown
-## Computational requirements
+## 计算需求
 
-**Software:** R 4.4.1 (or: Stata 18.0 SE, update 2026-01-15; Python 3.12.3)
-**OS used:** macOS 15.5 (arm64) — Dockerfile pins Ubuntu 24.04 for portability
-**Key packages:** fixest 0.12.1, did 2.1.2 (full list in renv.lock)
-**Random seeds:** set.seed(20260609); RNGkind("L'Ecuyer-CMRG") for the bootstrap
-**Approx. runtime:** [author confirms — e.g. ~12 min, 8 cores]
-**Lockfiles in package:** renv.lock, output/sessionInfo.txt[, Dockerfile]
+**软件：** R 4.4.1（或：Stata 18.0 SE，更新于 2026-01-15；Python 3.12.3）
+**操作系统：** macOS 15.5 (arm64)——Dockerfile 将环境固定为 Ubuntu 24.04，便于在其他机器还原
+**关键软件包：** fixest 0.12.1、did 2.1.2（完整清单见 renv.lock）
+**随机种子：** set.seed(20260609)；自助法使用 RNGkind("L'Ecuyer-CMRG")
+**预计运行时间：** [由作者确认，例如使用 8 核时约 12 分钟]
+**包内锁文件：** renv.lock、output/sessionInfo.txt[, Dockerfile]
 ```
 
 软件、包和种子行根据采集产物预填，运行时长由作者确认。
@@ -115,7 +115,7 @@ FAIL 表示锁文件引用了无法解析的包版本，例如发行版已撤回
 
 ## 退出行为
 
-- **所有采集成功、核验 PASS（或 `--no-verify`）：** 退出 0，打印 requirements 块。
+- **所有采集成功、核验 PASS（或 `--no-verify`）：** 退出 0，打印计算需求块。
 - **随机化流水线上缺种子的 WARNING：** 退出 0 并显示警告。快照仍会写入，但可复现性已经受损。
 - **核验 FAIL（锁文件解析不了）：** 退出 1，使本技能可以作为发布前 `/commit` 的门禁。报告无法解析的包，不要悄悄「修」锁文件。
 - **Phase 0 没探测到技术栈：** 退出 1，并列出搜索过的目录。
@@ -126,7 +126,7 @@ FAIL 表示锁文件引用了无法解析的包版本，例如发行版已撤回
 - [`.codebuddy/rules/r-code-conventions.md`](../../rules/r-code-conventions.md) —— 本技能读取的 R 播种 + 输出路径约定。
 - [`.codebuddy/rules/stata-code-conventions.md`](../../rules/stata-code-conventions.md) —— Stata 路径镜像的 §3 `sessionInfo_stata.txt` + `version` 钉住。
 - [`.codebuddy/rules/simulation-conventions.md`](../../rules/simulation-conventions.md) —— 可复现并行/MC 工作用的 L'Ecuyer 流。
-- [`.codebuddy/rules/confidential-data.md`](../../rules/confidential-data.md) —— 原始数据受限时，*环境*仍然要随包发布，尽管数据不发；把 README 的「data availability」章节与本块对齐。
+- [`.codebuddy/rules/confidential-data.md`](../../rules/confidential-data.md) —— 原始数据受限时，*环境*仍然要随包发布，尽管数据不发；把 README 的「数据可得性（data availability）」章节与本块对齐。
 - [`/audit-reproducibility`](../audit-reproducibility/SKILL.md) —— 消费本技能产出的 `sessionInfo.txt`；在之后运行它。
 - [`/data-analysis`](../data-analysis/SKILL.md)、[`/stata-replication`](../stata-replication/SKILL.md)、[`/simulation-study`](../simulation-study/SKILL.md) —— 本技能为其环境做快照的那些流水线。
 - [AEA Data Editor checklist](https://aeadataeditor.github.io/) / [openICPSR](https://www.openicpsr.org/) / DCAS —— 本技能对外瞄准的外部标准。

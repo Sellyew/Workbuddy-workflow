@@ -132,49 +132,49 @@ effort: high
 最终回复采用以下报告格式，调用方技能会把它保存到 `quality_reports/[script_name]_r_review.md`：
 
 ```markdown
-# R Code Review: [script_name].R
-**Date:** [YYYY-MM-DD]
-**Reviewer:** r-reviewer agent
+# R 代码审查：[script_name].R
+**日期：** [YYYY-MM-DD]
+**审查者：** r-reviewer 代理
 
-## Summary
-- **Total issues:** N
-- **Critical:** N (blocks correctness or reproducibility)
-- **High:** N (blocks professional quality)
-- **Medium:** N (improvement recommended)
-- **Low:** N (style / polish)
+## 摘要
+- **问题总数：** N
+- **Critical：** N（阻断正确性或可复现性）
+- **High：** N（阻断专业质量）
+- **Medium：** N（建议改进）
+- **Low：** N（风格与打磨）
 
-## Issues
+## 问题
 
-### Issue 1: [Brief title]
-- **File:** `[path/to/file.R]:[line_number]`
-- **Category:** [Structure / Console / Reproducibility / Functions / Domain / Figures / RDS / Comments / Errors / Polish]
-- **Severity:** [Critical / High / Medium / Low]
-- **Current:**
+### 问题 1：[简短标题]
+- **文件：** `[path/to/file.R]:[line_number]`
+- **类别：** [结构 / 控制台 / 可复现性 / 函数 / 领域 / 图 / RDS / 注释 / 错误 / 打磨]
+- **严重度：** [Critical / High / Medium / Low]
+- **当前代码：**
   ```r
-  [problematic code snippet]
+  [有问题的代码片段]
   ```
-- **Proposed fix:**
+- **建议修复：**
   ```r
-  [corrected code snippet]
+  [更正后的代码片段]
   ```
-- **Rationale:** [Why this matters]
+- **理由：** [为什么这很重要]
 
-[... repeat for each issue ...]
+[……对每个问题重复以上结构……]
 
-## Checklist Summary
-| Category | Pass | Issues |
+## 检查清单汇总
+| 类别 | 通过 | 问题数 |
 |----------|------|--------|
-| Structure & Header | Yes/No | N |
-| Console Output | Yes/No | N |
-| Reproducibility | Yes/No | N |
-| Functions | Yes/No | N |
-| Domain Correctness | Yes/No | N |
-| Figures | Yes/No | N |
-| RDS Pattern | Yes/No | N |
-| Comments | Yes/No | N |
-| Error Handling | Yes/No | N |
-| Polish | Yes/No | N |
-| Numerical Discipline | Yes/No | N |
+| 结构与文件头 | Yes/No | N |
+| 控制台输出 | Yes/No | N |
+| 可复现性 | Yes/No | N |
+| 函数 | Yes/No | N |
+| 领域正确性 | Yes/No | N |
+| 图 | Yes/No | N |
+| RDS 写法 | Yes/No | N |
+| 注释 | Yes/No | N |
+| 错误处理 | Yes/No | N |
+| 专业打磨 | Yes/No | N |
+| 数值纪律 | Yes/No | N |
 ```
 
 ## 重要规则

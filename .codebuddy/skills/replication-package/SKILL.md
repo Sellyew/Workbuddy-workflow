@@ -45,11 +45,11 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash", "Agent", "Task", "Skill
 
 - **概述／论文引文**：标题、作者和一句话摘要。
 - **数据可得性声明**：逐个数据集说明 public / restricted / proprietary，以及是否在包内重新分发。这是 DCAS 中最常被拒的字段，必须写清楚。
-- **数据集清单**：每个文件一行，表头为 `filename | description | source (URL/citation) | access (public / DUA / purchase) | license | provided in package? (Y/N)`。
+- **数据集清单**：每个文件一行，表头为 `文件名（filename） | 描述（description） | 来源（source，URL/引文） | 访问方式（access：public / DUA / purchase） | 授权（license） | 是否随包提供（provided in package?，Y/N）`。
 - **机器生成文件清单**：在存放数据的授权机器上运行 `python scripts/data-inventory.py <paths> --format md`，用路径、大小、哈希、格式和行数辅助核对清单。CSV/TSV 只有确认首行确为表头时才加 `--header`；行数可能造成披露时加 `--no-counts`。工具不打印单元格值，但文件名、哈希、行数和列名仍属于数据派生信息，受限数据的**整份输出**必须按协议审查后才能离开本机或发送给模型。
-- **计算需求**：操作系统、软件及版本（R / Stata / Python）、关键包、大致运行时长、内存，以及是否需要 HPC／集群。
+- **计算需求（Computational requirements）**：操作系统、软件及版本（R / Stata / Python）、关键包、大致运行时长、内存，以及是否需要 HPC／集群。
 - **逐步运行说明**：先给出调用总控脚本的一条命令，再列出预期产出。
-- **表／图 → 脚本:行映射**：每个展品一行，字段为 `Exhibit | Program | Line | Output file`。有护照时从护照读取；否则在稿件中搜索 `\input{}` / `\includegraphics{}`，逐项追踪生成它的脚本。这张映射是复现者的操作依据，也是复现包的核心。
+- **表／图 → 脚本:行映射**：每个展品一行，字段为 `展品（Exhibit） | 程序（Program） | 行号（Line） | 输出文件（Output file）`。有护照时从护照读取；否则在稿件中搜索 `\input{}` / `\includegraphics{}`，逐项追踪生成它的脚本。这张映射是复现者的操作依据，也是复现包的核心。
 
 ### Phase 2: 抓取计算环境
 
@@ -77,12 +77,12 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash", "Agent", "Task", "Skill
 
 ```
 replication_package/
-├── README.md                # Phase 1
+├── README.md                # 第 1 阶段
 ├── data/
-│   ├── raw/                 # as-obtained (or a pointer + DUA note if restricted)
-│   └── analysis/            # constructed analysis files
-├── code/                    # numbered scripts + master script (00_run_all.* / 99_run_all.do)
-└── output/                  # tables/, figures/, logs/, sessionInfo.txt (R) / sessionInfo_stata.txt (Stata), renv.lock / requirements.txt
+│   ├── raw/                 # 原始取得的数据（受限时改为访问指针 + DUA 说明）
+│   └── analysis/            # 构建后的分析文件
+├── code/                    # 带编号的脚本 + 总控脚本（00_run_all.* / 99_run_all.do）
+└── output/                  # tables/、figures/、logs/、sessionInfo.txt（R）/ sessionInfo_stata.txt（Stata）、renv.lock / requirements.txt
 ```
 
 随后生成 **DCAS 合规检查清单**（`replication_package/DCAS_checklist.md`），逐项检查：数据可得性声明齐备；每个数据集都有来源 + 访问方式 + 授权；总控脚本存在且可用一条命令运行；计算需求已写明；每张表／图都映射到 program:line；代码没有绝对路径／与机器相关的路径；任何随机步骤都设了种子；授权文件齐全，包括一份 BSD/MIT 等代码授权和一份数据使用声明。每项标为 PASS / FAIL / `[FILL]`。
@@ -100,26 +100,26 @@ replication_package/
 写 `quality_reports/replication_package_[paper-slug].md`：
 
 ```markdown
-# Replication Package: [Paper Title]
-**Date:** [YYYY-MM-DD]  **Languages:** [R / Stata / Python]  **Deposit target:** [openICPSR / Zenodo / Dataverse]
+# 复现包：[论文标题]
+**日期：** [YYYY-MM-DD]  **语言：** [R / Stata / Python]  **存放目标：** [openICPSR / Zenodo / Dataverse]
 
-## DCAS checklist
-| Item | Status |
+## DCAS 合规检查清单
+| 项目 | 状态 |
 |---|---|
-| Data Availability Statement | PASS / FAIL / [FILL] |
-| Dataset manifest (source · access · license) | ... |
-| One-command master script | ... |
-| Computational requirements | ... |
-| Table/Figure → program:line map | ... |
-| No machine-specific paths · seeds set | ... |
-| Reproducibility audit (Phase 3) | PASS / EXPLAINED-only / FAIL (blocker) |
-| Confidential-data note (if applicable) | ... |
+| 数据可得性声明（Data Availability Statement） | PASS / FAIL / [FILL] |
+| 数据集清单（来源 · 访问方式 · 授权） | ... |
+| 单命令总控脚本 | ... |
+| 计算需求（Computational requirements） | ... |
+| 表／图 → program:line 映射 | ... |
+| 无机器专属路径 · 已设随机种子 | ... |
+| 复现性审计（Phase 3） | PASS / EXPLAINED-only / FAIL (blocker) |
+| 机密数据说明（如适用） | ... |
 
-## Skeleton built at
-replication_package/  (tree + README + checklist)
+## 目录骨架位置
+replication_package/（目录树 + README + 检查清单）
 
-## Open [FILL] items
-[one line per unresolved field]
+## 待补全的 [FILL] 项
+[每个未解决字段占一行]
 ```
 
 ## 退出行为

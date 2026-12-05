@@ -10,7 +10,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "WebSearch", "WebFetch", "Agent
 
 根据主题、现象或数据集，生成结构化研究问题、可检验假设、数据需求和中性方法分类。
 
-**输入：** `$ARGUMENTS`，可以是一个主题（例如 "minimum wage effects on employment"）、一个现象（例如 "why do firms cluster geographically?"）或一段数据集描述（例如 "panel of US counties with pollution and health outcomes, 2000-2020"）。
+**输入：** `$ARGUMENTS`，可以是一个主题（例如“最低工资对就业的影响”）、一个现象（例如“企业为何在地理上集聚？”）或一段数据集描述（例如“2000–2020 年美国县级面板，包含污染与健康结果”）。
 
 ---
 
@@ -19,11 +19,11 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "WebSearch", "WebFetch", "Agent
 1. **理解输入。** 阅读 `$ARGUMENTS` 和所有被引用的文件，检查 `master_supporting_docs/` 中是否有相关论文，并查看 `.codebuddy/rules/` 中的领域约定。
 
 2. **生成 3-5 个研究问题**，按从描述性到因果性的顺序排列：
-   - **描述性：** 模式是什么？例如 "How has X evolved over time?"
-   - **相关性：** 哪些因素与之相关？例如 "Is X correlated with Y after controlling for Z?"
-   - **因果性：** 效应是什么？例如 "What is the causal effect of X on Y?"
-   - **机制：** 效应为什么存在？例如 "Through what channel does X affect Y?"
-   - **政策：** 含义是什么？例如 "Would policy X improve outcome Y?"
+   - **描述性：** 模式是什么？例如“X 随时间如何演变？”
+   - **相关性：** 哪些因素与之相关？例如“控制 Z 后，X 与 Y 相关吗？”
+   - **因果性：** 效应是什么？例如“X 对 Y 的因果效应是什么？”
+   - **机制：** 效应为什么存在？例如“X 通过什么渠道影响 Y？”
+   - **政策：** 含义是什么？例如“政策 X 会改善结果 Y 吗？”
 
 3. **给每个 RQ 标出一个可能的论文类型**，类型取自 `methods-referee.md`：
    - `reduced-form`（DiD、IV、RD、事件研究、合成控制）
@@ -52,68 +52,68 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "WebSearch", "WebFetch", "Agent
 ## 输出格式
 
 ```markdown
-# Research Ideation: [Topic]
+# 研究构想：[主题]
 
-**Date:** [YYYY-MM-DD]
-**Input:** [Original input]
+**日期：** [YYYY-MM-DD]
+**输入：** [原始输入]
 
-## Overview
+## 概览
 
-[1-2 paragraphs situating the topic and why it matters]
+[用 1–2 段介绍主题背景及其重要性]
 
-## Research Questions
+## 研究问题
 
-### RQ1: [Question] (Feasibility: High/Medium/Low)
+### RQ1：[问题]（可行性：高／中／低，对应 High／Medium／Low）
 
-**Type:** Descriptive / Correlational / Causal / Mechanism / Policy
-**Paper type:** reduced-form / structural / theory+empirics / descriptive / formal-theory / survey-experiment / unsure
+**问题类型：** 描述性（Descriptive）/ 相关性（Correlational）/ 因果性（Causal）/ 机制（Mechanism）/ 政策（Policy）
+**论文类型（Paper type）：** reduced-form / structural / theory+empirics / descriptive / formal-theory / survey-experiment / unsure
 
-**Hypothesis:** [Testable prediction]
+**假设：** [可检验的预测]
 
-**Data Requirements:**
-- [Dataset 1 — what it provides]
-- [Dataset 2 — what it provides]
+**数据要求：**
+- [数据集 1——能提供什么]
+- [数据集 2——能提供什么]
 
-**Related Work:** [Author (Year)], [Author (Year)]
+**相关研究：** [作者（年份）]、[作者（年份）]
 
 ---
 
-[Repeat for RQ2-RQ5]
+[对 RQ2–RQ5 重复以上结构]
 
-## Ranking
+## 排序
 
-| RQ | Feasibility | Contribution | Priority |
-|----|-------------|-------------|----------|
-| 1  | High        | Medium      | ...      |
-| 2  | Medium      | High        | ...      |
+| RQ | 可行性 | 贡献 | 优先级 |
+|----|--------|------|--------|
+| 1  | 高（High） | 中（Medium） | [填写优先级] |
+| 2  | 中（Medium） | 高（High） | [填写优先级] |
 
-## Suggested Next Steps
+## 建议的下一步
 
-1. [Most promising direction and immediate action]
-2. [Data to obtain]
-3. [Literature to review deeper]
+1. [最有前景的方向及立即采取的行动]
+2. [需要获取的数据]
+3. [需要深入阅读的文献]
 ```
 
 ---
 
-## 落地后核验（Post-Flight，强制，CoVe）
+## 完成后核验（强制，CoVe）
 
-返回构想报告前，运行 [`.codebuddy/rules/post-flight-verification.md`](../../rules/post-flight-verification.md) 中的落地后核验协议。研究构想尤其容易在两方面产生幻觉：
+返回构想报告前，运行 [`.codebuddy/rules/post-flight-verification.md`](../../rules/post-flight-verification.md) 中的完成后核验协议。研究构想尤其容易在两方面产生幻觉：
 
-1. **否定性文献断言**："no prior work studies X" 经常是错的。
-2. **数据集结构断言**："The CPS contains field `educ_attain`" 可能在变量名、覆盖年份或访问限制上自信地出错。
+1. **否定性文献断言**：“尚无研究考察 X”经常是错的。
+2. **数据集结构断言**：“CPS 包含字段 `educ_attain`”可能在变量名、覆盖年份或访问限制上自信地出错。
 
 ### 步骤
 
 1. **抽取断言**：从构想报告草稿中抽出每条否定性文献断言，以及每个被点名且附带字段或覆盖范围的数据集断言。方法名只作中性分类，不生成识别策略、所需假设或识别威胁断言。
-2. **生成核验问题**：每条断言对应一组问题。例如 "Has Card & Krueger, Autor, or anyone in the last 10 years studied X? Search Google Scholar + NBER working papers." 或 "Does IPUMS-CPS include the `educ_attain` variable 1990–2024?"
+2. **生成核验问题**：每条断言对应一组问题。例如“Card 与 Krueger、Autor 或近 10 年内是否有任何人研究过 X？检索 Google Scholar 和 NBER 工作论文。”或“IPUMS-CPS 是否包含 1990–2024 年的 `educ_attain` 变量？”
 3. **启动 `claim-verifier`**：使用 `Agent` 工具并设置 `subagent_type=claim-verifier`，在独立上下文中运行。必须是一次具名 `Agent` 调用，不能使用会继承草稿的对话分叉。交给它断言、问题和来源指针；允许 WebSearch，优先使用 NBER/SSRN 链接和数据集码本。**不要**包含草稿。
 4. **对账**：PASS 时附上绿色块；PARTIAL 时标记不确定的 RQ；FAIL 时重写受影响的 RQ、假设或数据集描述。
 
 ### 跳过条件
 
 - `--no-verify` 参数
-- 用户明确说 "I'll verify the literature myself"
+- 用户明确说“我会自己核验文献”
 
 ---
 

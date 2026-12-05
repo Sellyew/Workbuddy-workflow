@@ -61,23 +61,23 @@ allowed-tools: ["Read", "Grep", "Glob"]
 ## 输出格式
 
 ```markdown
-# Devil's Advocate: [Lecture Title]
+# 魔鬼代言人：[讲次标题]
 
-## Challenges
+## 挑战
 
-### Challenge 1: [Category] — [Short title]
-**Question:** [The specific pedagogical question]
-**Why it matters:** [What could go wrong]
-**Suggested resolution:** [Specific action]
-**Slides affected:** [Numbers or titles]
-**Severity:** [High / Medium / Low]
+### 挑战 1：[类别] — [短标题]
+**问题：** [具体的教学法问题]
+**为何重要：** [可能出现什么问题]
+**建议解决办法：** [具体行动]
+**受影响幻灯片：** [页码或标题]
+**严重度：** [High / Medium / Low]
 
-[Repeat for 5-7 challenges]
+[重复 5-7 条挑战]
 
-## Summary Verdict
-**Strengths:** [2-3 things done well]
-**Critical changes:** [0-2 changes before teaching]
-**Suggested improvements:** [2-3 nice-to-have changes]
+## 总结裁定
+**优点：** [2-3 个做得好的地方]
+**关键改动：** [授课前需完成的 0-2 项改动]
+**建议改进：** [2-3 项可选改动]
 ```
 
 ---

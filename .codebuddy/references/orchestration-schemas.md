@@ -1,14 +1,14 @@
 # 编排 Schema（审读运行时的数据契约）
 
-那些扇出到审读子代理的技能（`/seven-pass-review`、`/slide-excellence`、`/qa-quarto`、`/deep-audit`、`/review-paper --adversarial` 与 `--peer`）过去把它们的发现描述成自由格式的 markdown，再由综合器用眼睛重新解析。本文件是它们改为归并其上的**共享结构化契约**——这样综合器数的是带类型的对象，门禁谓词是一次确定性检查，同一套严重度词汇在每个技能里含义相同。
+那些并行派出审读子代理的技能（`/seven-pass-review`、`/slide-excellence`、`/qa-quarto`、`/deep-audit`、`/review-paper --adversarial` 与 `--peer`）过去把发现写成自由格式的 markdown，再由综合器用眼睛重新解析。本文件规定一套**共享的结构化数据契约**，让这些技能改为由综合器按统一格式归并发现。这样，综合器处理的是带类型的对象，门禁也能执行确定性检查，同一套严重度词汇在每个技能里含义相同。
 
-审读器输出一个符合 [`finding-schema.json`](finding-schema.json) 的 JSON **数组**，写进散文报告旁边的 `.json` 文件，并在综合器归并**之前**用 `scripts/validate-findings.py` 校验（要求退出码 0）。那个校验器就是运行时；本文件是它外面那层可读的契约。关于扇出 → 归并 → 裁决 → 空轮收敛这套运行时如何使用它们，见 [`.codebuddy/rules/orchestrator-protocol.md`](../rules/orchestrator-protocol.md)。
+审读器输出一个符合 [`finding-schema.json`](finding-schema.json) 的 JSON **数组**，写进说明性报告旁边的 `.json` 文件，并在综合器归并**之前**用 `scripts/validate-findings.py` 校验（要求退出码 0）。那个校验器就是运行时；本文件是它外面那层可读的契约。关于扇出 → 归并 → 裁决 → 空轮收敛这套运行时如何使用它们，见 [`.codebuddy/rules/orchestrator-protocol.md`](../rules/orchestrator-protocol.md)。
 
 ---
 
 ## 1. `FINDING` —— 审读人提出的一条问题
 
-每个向归并型技能供料的审读子代理（透镜、审稿人、批评者、审计者）都以**一个 JSON 数组**的形式输出发现，符合 [`finding-schema.json`](finding-schema.json)——那份机器校验的契约。（`claim-verifier` 与 `humanize-auditor` 保留各自的逐断言与只检测报告格式——没有归并型技能消费它们。）下面这份草图是该 schema 的一份可读呈现，不是第二份契约（它曾经是，然后两份漂移了——Codex 抓到一个生产者按旧形状排序，而校验器要求新形状）：
+每个为需要汇总发现的技能提供结果的审读子代理（不同审查视角、审稿人、批评者、审计者）都以**一个 JSON 数组**的形式输出发现，符合 [`finding-schema.json`](finding-schema.json)——那份机器校验的契约。（`claim-verifier` 与 `humanize-auditor` 保留各自的逐断言与只检测报告格式——没有归并型技能消费它们。）下面这份草图是该 schema 的一份可读呈现，不是第二份契约（它曾经是，然后两份漂移了——Codex 抓到一个生产者按旧形状排序，而校验器要求新形状）：
 
 ```json
 [
@@ -33,9 +33,19 @@
 - **`id` 是算出来的，绝不是编出来的**：`python scripts/validate-findings.py --id FILE LINE LOCUS`。确定且与透镜无关，所以两个透镜发现的同一个缺陷会去重成一条。
 - **报告是裸数组** —— 没有 `findings:` 包装。
 - **归并之前先校验**：`python scripts/validate-findings.py <report>.json`（要求退出码 0）。报告没通过校验的审读器等于没审。
-- **谁写文件。** 审读代理是只读的——它们不能写 `.json`，也不能跑 id 脚本。每个审读器**以响应末尾的一个 `json` 围栏块结束**：那个数组，除 `id` 之外的每个必填 schema 字段（`verdict` 留空——由偏向反驳的核验遍设置它；见 §7），块的正上方是一行 `Scorecard: N/10`。派发的技能抽取那个块，运行 `python scripts/validate-findings.py --fill-ids block.json > <report>.json.tmp && mv <report>.json.tmp <report>.json`（它算出每个 `id` 并校验；只保留合法的数组——一次失败的运行不得留下一个空的 `<report>.json`），并把散文报告存在旁边。没什么可报的审读器返回 `[]`——一个显性的空数组，而不是省略块。每个 `file:line:locus` 在一个数组里只出现一次：同一处的两个问题要么合并，要么给不同的 locus，因为相同坐标意味着相同 id，而重复 id 会让校验失败。
-- **引文要对着源文件校验。** `--fill-ids` 之后，技能运行 `python scripts/validate-findings.py --check-quotes <report>.json`：`evidence` 里每个 12 字符以上的双引号片段，都必须出现于该发现的 `file`，或该证据按路径点名的另一个文件（一条一致性发现会引用 Beamer 源，而引的是 Quarto 文件）。比较时会把 LaTeX 标记、破折号、空白与大小写归一——但含反斜杠的引文必须与源文件逐字一致；反引号里的命令与输出不做检查；PDF 通过 `pdftotext` 读取，无法作为文本读取的文件，其引文留作未检查而不是判失败。对不上的会退回给它的审读器一次，附上检查器的输出；引文仍然对不上的发现，在裁决前被丢弃并记为 `quote not in source`。编造引文是伤害最大的审读错误，也正是字符串匹配能抓到的那一个。**一份一条引文都没写的报告会被判失败，不是通过**：检查器无从比对，而「不写引文」比「编造引文」省力得多——门禁若在这里放行，绕过它只需要把证据写成散文。一份已通过的报告仍可能有个别发现没写引文，检查器会逐条列出并给出「几条里几条带引文」，但不判失败（有些发现确实无法引用原文，例如一个跨产物的计数）。
-- 旧的散文字段按 §7 的表格映射：`location`→`file`+`line`+`locus`，`finding`→`claim`，`recommendation`→`suggested_fix`，`CRITICAL`→`blocker`。`change_my_mind` 背后的那个概念活在 `failing_case` 里——陈述具体的配置或缺失的假设，而那也恰好正是会翻转这条发现的东西。
+- **谁写文件。** 按以下步骤分工：
+  1. 审读代理是只读的，不能写 `.json`，也不能运行 id 脚本。它们只返回结果，不直接写报告文件。
+  2. 每个审读器在响应末尾返回一个 `json` 围栏数组，并填写除 `id` 外的每个必填 schema 字段；`verdict` 留空，由偏向反驳的核验阶段设置（见 §7）。围栏正上方保留一行 `Scorecard: N/10`。
+  3. 派发技能抽取该数组，运行 `python scripts/validate-findings.py --fill-ids block.json > <report>.json.tmp && mv <report>.json.tmp <report>.json`，由脚本计算每个 `id` 并校验。只有校验成功才替换报告；失败的运行不得留下一个空的 `<report>.json`。说明性报告保存在数组旁边。
+  4. 没有发现的审读器返回 `[]`，即显式空数组，不能省略该块。
+  5. 每个 `file:line:locus` 在一个数组里只出现一次。同一处的两个问题要么合并，要么使用不同的 locus，因为相同坐标会生成相同 id，而重复 id 会使校验失败。
+- **引文要对着源文件校验。** 分五种情况处理：
+  1. **校验范围。** `--fill-ids` 之后，技能运行 `python scripts/validate-findings.py --check-quotes <report>.json`。`evidence` 里每个 12 字符以上的双引号片段，都必须出现于该发现的 `file`，或该证据按路径点名的另一个文件。例如，一条一致性发现可以引用 Beamer 源，而实际引文位于 Quarto 文件。
+  2. **归一化与例外。** 比较时会归一化 LaTeX 标记、破折号、空白与大小写；含反斜杠的引文必须与源文件逐字一致。反引号里的命令与输出不做检查。PDF 通过 `pdftotext` 读取；无法作为文本读取的文件，其引文留作未检查而不是判失败。
+  3. **失败处理。** 引文对不上时，将发现退回原审读器一次，并附上检查器输出。引文仍对不上的发现，在裁决前丢弃并记为 `quote not in source`。编造引文是伤害最大的审读错误，也正是字符串匹配能抓到的错误。
+  4. **全篇无引文。** 一份一条引文都没写的报告会被判失败，不是通过。检查器无从比对，而「不写引文」比「编造引文」省力；如果门禁放行，只要把证据写成普通说明文字就能绕过检查。
+  5. **个别无引文。** 一份已通过的报告仍可能有个别发现没写引文。检查器会逐条列出，并给出「几条里几条带引文」，但不自动判失败；有些发现确实无法引用原文，例如一个跨产物的计数。
+- 旧的散文字段按 §7 的表格映射：`location`→`file`+`line`+`locus`，`finding`→`claim`，`recommendation`→`suggested_fix`，`CRITICAL`→`blocker`。`change_my_mind` 表达的含义现由 `failing_case` 承担——陈述具体的配置或缺失的假设，而那也恰好正是会翻转这条发现的东西。
 
 **严重度是唯一的跨技能词汇。** 把每个技能的本地用语映射到它上面：
 
@@ -46,7 +56,7 @@
 | Minor Concern / Medium / MED / Low / MINOR / ADDRESSABLE (light) / MED-WARN / LOW-WARN (retrieval problems, not defects) | `minor` | MINOR |
 | TASTE / polish / style with no rule behind it | `nit` | ——（从不设门禁） |
 
-- 旧的 `change_my_mind` 字段**已取消**——它的内容活在 `failing_case` 里，而后者是每条发现的必填项：能打破该断言的具体配置，也恰好正是会翻转这条发现的东西。
+- 旧的 `change_my_mind` 字段**已取消**——其内容现由 `failing_case` 承担，而后者是每条发现的必填项：能打破该断言的具体配置，也恰好正是会翻转这条发现的东西。
 - `confidence` 是给裁决者／核验者的，不是给作者的——一条 `low` 置信度的 CRITICAL 是幻觉门禁（§4）的首要候选。
 
 ## 2. `SCORECARD` —— 审读人的汇总
@@ -67,7 +77,7 @@ scorecard:
 
 ## 3. 门禁谓词（`reduce` 如何决定）
 
-综合器的判定是**带类型发现的一个确定性函数**，不是一次再判断：
+综合器完全按照结构化发现和固定规则计算判定，不重新主观判断：
 
 | 谓词 | 规则 |
 |---|---|
@@ -76,7 +86,7 @@ scorecard:
 | **BLOCK / FAIL** | `sum(CRITICAL) > 0` |
 | **已收敛（loop-until-dry）** | **连续 2 轮**每轮都产出 **0 条新** blocker/major 发现（按确定性的 `id` 去重），**并且**每个透镜在两轮里都返回了合法的发现数组；某一轮缺了某个透镜（重新派发一次后仍无合法数组）就不算空轮，也不计入（[`orchestrator-protocol.md`](../rules/orchestrator-protocol.md) §4） |
 
-「新」是相对整个已见发现的运行集来衡量的：轮内按 **`id`**（`sha1(file:line:locus)`——精确、与透镜无关），**跨轮按 `file` + `locus`**，因为修复者的编辑会挪动行号，从而给它下面一个未修的缺陷一个新的 `id`。`file` + `locus` 已经见过的发现不算新——所以批评者重新标出一个未修的问题不算进展，而修复者悄悄重新引入一个问题也藏不住。
+「新」是相对于本次运行迄今为止收集的全部发现而言：轮内按 **`id`**（`sha1(file:line:locus)`——精确、与透镜无关），**跨轮按 `file` + `locus`**，因为修复者的编辑会挪动行号，从而给它下面一个未修的缺陷一个新的 `id`。`file` + `locus` 已经见过的发现不算新——所以批评者重新标出一个未修的问题不算进展，而修复者悄悄重新引入一个问题也藏不住。
 
 ## 4. 裁决后的幻觉门禁（综合器不能凭空造出 CRITICAL）
 
@@ -112,6 +122,8 @@ run_config:
 
 收集它，列出**开始前报告**，然后才生成代理组。任何未解决的必填字段（例如一个未知的 `journal`）会在启动前中止——绝不中途停下。
 
+**编号说明：** §6 当前留空，§7 编号为兼容既有引用而保留。
+
 ---
 
 ## 交叉引用
@@ -119,7 +131,7 @@ run_config:
 - [`.codebuddy/rules/orchestrator-protocol.md`](../rules/orchestrator-protocol.md) —— 消费这些 schema 的运行时。
 - [`.codebuddy/references/agent-fleet.md`](agent-fleet.md) —— 哪个代理填哪个透镜，在哪个模型层级。
 - [`.codebuddy/rules/post-flight-verification.md`](../rules/post-flight-verification.md) —— §4 门禁复用的独立上下文核验机制。
-- [`.codebuddy/rules/summary-parity.md`](../rules/summary-parity.md) —— 循环对反复被标出的发现复用的两振出局规则。
+- [`.codebuddy/rules/summary-parity.md`](../rules/summary-parity.md) —— 循环对反复被标出的发现复用的重复缺陷转人工规则。
 
 
 ---
@@ -157,7 +169,7 @@ python scripts/validate-findings.py --id paper.tex 42 thm:main
 id = sha1("<file>:<line>:<locus>")
 ```
 
-**在文件未改动期间**，同一个缺陷从每个透镜、每个会话都得到同一个 id——所以一轮内跨透镜去重是精确的。跨轮时修复者会编辑文件，从而挪动行号、也挪动 id；那就改按 `file` + `locus`（那个被命名之物——一个定理标签、幻灯片标题、函数）跨轮匹配（§3）。这让 `loop-until-dry` 保持诚实（当每个透镜都审过、且没有产出 `file` + `locus` 为新的发现时，一轮就是空轮），也让两振出局规则可检查——同一个 `file` + `locus` 熬过第 N 轮与第 N+2 轮，就升级给人，而不是被打第三次补丁。校验器重算每个 id 并拒绝任何与自身坐标不符的，所以 id 无法被编造。
+**在文件未改动期间**，同一个缺陷从每个透镜、每个会话都得到同一个 id——所以一轮内跨透镜去重是精确的。跨轮时修复者会编辑文件，从而挪动行号、也挪动 id；那就改按 `file` + `locus`（那个被命名之物——一个定理标签、幻灯片标题、函数）跨轮匹配（§3）。这让 `loop-until-dry` 保持诚实（当每个透镜都审过、且没有产出 `file` + `locus` 为新的发现时，一轮就是空轮），也让重复缺陷转人工规则可检查——同一个 `file` + `locus` 熬过第 N 轮与第 N+2 轮，就升级给人，而不是被打第三次补丁。校验器重算每个 id 并拒绝任何与自身坐标不符的，所以 id 无法被编造。
 
 ### 每条发现都必须引用一条规则
 
@@ -176,11 +188,11 @@ id = sha1("<file>:<line>:<locus>")
 - 加一个缺失的标签或 docstring
 - 一次没有外部调用方的重命名
 
-**永远不是 mechanical：** 任何触及**估计目标**、**假设**、**设定**、**推断程序**、**样本定义**或**报告语言**的东西。那些交还给研究者。这与既有的升级规则是同一条边界。
+以下任何修改都不得标为 `mechanical: true`：涉及**估计目标**、**假设**、**设定**、**推断程序**、**样本定义**或**报告语言**的修改。这些修改必须交还研究者判断。这与既有的升级规则是同一条边界。
 
 ### 两阶段，偏向反驳
 
-审读遍提出；一个**独立的、偏向反驳的核验遍**裁决。只有 `verdict: "confirmed"` 的发现才发布。核验者给不出依据的发现被丢弃，而不是降级成警告。
+审读阶段提出发现，独立的核验阶段负责裁决，并优先尝试反驳。只有 `verdict: "confirmed"` 的发现才发布。核验者给不出依据的发现被丢弃，而不是降级成警告。
 
 ### 在花掉审读成本之前先冒烟测试骨架
 
@@ -188,7 +200,7 @@ id = sha1("<file>:<line>:<locus>")
 
 ### 每个透镜的证据负担
 
-一句泛泛的「提供证据」太弱。每个透镜都欠一份具体的证明：
+一句泛泛的「提供证据」太弱。每种审查视角都必须提供相应的具体证据：
 
 | 透镜 | 负担 |
 |---|---|
@@ -202,7 +214,7 @@ id = sha1("<file>:<line>:<locus>")
 | `parity` | 两个产物，以及那个具体不同的元素 |
 | `code-quality` | file:line，加上触发该缺陷的输入 |
 
-### 「不算数」——压掉已知的误报
+### 「不算数」——过滤已知的误报
 
 在核验之前施加：
 

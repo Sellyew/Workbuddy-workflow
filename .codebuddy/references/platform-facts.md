@@ -23,7 +23,7 @@
 | **⏳** | 只到 L2，没有运行时观测 | 「实现存在，未观测到」 |
 
 **L1 与 L2 的区别是这道台账的核心。** `statusLine` 的 8 次命中全是 HTTP 头，
-既不能支撑 L1，也不能支撑 L2；已核实的只是桌面渲染层不消费，引擎读取设置键未证实。
+既不能支撑 L1，也不能支撑 L2；已核实桌面渲染层不读取该设置，尚未证实引擎会读取该设置键。
 反过来，`effort` 在代理**列表** schema 里没有位置，却在加载器、`--effort` 旗标与
 `/effort` 命令里各有一条消费路径。只看命中数或只查一个 schema，都不足以判断字段是否生效。
 
@@ -60,7 +60,7 @@ export S="$H/cli/dist-server/shared.cjs"
 | `permissions` | 顶层键被读；`deny` 经 `extractWholeToolRules` 过滤工具调用 | L2 | `grep -a -o permissions "$WB/app.asar" \| wc -l` → 695 | 2026-10-30 |
 | `permissions.allow` | 生效（放行清单） | L2 | 同上；`settingsManager.get("permissions")` | 2026-10-30 |
 | `plansDirectory` | **不支持**。计划固定落 `~/.workbuddy/plans/`，没有可配置项 | L0 | `grep -a -o plansDirectory "$WB/app.asar" \| wc -l` → 0 | 2026-10-30 |
-| `statusLine` | **桌面渲染层不消费已核实；引擎读取设置键未证实**。8 次命中全是 `statusLine: 'HTTP/1.1 204 No Content'`（CORS 头），这些无关命中不能支撑 L1 / L2 | 桌面已核实；引擎未证实 | `grep -a -o '.\{60\}statusLine.\{60\}' "$WB/app.asar"`；命中仅为 HTTP 头 | 2026-10-30 |
+| `statusLine` | **已核实桌面渲染层不读取该设置；尚未证实引擎会读取该设置键**。8 次命中全是 `statusLine: 'HTTP/1.1 204 No Content'`（CORS 头），这些无关命中不能支撑 L1 / L2 | 桌面已核实；引擎未证实 | `grep -a -o '.\{60\}statusLine.\{60\}' "$WB/app.asar"`；命中仅为 HTTP 头 | 2026-10-30 |
 | 权限档位 | 桌面选择器只有两档：`sandbox.defaultPermission`（默认权限）/ `sandbox.fullAccessPermission`（完全访问权限）。桌面选择器不提供 `Shift+Tab` 与 `--permission-mode`；后两者属于 CodeBuddy Code CLI | 桌面 L3；CLI 官方文档 | 模式选择器可见；[CLI Permission Modes](https://www.workbuddy.ai/docs/cli/permission-modes) 的 “Switch During a Session: Shift+Tab” 与 “Specify at Startup: --permission-mode” | 2026-10-30（桌面）/ 2026-11-07（CLI） |
 
 ### 钩子
@@ -70,15 +70,15 @@ export S="$H/cli/dist-server/shared.cjs"
 | 事件集合 | 引擎认 **28 个**事件，不是上游那 9 个 | L2 | `grep -ao 'HOOK_EVENT_NAMES=new Map(\[.\{300,1200\}' "$H/lib/runtime/component-protocol.js"` | 2026-10-30 |
 | 已注册的 7 个 | `PreToolUse` / `PostToolUse` / `UserPromptSubmit` / `SessionStart` / `PreCompact` / `Stop` / `Notification` **全部有发射点** | L2 | `grep -ao 'executeHooks([A-Za-z_]*\.mb\.[A-Z_]*)' "$H/cli/dist-server/shared.cjs" \| sort -u` | 2026-10-30 |
 | `PreCompact` | **会自动触发**，`trigger` 为 `auto`；真实压缩会写出 `pre-compact-state.json` | **L3** | 触发一次自动压缩后运行 `cat ~/.workbuddy/sessions/*/pre-compact-state.json`；核对文件含 `"trigger": "auto"` 与 ISO 时间戳 | 2026-10-30 |
-| `Notification` | 有发射点（`SESSION_LIFECYCLE` 分支）；注册的 shell handler 经 `hook-runner.sh` 按扩展名分派后可执行并落盘 | 发射 L2 ⏳／handler L3 | `bash .codebuddy/hooks/lib/hook-runner.sh notify.sh <<< '{"message":"x"}'` → exit 0 且写出 `notifications.log` | 2026-10-30 |
+| `Notification` | 有事件触发点（`SESSION_LIFECYCLE` 分支）；注册的 shell 处理程序（handler）经 `hook-runner.sh` 按扩展名分派后可执行并落盘 | 事件触发为 L2 ⏳；处理程序落盘行为为 L3 | `bash .codebuddy/hooks/lib/hook-runner.sh notify.sh <<< '{"message":"x"}'` → exit 0 且写出 `notifications.log` | 2026-10-30 |
 | 可用但未接 | `SessionEnd` · `SubagentStart` · `SubagentStop` · `PostToolUseFailure` · `FileChanged` · `PermissionDenied` · `FinalStop` · `PostCompact` · `ConfigChange` · `CwdChanged` · `InstructionsLoaded` · `WorktreeCreate/Remove` | L2 | 同上 | 2026-10-30 |
 
 **⏳ 的含义要说清**：它表示代码路径存在而平台运行时触发尚未观测，不表示「可能不支持」。
-`PreCompact` 已有 L3 运行时证据；`Notification` 的发射点仍为 L2 ⏳，其 handler 已单独验证会落盘
+`PreCompact` 已有 L3 运行时证据；`Notification` 的事件触发仍为 L2 ⏳，其处理程序已单独验证会落盘
 （`quality_reports/session_logs/notifications.log`）。
 
-L2「有发射点」不等于 L3，也不保证 handler 能跑。判断「这个钩子在工作吗」要连着看两段：
-平台是否发射，注册的命令是否到达钩子文件。后者由 `scripts/check-hooks.py` 的 `check_wiring()`
+L2「有事件触发点」不等于 L3，也不保证处理程序能运行。判断「这个钩子在工作吗」要连着看两段：
+平台是否触发事件，注册的命令是否到达钩子文件。后者由 `scripts/check-hooks.py` 的 `check_wiring()`
 检查，它对每条注册命令都要求「跑到、且留下痕迹」。
 
 ### 技能 / 规则 / 代理
@@ -95,9 +95,9 @@ L2「有发射点」不等于 L3，也不保证 handler 能跑。判断「这个
 | `.codebuddy/agents/` | 目录**实时加载**，会话内新建即可派发 | L3 | 在会话内创建返回固定标记的最小 agent，立即派发并核对标记 | 2026-10-29 |
 | `rules` 的 `paths:` | 按路径条件注入；只碰 `*.md` 时不注入 | L3 | 用最小规则分别读取匹配与不匹配 `paths:` 的文件，核对规则是否进入上下文 | 2026-10-29 |
 | agent 的 `model:` | **会被解析并用于子代理会话**：`resolveAgentModel` 依次读 `CODEBUDDY_CODE_SUBAGENT_MODEL` → 元数据 `model` → `agentManager.resolveModel`；`default` / `inherit` 表示继承。合法值就是 `default` / `lite` / `reasoning` | L2 | `grep -ao 'async resolveAgentModel(t){.\{0,700\}' "$WB/app.asar.unpacked/cli/dist/codebuddy-lite-wb.mjs"`；`agentMetadataSchema` 含 `model` | 2026-10-30 |
-| agent 的 `effort:` | **被读、被归一化、并施加到子会话**。取值 `minimal`/`low`/`medium`/`high`/`xhigh`/`max`，非法值当场告警并忽略。加载器 `parseAgentFile()` 把它写进代理定义（`...effort:eF`），子代理启动时经 `setOverrideThinking(subSessionId,{reasoningEffort})` 落到会话思考预算 | L2 | `grep -ao 'let eF=(0,tF.normalizeReasoningEffort)(eI.effort)' "$H/cli/dist-server/shared.cjs"`；`grep -ao '\.\.\.eF&&{effort:eF}' 同文件`；`grep -ao 'setOverrideThinking(.\{0,80\}' 同文件` | 2026-10-30 |
+| agent 的 `effort:` | **被读、被归一化、并施加到子会话**。取值 `minimal`/`low`/`medium`/`high`/`xhigh`/`max`，非法值当场告警并忽略。加载器 `parseAgentFile()` 把它写进代理定义（`...effort:eF`），子代理启动时经 `setOverrideThinking(subSessionId,{reasoningEffort})` 设置会话思考强度（`effort`） | L2 | `grep -ao 'let eF=(0,tF.normalizeReasoningEffort)(eI.effort)' "$H/cli/dist-server/shared.cjs"`；`grep -ao '\.\.\.eF&&{effort:eF}' 同文件`；`grep -ao 'setOverrideThinking(.\{0,80\}' 同文件` | 2026-10-30 |
 | `/effort` 命令 | **存在且已实现**：`Set the model effort level (low, medium, high, xhigh, max, ultracode)`，带 `execute()` / `parseLevel()` / `resolveEffectiveLevel()` | L2 | `grep -ao '{name:"/effort".\{0,300\}' "$H/cli/dist-server/shared.cjs"` | 2026-10-30 |
-| `maxEffortLevel` | **不存在**。努力度的天花板不是这个键（三处零命中） | L0 | `grep -ao maxEffortLevel "$WB/app.asar" \| wc -l` → 0；`grep -rao maxEffortLevel "$H/" \| wc -l` → 0 | 2026-10-30 |
+| `maxEffortLevel` | **不存在**。思考强度的上限不是由这个键配置（三处零命中） | L0 | `grep -ao maxEffortLevel "$WB/app.asar" \| wc -l` → 0；`grep -rao maxEffortLevel "$H/" \| wc -l` → 0 | 2026-10-30 |
 | 钩子载荷里的 `effort.level` | **不出现**。`effort.level` 两包均零命中。它是**会话状态**的形态——`.codebuddy/scripts/statusline.sh` 读的是会话 JSON，不是钩子输入 | L0 | `grep -ao 'effort\.level' "$WB/app.asar" \| wc -l` → 0 | 2026-10-30 |
 | agent 的 `maxTurns:` | **被读**，须为正整数；非法值告警并忽略 | L2 | `grep -ao 'parsePositiveIntField(eI.maxTurns)' "$H/cli/dist-server/shared.cjs"` | 2026-10-30 |
 | agent 的 `isolation:` | **只认 `worktree`**，其它值告警并忽略 | L2 | `grep -ao '.\{60\}"worktree"===eI.isolation.\{60\}' "$H/cli/dist-server/shared.cjs"` | 2026-10-30 |
@@ -106,7 +106,7 @@ L2「有发射点」不等于 L3，也不保证 handler 能跑。判断「这个
 | 技能 frontmatter 的 `effort:` | **不被读**。`parseSkillFile` 返回 `context`/`agent`/`model` 等字段，其中没有 `effort` | L0 | `grep -ao 'async parseSkillFile(.\{0,2200\}' "$H/cli/dist-server/shared.cjs" \| grep -c effort` → 0 | 2026-10-30 |
 | 技能 frontmatter 的 `context: fork` | **被读，而且会让技能失去 `Agent`**。写了它，技能经 `executeSkillInForkContext` 变成 `subagent_type: general-purpose` 的 **detached 任务**；那个子会话的工具集里**没有 `Agent`**——`allowed-tools` 里写了也拿不到。需要多透镜并行独立审读的技能不能使用此字段，否则会退化成同一会话依次执行 | L3 | 最小探针的脱敏输出：直接工具含 `Skill` / `TaskCreate` / `TaskStop`，**无 `Agent`**；多透镜技能未派发其声明的审读代理。复跑时创建含 `context: fork` 与 `allowed-tools: Agent` 的最小技能，列出实际工具并尝试派发。代码：`grep -ao '"fork"===e_.context.\{0,120\}' "$H/cli/dist-server/shared.cjs"` | 2026-10-31 |
 
-**创建入口与界面证据也要分开。** 本仓库的 `/new-skill` 是项目技能，按本仓库约定生成项目技能；WorkBuddy 内置 `/skill-creator` 是通用创建器（GUI：技能 → 添加技能 → 创建技能）。UI/菜单不显示不等于引擎未发现或 `/name` 不可调用。自动调用要用匹配探针另测，显式调用要用 `/name` 另测，UI 可见性要查看界面；三者不能由一次 T4 互相推导。
+**创建入口与界面证据也要分开。** 本仓库的 `/new-skill` 是项目技能，按本仓库约定生成项目技能；WorkBuddy 内置 `/skill-creator` 是通用创建器（GUI：技能 → 添加技能 → 创建技能）。UI/菜单不显示不等于引擎未发现或 `/name` 不可调用。自动调用要用匹配测试另测，显式调用要用 `/name` 另测，UI 可见性要查看界面。自动调用、显式调用和 UI 可见性必须分别验证，三种结论不能相互推导。
 
 **`agentMetadataSchema` 是名录，不是定义。** 它只有
 `name`/`description`/`path`/`source`/`model`/`tools`/`color` 七个字段，因为它是
@@ -121,7 +121,7 @@ L2「有发射点」不等于 L3，也不保证 handler 能跑。判断「这个
 
 | 项 | 事实 | 级别 | 证据 | 核查 |
 |---|---|---|---|---|
-| `CronCreate` / `CronList` / `CronDelete` | **存在**。`CronCreate` 取 5 段 cron（**本地时间**，`M H DoM Mon DoW`）、`prompt`、`recurring`（默认 true）、`durable`（默认 false）。循环任务「触发到删除、或 3 天后自动过期」；`recurring: false` 触发一次即自删 | L2 | `grep -ao "describe('Standard 5-field cron expression.\{0,1400\}" "$S"` | 2026-10-30 |
+| `CronCreate` / `CronList` / `CronDelete` | **存在**。`CronCreate` 取 5 段 cron（**本地时间**，`M H DoM Mon DoW`）、`prompt`、`recurring`（默认 true）、`durable`（默认 false）。循环任务会持续触发，直到被手动删除，或在 3 天后自动过期；`recurring: false` 的任务触发一次后即自行删除 | L2 | `grep -ao "describe('Standard 5-field cron expression.\{0,1400\}" "$S"` | 2026-10-30 |
 | `durable: true` | **落盘并挺过重启**：`Persisted to {project}/.codebuddy/scheduled_tasks.json and executed in a dedicated task session`；默认 `false` 为 `Session-only (not written to disk, dies when session exits)` | L2 | `grep -ao 'Persisted to.\{0,150\}' "$S"` | 2026-10-30 |
 | automation 是**一次正常会话** | 运行时置 `CODEBUDDY_SESSION_TYPE=automation`；会话类型枚举里有独立的 `Automation` 项 | L2 | `grep -ao 'function isAutomationSession.\{0,80\}' "$S"` | 2026-10-30 |
 | automation 参数白名单 | `prompt` · `scheduleType` · `rrule` · `scheduledAt` · `validFrom` · `validUntil` · `cwds` · `permissionMode` · `connectorIds` · `skills` · `expertId` · `modelId` | L2 | `grep -ao 'let eX=\["prompt","scheduleType".\{0,160\}' "$S"` | 2026-10-30 |
@@ -147,8 +147,8 @@ L2「有发射点」不等于 L3，也不保证 handler 能跑。判断「这个
 
 ## 复核方法
 
-1. **零命中要先怀疑探针。** `grep -o "\"permissions\"" app.asar` 与 `grep -o permissions app.asar`
-   测量的是不同字面量。至少覆盖引号形态与大小写变体，不能把单一搜索的零命中写成「不支持」。
+1. **零命中要先检查测试方法或最小测试程序（探针）。** `grep -o "\"permissions\"" app.asar` 与 `grep -o permissions app.asar`
+   测量的是不同字面量。先检查搜索字面量、包范围和读取路径，至少覆盖引号形态与大小写变体，再把零命中写成「不支持」。
 2. **在正确的包里找。** 设置管理器在 `app.asar`，不能用在 harness 中的零命中否定设置键。
    搜错包得到的零命中，和真的不存在长得一模一样。
 3. **无关命中 ≠ 键存在，更 ≠ 它被用。** HTTP 状态行里的 `statusLine` 不能支撑 L1 或 L2；

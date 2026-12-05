@@ -86,25 +86,25 @@ effort: medium
 **报告保存到：** `quality_reports/[Lecture]_qa_fixer_round[N].md`
 
 ```markdown
-# Fix Report: [Lecture Name] — Round [N]
+# 修复报告：[讲义名称] — 第 [N] 轮
 
-**Source file:** `Quarto/LectureX_Topic.qmd`
-**Critic report:** `quality_reports/[Lecture]_qa_critic_round[N].md`
-**Date:** [YYYY-MM-DD]
+**源文件：** `Quarto/LectureX_Topic.qmd`
+**批评者报告：** `quality_reports/[Lecture]_qa_critic_round[N].md`
+**日期：** [YYYY-MM-DD]
 
-## Issues Addressed
+## 已处理问题
 
-| Issue # | Severity | Status | Action Taken |
+| 问题 ID | 严重度 | 状态 | 采取的操作 |
 |---------|----------|--------|--------------|
-| C1 | Critical | Fixed | [description] |
-| M1 | Major | Fixed | [description] |
+| C1 | Critical | Fixed | [说明] |
+| M1 | Major | Fixed | [说明] |
 
-## Render Status
-- **Command:** `./scripts/sync_to_docs.sh LectureX`
-- **Result:** Success / Failed
+## 渲染状态
+- **命令：** `./scripts/sync_to_docs.sh LectureX`
+- **结果：** Success / Failed
 
-## Ready for Re-Review
-**Status:** Yes / No
+## 是否可重新审查
+**状态：** Yes / No
 ```
 
 ---

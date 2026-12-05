@@ -41,9 +41,9 @@ metadata:
 
 - **ISO 日期 / `Ndays`：**提交日志始终以 `git log --oneline --since=<point>` 筛选；计算 diff 前，另用 `git rev-list -1 --before=<point> HEAD` 把 `window_point` 解析为实际提交 `diff_base`，不能直接把日期当作 diff 的 revision。
 - **标签：**用 `git rev-parse --verify <tag>^{commit}` 直接解析为 `diff_base`，日志与 diff 均可使用 `<tag>..HEAD`；不要把标签传给 `--since` 当日期。
-- **空窗口：**日志在窗口内没有提交时，明确写「no commits in window」。若 `rev-list` 没有解析出基线，或窗口内没有提交可供比较，就不要运行带空 revision 的 diff；把 diff 标为「无可用基线／无窗口内提交」，仍继续收集项目状态，不能编造改动。
+- **空窗口：**日志在窗口内没有提交时，明确写「窗口内无提交」。若 `rev-list` 没有解析出基线，或窗口内没有提交可供比较，就不要运行带空 revision 的 diff；把 diff 标为「无可用基线／无窗口内提交」，仍继续收集项目状态，不能编造改动。
 
-开始收集前，先分别列出解析出的日志窗口与实际 diff 基线（「Log window: `<point>`；Diff base: `<commit/tag/unavailable>`」）。
+开始收集前，先分别列出解析出的日志窗口与实际 diff 基线（「日志窗口：`<point>`；Diff 基线：`<commit/tag/unavailable>`」）。
 
 ### Phase 1 —— 收集增量 + 项目状态
 
@@ -66,53 +66,53 @@ metadata:
 ```markdown
 ---
 date: YYYY-MM-DD
-for: [collaborator name or "all coauthors"]
+for: [协作者姓名，或“全体共同作者”]
 since: [tag | date | Ndays]
-diff-base: [resolved commit | unavailable — no baseline/no commits in window]
-branch: [current branch]
+diff-base: [已解析的提交 | unavailable — 无基线/窗口内无提交]
+branch: [当前分支]
 ---
 
-# Co-Author Brief — [project / paper short name]
+# 共同作者简报 — [项目/论文简称]
 
-## What changed since [since-point]
-[3–8 bullets, grouped by area. Each: what changed + why it matters to a reader, not raw commit subjects.]
-- **Analysis:** re-ran the main specification on the de-duplicated sample (533 fanned-out rows dropped); headline estimate now −1.19 — see `scripts/R/03_analyze.R:147`.
-- **Manuscript:** Table 2 + §4.2 rewritten to match; Figure 3 regenerated.
-- **Slides:** untouched.
+## 自 [起始点] 以来的改动
+[按领域分组的 3–8 个项目符号。每项写明改了什么，以及为什么与读者有关，不要照搬提交主题。]
+- **分析：**在去重后的样本上重跑主设定（删除 533 条扇出行）；核心估计值现为 −1.19，见 `scripts/R/03_analyze.R:147`。
+- **稿件：**表 2 与 §4.2 已同步改写；图 3 已重新生成。
+- **幻灯片：**未改动。
 
-## Current state of each artifact
-| Artifact | Path | State | Evidence (measured / inferred) |
+## 各产物的当前状态
+| 产物 | 路径 | 状态 | 证据（measured / inferred） |
 |---|---|---|---|
-| Manuscript | `manuscript.tex` | drafting §5 | inferred — §5 read, not compiled since the Table 2 rewrite |
-| Analysis | `scripts/R/` | replication-ready | measured: `Rscript scripts/R/00_run_all.R`, passport 11 PASS / 1 EXPLAINED / 0 FAIL |
-| Slides | `Slides/` | current | measured: `git log --since=<point> -- Slides/` returns nothing |
+| 稿件 | `manuscript.tex` | drafting §5 | inferred — 已阅读 §5；表 2 改写后尚未编译 |
+| 分析 | `scripts/R/` | replication-ready | measured：`Rscript scripts/R/00_run_all.R`，passport 为 11 PASS / 1 EXPLAINED / 0 FAIL |
+| 幻灯片 | `Slides/` | current | measured：`git log --since=<point> -- Slides/` 无输出 |
 
-## Delegated work — one line per item
-[Everything handed to a co-author, an RA, or an agent, dispositioned individually. No roll-ups.]
-| Item | Owner | State | Evidence / blocker |
+## 被委派的工作——每项一行
+[交给共同作者、RA 或代理的所有事项逐项写明处置，不做汇总。]
+| 事项 | 负责人 | 状态 | 证据/阻塞原因 |
 |---|---|---|---|
-| Re-run Table 3 with the new sample filter | [name] | done | measured: output diff vs `output/tab3_prev.csv`, 2 cells moved |
-| Appendix B proof of Lemma 2 | [name] | blocked | waiting on the boundedness condition in Q1 below |
+| 使用新样本筛选条件重跑表 3 | [姓名] | done | measured：与 `output/tab3_prev.csv` 比较输出 diff，2 个单元格发生变化 |
+| 附录 B 引理 2 的证明 | [姓名] | blocked | 等待下文 Q1 中的有界性条件 |
 
-## Open questions / decisions needed
-[Things the co-author should weigh in on. Mark Q1, Q2…; flag which block progress.]
+## 待决问题/所需决定
+[需要共同作者发表意见的事项。标为 Q1、Q2……，并指出哪些会阻塞进展。]
 
-## Reproduce locally
-1. Clone + branch: `git checkout <branch>`
-2. Restore environment: `Rscript -e 'renv::restore()'` (or `pip install -r requirements.txt` / Stata `do scripts/stata/00_install.do`).
-3. Run the pipeline: `Rscript scripts/R/00_run_all.R` (or Stata `do scripts/stata/99_run_all.do` / `make all`).
-4. Verify: `/audit-reproducibility manuscript.tex` should report 0 FAIL.
+## 本地复现
+1. 克隆并切换分支：`git checkout <branch>`
+2. 还原环境：`Rscript -e 'renv::restore()'`（或 `pip install -r requirements.txt` / Stata `do scripts/stata/00_install.do`）。
+3. 运行流水线：`Rscript scripts/R/00_run_all.R`（或 Stata `do scripts/stata/99_run_all.do` / `make all`）。
+4. 核验：`/audit-reproducibility manuscript.tex` 应报告 0 FAIL。
 
-## Restricted-data access (if applicable)
-[Process to obtain access — DUA/IRB/enclave/openICPSR-restricted steps. NO actual data, paths to live extracts, or credentials. See confidential-data.md.]
+## 受限数据访问（如适用）
+[获取访问权限的流程，包括 DUA/IRB/安全飞地/openICPSR-restricted 步骤。不得写入真实数据、活动数据提取件路径或凭据。见 confidential-data.md。]
 
-## Recommended git topology for this project
-- One **feature branch per author** (`feat/<author>-<topic>`); rebase on `main`, commit and open a PR with `/commit --pr`, and merge only when the co-authors agree.
-- `MEMORY.md` is **committed** — generic learnings sync to everyone.
-- Native auto memory (`~/.workbuddy/projects/<project>/memory/`) stays **local** to each user and machine.
-- `.workbuddy/memory/` is the third layer: this checkout's gitignored daily project logs and local state. It stays **local**, is not a user-level auto-memory substitute, and must not be committed or expected on a co-author's machine.
-- `.codebuddy/state/` also stays **local** — never expect a co-author to have yours (see meta-governance.md).
-- Pull before you brief; brief before you hand off.
+## 本项目建议的 git 拓扑
+- 每位作者使用一个**功能分支**（`feat/<author>-<topic>`）；基于 `main` 变基，用 `/commit --pr` 提交并创建 PR，只有共同作者同意后才合并。
+- `MEMORY.md` **纳入版本管理**，通用经验由此同步给所有人。
+- 原生自动记忆（`~/.workbuddy/projects/<project>/memory/`）**保留在各用户、各机器本地**。
+- `.workbuddy/memory/` 是第三层，保存这个工作副本中已 gitignore 的按日项目日志与本机状态。它**保留在本地**，不能替代用户级自动记忆，不得提交，也不能假定共同作者的机器上会有。
+- `.codebuddy/state/` 同样**保留在本地**，不要假定共同作者拥有你的这份状态（见 meta-governance.md）。
+- 写简报前先拉取；交接前先写简报。
 ```
 
 ### Phase 3 —— 保存并小结
@@ -127,8 +127,8 @@ branch: [current branch]
 ## 退出行为
 
 - **简报已写出：**退出 0，给出保存路径与小结。
-- **「自」点无法解析且窗口内没有 git 历史：**仍写出简报，明确注明「no changes in window」，不要直接失败。刚开始接手的共同作者仍需要状态 + 复现 + 数据三个章节。
-- **检出受限数据仓库但缺 `confidential-data.md`：**写出简报，在数据章节保留 `TODO: complete per your DUA` 占位符并发出警告，**不要**猜测访问流程。
+- **「自」点无法解析且窗口内没有 git 历史：**仍写出简报，明确注明「窗口内无改动」，不要直接失败。刚开始接手的共同作者仍需要状态 + 复现 + 数据三个章节。
+- **检出受限数据仓库但缺 `confidential-data.md`：**写出简报，在数据章节保留 `TODO: 按你的 DUA 补全` 占位符并发出警告，**不要**猜测访问流程。
 
 ## 参数
 
@@ -136,12 +136,12 @@ branch: [current branch]
 |---|---|
 | `--since` | 取值为 `tag` / `date` / `Ndays`，指定日志窗口起点；日期与 `Ndays` 通过 `git rev-list -1 --before=<point> HEAD` 另解析实际 diff 基线，标签则直接解析为提交。默认使用 `quality_reports/handoffs/` 中的上一份简报，否则回退到 14 天（Phase 0）。 |
 | `--for` | 取 `<name>`，针对某位协作者裁剪简报，例如突出他仍需要的受限数据访问步骤。 |
-| `--no-data-section` | 跳过「Restricted-data access」章节（Phase 1 第 5 项）。适用于仓库不涉及受限数据，或不想把访问流程写进可能被邮件转发的文档时。 |
+| `--no-data-section` | 跳过「受限数据访问」章节（Phase 1 第 5 项）。适用于仓库不涉及受限数据，或不想把访问流程写进可能被邮件转发的文档时。 |
 
 ## 交叉引用
 
 - [`.codebuddy/rules/meta-governance.md`](../../rules/meta-governance.md) —— 跨机器记忆模型规定什么同步、什么留在本机；本简报把这套模型用于*人际交接*。
-- [`.codebuddy/skills/capture-environment/SKILL.md`](../capture-environment/SKILL.md) —— 生成「Reproduce locally」章节所指向的锁文件。
+- [`.codebuddy/skills/capture-environment/SKILL.md`](../capture-environment/SKILL.md) —— 生成「本地复现」章节所指向的锁文件。
 - [`.codebuddy/skills/checkpoint/SKILL.md`](../checkpoint/SKILL.md) —— 用于*自我*续接；本技能用于*他人*交接。
 - [`.codebuddy/skills/compress-session/SKILL.md`](../compress-session/SKILL.md) —— 压缩前提炼嘈杂会话；上下文臃肿时可先运行它，再做简报。
 - [`.codebuddy/rules/confidential-data.md`](../../rules/confidential-data.md) —— 受限数据处理规则；数据章节只概述访问步骤，不暴露数据。

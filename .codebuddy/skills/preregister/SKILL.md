@@ -41,7 +41,7 @@ metadata:
 
 支持两种输入模式：
 
-1. **`--input <path>`**：读取 `/interview-me` 生成的研究需求说明，通常保存在 `quality_reports/specs/`，也可读取任何结构化 Markdown 文件。提取研究问题、假设（必须有方向）、数据来源、设计、样本和分析路径。如果研究需求说明记录论文类型，`/interview-me` 会写在 `**Paper type:**` 行，例如 `survey-experiment`，可据此选择样式。
+1. **`--input <path>`**：读取 `/interview-me` 生成的研究需求说明，通常保存在 `quality_reports/specs/`，也可读取任何结构化 Markdown 文件。提取研究问题、假设（必须有方向）、数据来源、设计、样本和分析路径。如果研究需求说明记录论文类型，`/interview-me` 会写在 `**论文类型（Paper type）：**` 行，例如 `survey-experiment`，可据此选择样式；既有研究需求说明中的 `**Paper type:**` 行也保持可读。
 2. **没有 `--input`**：请用户提供 1–3 段研究描述后继续。如果缺少有方向的假设，只询问一次，不要编造。
 
 起草前必须检查以下拒绝条件：
@@ -55,7 +55,7 @@ metadata:
 
 | 领域信号 | 默认样式 |
 |---|---|
-| `**Paper type:** survey-experiment`，或政治学 / 心理学语境 | `osf` |
+| `**论文类型（Paper type）：** survey-experiment`，或政治学 / 心理学语境 | `osf` |
 | 经济学的田野实验 / 标注为 "RCT" / 经 IRB 批准的随机化干预 | `aea-rct` |
 | 九问速填表、实验室心理学实验、时间紧张 | `aspredicted` |
 | 其他任何情况 | `osf` |
@@ -64,7 +64,7 @@ metadata:
 
 ### PHASE 3 —— 生成文档
 
-读取 `templates/preregistration-template.md`。模板包含三个样式小节，**只使用与所选样式匹配的小节**，不要合并，因为各注册平台的要求不同。先在内存中形成完整草稿，供 Phase 4–5 检查；此阶段不写盘，也不创建供核验器读取的临时草稿文件。
+读取 `templates/preregistration-template.md`。模板包含三个样式小节，**只使用与所选样式匹配的小节**，不要合并，因为各注册平台的要求不同。正式字段在输出中采用“中文说明（官方英文名）”，枚举值保持原文。先在内存中形成完整草稿，供 Phase 4–5 检查；此阶段不写盘，也不创建供核验器读取的临时草稿文件。
 
 所有样式的文档 MUST 包含：
 
@@ -74,9 +74,9 @@ metadata:
 
 各样式的专属小节如下：
 
-- **`osf`** —— Hypotheses (directional, numbered) · Design · Sampling Plan · Variables · Analysis Plan · Inference Criteria · Data Exclusions · Missing Data Handling · Exploratory Analyses (clearly labelled as such) · Other.
-- **`aspredicted`** —— 按 AsPredicted 表单的 9 个编号字段：(1) data collection status, (2) hypothesis, (3) key dependent variable, (4) conditions, (5) analyses, (6) outliers/exclusions, (7) sample size + stopping rule, (8) anything else, (9) name (study not paper)。
-- **`aea-rct`** —— Intervention · Outcomes (primary, secondary) · Primary hypotheses · Sample (target N, eligibility, randomization unit, randomization method) · IRB approval · Trial dates · Power calc · Pre-analysis plan attachment · Status (not yet on the air / ongoing / completed)。
+- **`osf`** —— 假设（Hypotheses，有方向并编号）· 设计（Design）· 抽样计划（Sampling Plan）· 变量（Variables）· 分析计划（Analysis Plan）· 推断标准（Inference Criteria）· 数据排除（Data Exclusions）· 缺失数据处理（Missing Data Handling）· 探索性分析（Exploratory Analyses，明确标注）· 其他（Other）。
+- **`aspredicted`** —— 按 AsPredicted 表单的 9 个编号字段：(1) 数据收集状态（data collection status），(2) 假设（hypothesis），(3) 关键因变量（key dependent variable），(4) 实验条件（conditions），(5) 分析方法（analyses），(6) 离群值／排除规则（outliers/exclusions），(7) 样本量与停止规则（sample size + stopping rule），(8) 其他说明（anything else），(9) 研究名称而非论文名称（name, study not paper）。
+- **`aea-rct`** —— 干预（Intervention）· 结果变量（Outcomes：主要 primary、次要 secondary）· 主要假设（Primary hypotheses）· 样本（Sample：目标 N、资格、随机化单位、随机化方法）· IRB 批准（IRB approval）· 试验日期（Trial dates）· 功效计算（Power calc）· 预分析计划附件（Pre-analysis plan attachment）· 试验状态（Status：`not yet on the air`＝尚未开始 / `ongoing`＝进行中 / `completed`＝已完成）。
 
 每节标记为以下一种：
 
@@ -84,32 +84,32 @@ metadata:
 - **SHOULD**：强烈建议提供，审阅者通常会期待。
 - **MAY**：可选，相关时填写。
 
-复用 `templates/requirements-spec.md` 的 MUST/SHOULD/MAY 框架。输入未提供的每个 MUST 项都写 `[CLARIFY: <specific question>]`，不要编造内容。
+复用 `templates/requirements-spec.md` 的 MUST/SHOULD/MAY 框架。输入未提供的每个 MUST 项都写 `[CLARIFY: <具体问题>]`，不要编造内容。
 
 ### PHASE 4 —— 交叉核对（写盘之前）
 
 任一项未通过，都不得把文档标为「ready」：
 
-- **假设有方向。** 每条假设必须包含方向，例如 "higher than"、"increases"、"negatively predicts"；等价性检验中的 "no effect" 也可作为有方向的主张。没有方向的 "is associated with" 不予接受。
+- **假设有方向。** 每条假设必须包含方向，例如“高于”“提高”“负向预测”；等价性检验中的“无效应”也可作为有方向的主张。没有方向的“与……相关”不予接受。
 - **点名估计量。** 分析计划必须写出具体估计量（OLS、logit、fixest::feols、lme4::lmer、ATT difference-in-means …）和主要结果变量，只写 "Regression" 不够。
-- **样本计划包含数字。** 文中必须有目标 N、停止规则或功效计算目标，"As many as possible" 不是抽样计划。RCT 和前瞻性设计要遵循 [`/power-analysis`](../power-analysis/SKILL.md) 的 `SKILL.md`，生成 MDE / 所需 N 以及可直接粘贴到该字段的功效段落。必须阅读该技能，因为它只能由用户调用，不能从这里调用。
-- **事前确定排除规则。** 在看到数据*之前*写明离群值和排除规则，例如 "we will exclude observations with completion time < 1 minute"。含糊的 "we'll deal with outliers" 不合格。
+- **样本计划包含数字。** 文中必须有目标 N、停止规则或功效计算目标，“尽可能多”不是抽样计划。RCT 和前瞻性设计要遵循 [`/power-analysis`](../power-analysis/SKILL.md) 的 `SKILL.md`，生成 MDE / 所需 N 以及可直接粘贴到该字段的功效段落。必须阅读该技能，因为它只能由用户调用，不能从这里调用。
+- **事前确定排除规则。** 在看到数据*之前*写明离群值和排除规则，例如“完成时间不足 1 分钟的观测将被排除”。含糊的“之后再处理离群值”不合格。
 - **内部一致。** 随机化设计的随机化单位要与分析单位一致，否则分析计划必须处理聚类；观察性设计必须写明识别策略。
 
 每个未通过项都添加 `[CLARIFY: …]` 占位符。文档仍会写盘，但输出摘要必须标为「INCOMPLETE —— N 个 MUST 项未解决」。
 
-### PHASE 5 —— 落地后核验（内存草稿的 CoVe 交接）
+### PHASE 5 —— 完成后核验（内存草稿的 CoVe 交接）
 
-如果文档在理由小节引用既有文献，例如 "Building on Hainmueller et al. 2014, we expect …"，由调用方从**内存草稿**抽取核验清单。每条包含：断言 ID 与事实断言、一个能由来源确认或反驳的具体核验问题、来源指针（文献 URL/DOI，或输入文件路径及章节、页码、段落定位）。
+如果文档在理由小节引用既有文献，例如“基于 Hainmueller 等（2014），我们预期……”，由调用方从**内存草稿**抽取核验清单。每条包含：断言 ID 与事实断言、一个能由来源确认或反驳的具体核验问题、来源指针（文献 URL/DOI，或输入文件路径及章节、页码、段落定位）。
 
 随后通过 `Agent` 工具发起独立调用，设置 `subagent_type=claim-verifier`，只传这份“断言 + 核验问题 + 来源指针”清单。**不要传草稿、草稿路径或整段草稿上下文**，也不要使用会继承草稿的对话分叉。此时草稿尚未写盘，不得虚构一个路径让核验器读取。
 
 核验器对每条断言返回 PASS / PARTIAL / FAIL 和证据。FAIL 时，依据证据在内存中重新生成受影响小节并重新核验，最多重试 2 次；PARTIAL 和仍无法核验的项目必须写入输出摘要。核验器报错、超时或返回畸形结果时，最终稿只能标为暂定，不能声称已经独立核验。
 
-以下情况跳过落地后核验：
+以下情况跳过完成后核验：
 
 - 文档没有引用既有文献。
-- 用户传入 `--no-verify`，该开关继承自 `/lit-review` 和 `/research-ideation` 的落地后核验。
+- 用户传入 `--no-verify`，该开关继承自 `/lit-review` 和 `/research-ideation` 的完成后核验。
 
 ### PHASE 6 —— 输出
 
@@ -118,14 +118,14 @@ metadata:
 在对话中打印：
 
 ```
-✓ Preregistration draft saved: quality_reports/preregistrations/<file>.md
-  Style: <osf|aspredicted|aea-rct>
-  Sections: <count> total — <complete> complete, <clarify> with [CLARIFY:] placeholders
-  Citations verified: <PASS>/<PARTIAL>/<FAIL>  (or "no citations to verify")
-  Next: review the [CLARIFY:] placeholders, fill in, then upload to <registry-url>
+✓ 预注册草稿已保存：quality_reports/preregistrations/<file>.md
+  样式：<osf|aspredicted|aea-rct>
+  章节：共 <count> 节——<complete> 节完整，<clarify> 节含 [CLARIFY:] 占位符
+  引文核验：<PASS>/<PARTIAL>/<FAIL>（或“无引文需要核验”）
+  下一步：检查并填写 [CLARIFY:] 占位符，然后上传到 <registry-url>
 ```
 
-写明注册平台 URL：OSF → `osf.io/registries`，AsPredicted → `aspredicted.org`，AEA RCT → `socialscienceregistry.org`。同时附上 **Post-Flight Verification** 块，列出抽取断言数、独立核验数、PASS / PARTIAL / FAIL 结果、已核实证据，以及无法核验或已在最终稿中修正的分歧；跳过核验时明确说明原因。
+写明注册平台 URL：OSF → `osf.io/registries`，AsPredicted → `aspredicted.org`，AEA RCT → `socialscienceregistry.org`。同时附上**完成后核验**块，列出抽取断言数、独立核验数、PASS / PARTIAL / FAIL 结果、已核实证据，以及无法核验或已在最终稿中修正的分歧；跳过核验时明确说明原因。
 
 ## 参数
 
@@ -133,7 +133,7 @@ metadata:
 |---|---|
 | `--style` | 选注册样式：`osf`、`aspredicted` 或 `aea-rct`；不给则按领域信号取默认。 |
 | `--input` | 读一份研究需求说明或结构化 Markdown 作为输入，而不是靠对话里的描述。 |
-| `--no-verify` | 跳过 PHASE 5 的引文落地后核验。 |
+| `--no-verify` | 跳过 PHASE 5 的引文完成后核验。 |
 
 ## 交叉引用
 
@@ -148,37 +148,37 @@ metadata:
 ## 示例
 
 ### 示例 1 —— 从研究需求说明出发的政治学问卷实验
-**用户说：** "Preregister this study"（附带 `--input quality_reports/specs/2026-04-15_priming-effects.md`）
+**用户说：** “预注册这项研究”（附带 `--input quality_reports/specs/2026-04-15_priming-effects.md`）
 **动作：**
-1. 读取研究需求说明，发现 `**Paper type:** survey-experiment`，因此默认使用 `osf`。
+1. 读取研究需求说明，发现 `**论文类型（Paper type）：** survey-experiment`，因此默认使用 `osf`。
 2. 提取 2 条有方向的假设、MTurk N=1,200，以及带处理虚拟变量的 OLS。
 3. 生成 OSF 文档，填好所有 MUST 小节，留 1 个 MAY 为空。
-4. 除研究需求说明外没有既有文献引用，因此跳过落地后核验。
+4. 除研究需求说明外没有既有文献引用，因此跳过完成后核验。
 **结果：** 保存到 `quality_reports/preregistrations/2026-04-15_priming-effects.md`，由用户上传到 OSF。
 
 ### 示例 2 —— 经济学田野实验，AEA RCT Registry
-**用户说：** "Draft an AEA RCT preregistration for the cash-transfer pilot"（附带 `--style aea-rct --input quality_reports/specs/2026-03-10_ct-pilot.md`）
+**用户说：** “为现金转移预实验起草一份 AEA RCT 预注册”（附带 `--style aea-rct --input quality_reports/specs/2026-03-10_ct-pilot.md`）
 **动作：**
-1. 读取研究需求说明：随机化单位 = village，主要结果 = consumption。
-2. 生成 AEA RCT 字段；研究需求说明缺少 IRB 编号，因此写 `[CLARIFY: IRB approval number]`。
-3. 交叉核对估计量（cluster-robust OLS）、主要结果和排除规则（intent-to-treat），均已写明，通过。
-4. 没有既有文献引用，因此跳过落地后核验。
+1. 读取研究需求说明：随机化单位 = 村庄，主要结果 = 消费。
+2. 生成 AEA RCT 字段；研究需求说明缺少 IRB 编号，因此写 `[CLARIFY: IRB 批准编号]`。
+3. 交叉核对估计量（聚类稳健 OLS）、主要结果和排除规则（意向治疗，intent-to-treat），均已写明，通过。
+4. 没有既有文献引用，因此跳过完成后核验。
 **结果：** 文档已写出；输出摘要标出 1 个 `[CLARIFY:]` 项，投 AEA 前必须填好。
 
 ### 示例 3 —— 自由撰写的描述，AsPredicted 短表
-**用户说：** "Preregister my next priming experiment, AsPredicted style"（无 `--input`）
+**用户说：** “按 AsPredicted 样式预注册我的下一个启动效应实验”（无 `--input`）
 **动作：**
 1. 请用户提供 1–3 段描述。
 2. 用户提供的假设缺少方向，因此只问一次：「方向？」
 3. 用户澄清后，填充 9 个 AsPredicted 字段。
-4. 缺少样本量停止规则，因此写 `[CLARIFY: target N or stopping rule]`。
+4. 缺少样本量停止规则，因此写 `[CLARIFY: 目标 N 或停止规则]`。
 **结果：** 短表已写出，标出 1 个 MUST 的 `[CLARIFY:]`，并提醒用户粘贴到 AsPredicted 前填好。
 
 ## 疑难排查
 
 **「描述里包含结果」**：这是有意拒绝。把结果移到方法和结果写作中，预注册必须面向未来。
 
-**引文落地后核验返回 FAIL**：`claim-verifier` 在 WebSearch / 语料中找不到被引论文。可能论文真实存在但核验者漏检，这在非常新或付费墙后的论文中较常见，此时请显式提供 URL；也可能引文本身就是幻觉。上传前必须人工检查。
+**引文完成后核验返回 FAIL**：`claim-verifier` 在 WebSearch / 语料中找不到被引论文。可能论文真实存在但核验者漏检，这在非常新或付费墙后的论文中较常见，此时请显式提供 URL；也可能引文本身就是幻觉。上传前必须人工检查。
 
 **不同注册平台要求不同的内容**：如果本技能的映射过粗，使用注册平台自己的模板。这三种样式覆盖约 90% 的社会科学预注册；PROSPERO、ClinicalTrials.gov、ISRCTN 等边缘情形需要平台原生表单。
 

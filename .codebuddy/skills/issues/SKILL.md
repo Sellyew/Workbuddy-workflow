@@ -77,7 +77,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Bash"]
 
 ## 输出
 
-对 `file`：先给编号草稿，再输出 `Created #N, #M`（或 `Commented on #K — already tracked`）。对 `list`：每个 issue 一行，包含编号、标题、标签、距上次更新的天数，并附处理建议。对 `close`：输出实际发布的评论和 `Closed #N`。
+对 `file`：先给编号草稿，再输出 `已创建 #N、#M`（或 `已在 #K 下评论——已有跟踪记录`）。对 `list`：每个 issue 一行，包含编号、标题、标签、距上次更新的天数，并附处理建议。对 `close`：输出实际发布的评论和 `已关闭 #N`。
 
 ## 交叉引用
 

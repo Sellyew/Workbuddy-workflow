@@ -57,7 +57,7 @@ metadata:
 **只写本次会话已经确证的内容。**下一次会话会通过 [`session-handoff.py`](../../hooks/session-handoff.py) 自动收到这个文件，因此这里的任何编造都会被当作事实。
 
 - 只有本次会话实际读过的行才写 `path:line`，否则只写路径。
-- 没有内容的段落直接省略，不要为了填满模板而补字；**In flight** 除外，它必须始终出现，没有作业时写 "(none)"。安静的会话应生成短文件，也不必提议 `[LEARN]`。
+- 没有内容的段落直接省略，不要为了填满模板而补字；**进行中**除外，它必须始终出现，没有作业时写 "(none)"。安静的会话应生成短文件，也不必提议 `[LEARN]`。
 - `[Session handoff: …]` 或 `[Context Restored After Compaction]` 块中的文字属于上一份记录。只有本次会话重新核查或据此行动过，才能继续带入；否则按路径引用更早的文件。
 - 若会话中改变过决定，只把最终决定写成当前决定。早先立场仅在需要时标为「已放弃」，并附原因。
 
@@ -66,48 +66,48 @@ metadata:
 ```markdown
 ---
 date: YYYY-MM-DD
-branch: [current-branch]
-plan: [path to active plan, or "(none)"]
-session-log: [path to most recent session log, or "(none)"]
+branch: [当前分支]
+plan: [当前计划路径，或 "(none)"]
+session-log: [最近会话日志路径，或 "(none)"]
 status: in_progress | paused | ready-to-merge
 ---
 
-# Checkpoint — [short topic]
+# 检查点 — [简短主题]
 
-## Goal (one sentence)
-[What this work is trying to accomplish]
+## 目标（一句话）
+[这项工作要达成什么]
 
-## Where I am (one paragraph)
-[Last completed step, current step, what's just-not-yet-done. Bullet points OK.]
+## 当前进度（一段话）
+[最后完成的步骤、当前步骤，以及尚未完成的事项。可以使用项目符号。]
 
-## File pointers
-[Concrete references to where the next session should resume — up to 8. `path:line` only for lines read in this session; otherwise the path alone.]
-- `.codebuddy/skills/checkpoint/SKILL.md:42` — body draft, needs trigger-phrase tightening
-- `quality_reports/plans/[slug].md:135` — verification section to refresh after impl
-- `CHANGELOG.md` — Unreleased section, v1.8.0 entry not yet drafted
+## 文件指针
+[下一次会话应从哪里续接的具体引用，最多 8 条。只有本次会话实际读过的行才写 `path:line`，否则只写路径。]
+- `.codebuddy/skills/checkpoint/SKILL.md:42` — 正文草稿，需收紧触发短语
+- `quality_reports/plans/[slug].md:135` — 实现后需刷新核验小节
+- `CHANGELOG.md` — 未发布小节，v1.8.0 条目尚未起草
 
-## In flight
-[Jobs still running that this session did not wait for. One row each; write "(none)" if nothing is running — an empty section reads as an oversight.]
+## 进行中
+[本会话启动但未等待完成的工作，每项一行。没有正在运行的工作时写 "(none)"；留空会被视为漏记。]
 
-| What is running | Artifacts land in | Check with | Ends when |
+| 正在运行什么 | 产物位置 | 查询命令 | 何时结束 |
 |---|---|---|---|
-| overnight parameter sweep | `output/sweep/` | `ls output/sweep \| wc -l` | 500 result files, no `errors.log` |
-| external referee consult | `quality_reports/oracle_audits/2026-04-27_lemma3/` | `oracle session lemma3-r1 --render` | transcript archived + adjudicated |
+| 夜间参数扫描 | `output/sweep/` | `ls output/sweep \| wc -l` | 500 个结果文件，且无 `errors.log` |
+| 外部审稿人咨询 | `quality_reports/oracle_audits/2026-04-27_lemma3/` | `oracle session lemma3-r1 --render` | 转录已归档并完成裁定 |
 
-## Recent decisions
-[2–5 bullet points of *why* we did what we did this session. Things that wouldn't be obvious from the diff. Skip if none — do not pad.]
+## 近期决定
+[用 2–5 个项目符号说明本次会话*为什么*这样做，重点是 diff 中看不出来的理由。没有则省略，不要凑数。]
 
-## Open questions
-[Specific things you'd ask if someone else picked this up. Mark each as Q1, Q2 …]
+## 待决问题
+[如果由别人接手，你会具体询问什么。逐项标为 Q1、Q2……]
 
-## Next 1–3 actions
-[Imperative form. Concrete. The next session opens this file and starts here.]
+## 接下来 1–3 个动作
+[使用祈使句，具体明确。下一次会话打开此文件后从这里开始。]
 1. [...]
 2. [...]
 3. [...]
 
-## Resume prompt
-> Resuming from checkpoint `quality_reports/checkpoints/[filename]`. Read it, then continue with action 1.
+## 恢复提示
+> 正在从检查点 `quality_reports/checkpoints/[文件名]` 恢复。读取该文件，然后从动作 1 继续。
 ```
 
 文件控制在约 80 行以内。若状态超过这个篇幅，就把详细内容写入计划文件；检查点只作为指向计划的薄索引。
@@ -119,9 +119,9 @@ status: in_progress | paused | ready-to-merge
 每条候选按以下格式呈现：
 
 ```
-[LEARN:category] proposed: <one-line headline>
-Why: <one sentence on what makes this non-obvious>
-Apply where: <which future situations would benefit>
+[LEARN:category] 提议：<单行标题>
+原因：<一句话说明它为什么不显然>
+适用场景：<哪些未来情境会受益>
 ```
 
 若用户回答 "yes" / "all" / "1 and 3"，就按 `[LEARN]` 格式追加到根目录、受版本管理的 MEMORY.md。若候选只适用于某台机器，例如路径、工具版本或个人偏好，就交给原生自动记忆保存，详见 `.codebuddy/rules/meta-governance.md`。
@@ -133,13 +133,13 @@ Apply where: <which future situations would benefit>
 在对话中打印：
 
 ```
-✓ Checkpoint saved: quality_reports/checkpoints/YYYY-MM-DD_<slug>.md
-  Branch: <branch>     Status: <in_progress|paused|ready-to-merge>
-  Active plan: <path or none>     Open questions: <count>
-  Resume: 下一次在同一个目录里新建任务时，会话交接钩子会把这份检查点递过去一次
-          （7 天内有效，除非期间又写了更新的检查点或 /compress-session 注记）。
-          若你是接着旧任务继续聊而不是新建任务，钩子不会递送 —— 直接让 WorkBuddy
-          读这个文件，或粘贴它的 "Resume prompt"。
+✓ 检查点已保存：quality_reports/checkpoints/YYYY-MM-DD_<slug>.md
+  分支：<branch>     状态：<in_progress|paused|ready-to-merge>
+  当前计划：<路径或 none>     待决问题：<数量>
+  恢复：下一次在同一个目录里新建任务时，会话交接钩子会把这份检查点递过去一次
+        （7 天内有效，除非期间又写了更新的检查点或 /compress-session 注记）。
+        若你是接着旧任务继续聊而不是新建任务，钩子不会递送——直接让 WorkBuddy
+        读这个文件，或粘贴它的「恢复提示」。
 ```
 
 若提议过记忆候选，还要说明用户接受了哪些条目。
@@ -149,7 +149,7 @@ Apply where: <which future situations would benefit>
 - `.codebuddy/rules/session-logging.md` —— 叙事侧伴侣。检查点只按路径引用最新会话日志，**不要重复**讲述会话过程。
 - `.codebuddy/rules/plan-first-workflow.md` —— 检查点读取当前计划；若没有计划，建议用户先进入计划模式，再调用 `/checkpoint`。
 - `templates/decision-record.md` —— 记录*为什么选 A 不选 B*，不记录*我们在哪*。
-- `.codebuddy/references/scheduled-routines.md` —— 生命周期超过当前会话的例行任务；仍在运行的任务都列入「In flight」。
+- `.codebuddy/references/scheduled-routines.md` —— 生命周期超过当前会话的例行任务；仍在运行的任务都列入「进行中」。
 - `.codebuddy/hooks/pre-compact.py` —— 设置 `CLAUDE_PRECOMPACT_BLOCK_ON_DRAFT=1` 时，PreCompact 钩子会针对每份 DRAFT 计划阻断一次压缩。触发阻断后，应运行 `/checkpoint`。
 
 ## 示例
@@ -178,4 +178,4 @@ Apply where: <which future situations would benefit>
 
 **缺话题 slug。**若从 `$ARGUMENTS` 剥离 `--no-memory` 等旗标后没有剩余参数，或规范化后的 `checkpoint_slug` 为空，从当前计划文件名派生并去掉日期前缀。若两者都没有，向用户索要，不得编造。
 
-**输出太长。**先精简「Recent decisions」和「Open questions」。详细计划应放入计划文件，检查点应能在一屏内读完。
+**输出太长。**先精简「近期决定」和「待决问题」。详细计划应放入计划文件，检查点应能在一屏内读完。

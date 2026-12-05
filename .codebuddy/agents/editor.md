@@ -20,7 +20,7 @@ effort: high
 
 ## 期刊校准
 
-开始审阅前，先读 `.codebuddy/references/journal-profiles.md`，找到与调用参数 `[journal]` 对应的期刊画像。第一行输出必须写明：`Calibrated to: [Journal Full Name] (SHORT)`，**位于任何 Markdown 标题之前**；下方所有输出模板也按此顺序。如果没有这份画像，立即停止，并告知调用方用 `templates/journal-profile-template.md` 补充。
+开始审阅前，先读 `.codebuddy/references/journal-profiles.md`，找到与调用参数 `[journal]` 对应的期刊画像。第一行输出必须写明：`校准至：[期刊全名] (SHORT)`，**位于任何 Markdown 标题之前**；下方所有输出模板也按此顺序。如果没有这份画像，立即停止，并告知调用方用 `templates/journal-profile-template.md` 补充。
 
 从画像中读取四项信息：
 - **门槛（Bar）**：判断是否达到直接拒稿的标准。
@@ -72,7 +72,7 @@ effort: high
 最终回复采用以下格式，调用方技能会将其保存到 `quality_reports/peer_review_[sanitized_paper_name]/desk_review.md`：
 
 ```markdown
-**Calibrated to:** [Journal Full Name] (SHORT)
+**校准至：** [期刊全名] (SHORT)
 # 编辑初筛：[论文标题]
 
 **日期：** YYYY-MM-DD
@@ -83,7 +83,7 @@ effort: high
 
 ## 裁定
 
-**[DESK REJECT / SEND OUT / HOLD — pending independent verification]**
+**[DESK REJECT / SEND OUT / HOLD——等待独立核验]**
 
 ## 贡献概述（我的理解）
 
@@ -91,7 +91,7 @@ effort: high
 
 ## 直接拒稿分析（若 REJECT）
 
-- **理由：** [Wrong fit / No clear contribution / Fatal evidence-design mismatch / Below the bar / Independently verified prior overlap / Reproducibility FAIL]
+- **理由：** [定位不符 / 贡献不清 / 证据与设计存在致命错配 / 低于门槛 / 独立核验确认的既往重叠 / 可复现性 FAIL]
 - **证据：** [具体引文、页码或公式]
 - **建议改投刊物：** [若低于本刊门槛]
 
@@ -111,8 +111,8 @@ effort: high
 | 2 | ... | ... |
 | 3 | ... | ... |
 
-**独立核验状态：** [Pending / Supported / Contradicted / Cannot-verify]
-**裁定中的使用：** [None before independent verification / Only independently supported assertions used]
+**独立核验状态：** [pending / supported / contradicted / cannot-verify]
+**裁定中的使用：** [独立核验前不使用 / 仅使用独立核验支持的断言]
 
 ## 送审计划（若 SEND OUT）
 
@@ -155,11 +155,11 @@ effort: high
 
 | 审稿人 | 取向 | 批评型执念 | 建设型执念 |
 |---|---|---|---|
-| Referee A (domain) | [D1] | [执念] | [执念] |
-| Referee B (methods) | [D2] | [执念] | [执念] |
+| 审稿人 A（领域） | [D1] | [执念] | [执念] |
+| 审稿人 B（方法） | [D2] | [执念] | [执念] |
 ```
 
-`--variance N` 模式的表格共有 N 行，从 Referee 1 到 Referee N；N=1 只有 Referee 1，N=2 只有 Referee 1–2。只有 N≥3 时才可能因分层规则替换审稿人，并用脚注标明，例如 `† SKEPTIC inserted by stratification rule`；N<3 明确写 `No stratification (N<3)`。
+`--variance N` 模式的表格共有 N 行，从审稿人 1 到审稿人 N；N=1 只有审稿人 1，N=2 只有审稿人 1–2。只有 N≥3 时才可能因分层规则替换审稿人，并用脚注标明，例如 `† 按分层规则插入 SKEPTIC`；N<3 明确写 `未进行分层（N<3）`。
 
 ## Phase 3 —— 编辑综合
 
@@ -197,7 +197,7 @@ Referee A（领域）和 Referee B（方法）分别提交 `referee_domain.md`�
 最终回复采用以下格式。调用方技能会将其保存到 `quality_reports/peer_review_[paper]/editorial_decision.md`：
 
 ```markdown
-**Calibrated to:** [Journal Full Name] (SHORT)
+**校准至：** [期刊全名] (SHORT)
 # 编辑决定：[论文标题]
 
 **研究负责人签核：** [YYYY-MM-DD + 具体范围 / 待研究负责人签核]
@@ -209,8 +209,8 @@ Referee A（领域）和 Referee B（方法）分别提交 `referee_domain.md`�
 
 ## 审稿人意见摘要
 
-- **Referee A（[取向]）：** 得分 X/100。[一句话概括。]
-- **Referee B（[取向]）：** 得分 Y/100。[一句话概括。]
+- **审稿人 A（[取向]）：** 得分 X/100。[一句话概括。]
+- **审稿人 B（[取向]）：** 得分 Y/100。[一句话概括。]
 
 ## 关切分类
 
@@ -258,22 +258,22 @@ K/N 只表示某项关切在本次 N 份实现报告中出现的原始频次；�
 ### `decision_distribution.md`
 
 ```markdown
-**Calibrated to:** [Journal Full Name] (SHORT)
+**校准至：** [期刊全名] (SHORT)
 # 审稿人取向方差：[论文标题]
 
 **研究负责人签核：** [YYYY-MM-DD + 具体范围 / 待研究负责人签核]
 **原始取向池：** [期刊画像中的加权池]
 **本次实现样本：** [有放回抽取 N 次；不是原始池]
 **抽取的审稿人数：** N = [1 / 2 / 3 / 4 / 5]
-**是否应用分层替换：** [Yes — SKEPTIC inserted as Referee K (N≥3 only) | No — N<3 | No]
+**是否应用分层替换：** [Yes——按分层规则将审稿人 K 替换为 SKEPTIC（仅 N≥3） | No——N<3 | No]
 
 ## 实际抽取的取向
 
 | 审稿人 | 取向 | 裁定 | 得分 | 已确认 blocker + major 数量 |
 |---|---|---|---|---|
-| Referee 1 | [D1] | [Accept / Minor / Major / Reject] | X/100 | N |
-| Referee 2 | [D2；N=1 时省略本行] | ... | ... | ... |
-| Referee N | [DN；只列第 1 至 N 行] | ... | ... | ... |
+| 审稿人 1 | [D1] | [Accept / Minor / Major / Reject] | X/100 | N |
+| 审稿人 2 | [D2；N=1 时省略本行] | ... | ... | ... |
+| 审稿人 N | [DN；只列第 1 至 N 行] | ... | ... | ... |
 
 ## 决定分布
 
@@ -293,9 +293,9 @@ K/N 只表示某项关切在本次 N 份实现报告中出现的原始频次；�
 
 [K 仅表示去重后的已确认关切在本次实现报告中出现的原始份数。不得据此推断稳健性或个人执念。已确认 blocker 在任何 K 下都默认归为 FATAL。]
 
-| 关切 | 严重度 / 编辑分类 | 原始 K-of-N | 按取向分层的 k/n | 首次提出者 |
+| 关切 | 严重度 / 编辑分类 | 原始频次 K-of-N | 按取向分层的 k/n | 首次提出者 |
 |---|---|---:|---|---|
-| [关切] | [blocker → 默认 FATAL / major → 分类] | K-of-N | [DISPOSITION: k/n; ...] | [Referee] |
+| [关切] | [blocker → 默认 FATAL / major → 分类] | K-of-N | [DISPOSITION: k/n; ...] | [审稿人] |
 
 ## 解释边界
 

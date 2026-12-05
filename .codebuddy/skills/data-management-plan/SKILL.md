@@ -14,7 +14,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
 
 ## 何时使用
 
-- **撰写基金申请书。** NSF、NIH、ERC、Horizon Europe 申请书分别需要 DMP（NSF）、DMS Plan（NIH 2023 政策）或 Data Management Plan（ERC/Horizon）。`/grant-proposal` 通过读取本 SKILL.md 的 Agent 按本技能撰写该章节；由于本技能只能由用户调用，它是照做，不是被调用。
+- **撰写基金申请书。** NSF、NIH、ERC、Horizon Europe 申请书分别需要数据管理计划（DMP，NSF）、数据管理与共享计划（DMS Plan，NIH 2023 政策）或数据管理计划（Data Management Plan，ERC/Horizon）。`/grant-proposal` 通过读取本 SKILL.md 的 Agent 按本技能撰写该章节；由于本技能只能由用户调用，它是照做，不是被调用。
 - **受资助项目开始收集数据前。** 计划记录立项时的承诺，续期时要据此汇报。
 - **涉及受限数据或人类受试者数据。** 访问/共享和保存两节会有实质变化，见 Phase 2。
 
@@ -29,7 +29,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
 
 - `--funder nsf|nih|erc|horizon`：目标资助方画像。省略时，Phase 0 从 `--input` 检测，或询问一次。
 - `--input <path>`：研究需求说明（`/interview-me` 输出，位于 `quality_reports/specs/`）、申请书草稿或近似 `passport` 的描述。本技能从中提取数据类型、样本和识别策略。
-- `--no-verify`：跳过 Phase 4 的引文/标准落地后核验，该选项继承自 `/preregister`。
+- `--no-verify`：跳过 Phase 4 的引文/标准完成后核验，该选项继承自 `/preregister`。
 
 ## 工作流
 
@@ -39,10 +39,10 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
 
    | 资助方 | 计划名称 | 必需章节（节选） |
    |---|---|---|
-   | **NSF** | Data Management Plan（最多 2 页） | 数据类型 · 标准 · 访问/共享 · 复用/再分发 · 归档 |
-   | **NIH** | DMS Plan（2023 政策） | 数据类型 · 工具/软件 · 标准 · 保存/访问/时间表 · 访问/分发 + 复用 · 监督 |
-   | **ERC** | DMP（Horizon Europe 附件） | 逐数据集 FAIR · 数据摘要 · 让数据 FAIR · 资源分配 · 安全 · 伦理 |
-   | **Horizon Europe** | DMP（DMP 模板） | 与 ERC 相同的 FAIR 优先结构；默认开放，"as open as possible, as closed as necessary" |
+   | **NSF** | 数据管理计划（Data Management Plan，最多 2 页） | 数据类型 · 标准 · 访问/共享 · 复用/再分发 · 归档 |
+   | **NIH** | 数据管理与共享计划（DMS Plan，2023 政策） | 数据类型 · 工具/软件 · 标准 · 保存/访问/时间表 · 访问/分发 + 复用 · 监督 |
+   | **ERC** | 数据管理计划（DMP，Horizon Europe 附件） | 逐数据集 FAIR · 数据摘要 · 让数据 FAIR · 资源分配 · 安全 · 伦理 |
+   | **Horizon Europe** | 数据管理计划（DMP，DMP 模板） | 与 ERC 相同的 FAIR 优先结构；默认开放，“尽可能开放，必要时封闭”（as open as possible, as closed as necessary） |
 
 2. 从三个维度给数据分类，以驱动 Phase 2–3：
    - **公开**：开放调查、抓取的公开记录、模拟数据，限制最少。
@@ -53,7 +53,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
 
 ### Phase 1 —— 按资助方画像搭出章节
 
-生成六个固定章节，并映射到资助方要求的标题。Phase 1–4 只在内存中维护草稿，不写盘，也不创建供核验器读取的临时文件：
+生成六个固定章节，并映射到资助方要求的标题。资助方正式字段采用“中文说明（官方英文名）”，枚举值保持原文。Phase 1–4 只在内存中维护草稿，不写盘，也不创建供核验器读取的临时文件：
 
 1. **数据描述与类型**：说明数据内容、来源、体量和产出格式。要具体，例如面板/行政微观数据、RCT 结果、事件研究的事件文件、复现中间件 `.rds`/`.dta`/`.parquet`。
 2. **格式与元数据标准**：尽量使用开放/非专有格式，`.csv`/`.parquet` 优于 `.dta`；说明码本以及 DDI / Dublin Core / 领域 schema。必须点名标准，不能只写「合适的元数据」。
@@ -62,7 +62,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
 5. **保存与归档**：指定一个仓库和一个持久标识符，见 Phase 3。
 6. **角色与职责**：说明 PI 作为数据管家、数据管理员、机构支持和继任安排。
 
-输入没有提供的必填字段，一律写 `[CLARIFY: <specific question>]`，不要编造；这与 `/preregister` 使用同一约定。
+输入没有提供的必填字段，一律写 `[CLARIFY: <具体问题>]`，不要编造；这与 `/preregister` 使用同一约定。
 
 ### Phase 2 —— 折入披露规避 + IRB 约束（仅当 `sensitive = true`）
 
@@ -82,11 +82,11 @@ DMP 不仅要承诺寄存数据，还要承诺*可复现性*：
   - 经济学 / 社会科学 → **openICPSR**（AEA 的主场；符合 DCAS）或 **Harvard Dataverse**。
   - 受限数据 → openICPSR 的*受限访问*层级，或提供方的安全飞地（FSRDC）；寄存代码 + 元数据，不寄存微观数据。
   - 领域仓库 → 按领域（例如 ICPSR 本体、GenBank、代码用 Zenodo），即资助方或社区期望的地方。
-- 说明**持久标识符**（DOI）和**时间表**，例如 "at publication" 或 "within 12 months of project end"。NIH 期望不晚于发表或项目结束。
+- 说明**持久标识符**（DOI）和**时间表**，例如“发表时”（at publication）或“项目结束后 12 个月内”（within 12 months of project end）。NIH 期望不晚于发表或项目结束。
 
-### Phase 4 —— 落地后核验（内存草稿的 CoVe 交接，用 `--no-verify` 跳过）
+### Phase 4 —— 完成后核验（内存草稿的 CoVe 交接，用 `--no-verify` 跳过）
 
-如果草稿按名称或编号引用资助方政策或标准，例如 "per NIH NOT-OD-21-013"、"DCAS v1"，由调用方从**内存草稿**抽取核验清单。每条包含：断言 ID 与事实断言、一个能由来源确认或反驳的具体核验问题、来源指针（政策/标准 URL，或输入文件路径及章节、页码、段落定位）。
+如果草稿按名称或编号引用资助方政策或标准，例如“依据 NIH NOT-OD-21-013”（per NIH NOT-OD-21-013）、“DCAS v1”，由调用方从**内存草稿**抽取核验清单。每条包含：断言 ID 与事实断言、一个能由来源确认或反驳的具体核验问题、来源指针（政策/标准 URL，或输入文件路径及章节、页码、段落定位）。
 
 随后通过 `Agent` 工具发起独立调用，设置 `subagent_type=claim-verifier`，只传这份“断言 + 核验问题 + 来源指针”清单。**不要传草稿、草稿路径或整段草稿上下文**，也不要使用会继承草稿的对话分叉。此时草稿尚未写盘，不得虚构一个路径让核验器读取。
 
@@ -94,7 +94,7 @@ DMP 不仅要承诺寄存数据，还要承诺*可复现性*：
 
 核验状态与输出状态必须显式记录，不得省略或用草稿保存成功代替：
 
-- 核验器**报错、超时或返回畸形结果**时，设置 `verification_status=UNVERIFIED`、`output_status=TENTATIVE`，在最终稿和 Post-Flight Verification 块中写明故障；不得声称已经独立核验，也不得输出 `DMP READY`。
+- 核验器**报错、超时或返回畸形结果**时，设置 `verification_status=UNVERIFIED`、`output_status=TENTATIVE`，在最终稿和「完成后核验」块中写明故障；不得声称已经独立核验，也不得输出 `DMP READY`。
 - 重试后仍有未解决 FAIL 时，设置 `verification_status=FAIL`、`output_status=TENTATIVE`；仍有 PARTIAL 或无法核验的项目时，输出同样保持 `TENTATIVE`。
 - 使用 `--no-verify` 跳过核验时，设置 `verification_status=UNVERIFIED`，输出不得标为 `DMP READY`。
 
@@ -103,23 +103,23 @@ DMP 不仅要承诺寄存数据，还要承诺*可复现性*：
 完成 Phase 4 的独立核验和必要的内存修订后，才用 `Write` 工具把**最终稿**写入 `quality_reports/dmp/YYYY-MM-DD_<funder>_<slug>.md`，并用 `Write` 在旁边创建资助方清单。核验故障或跳过核验时也保留草稿，但必须按 Phase 4 写入 `TENTATIVE` / `UNVERIFIED` 状态；不得把保存草稿误报为核验通过。
 
 ```
-✓ DMP draft saved: quality_reports/dmp/<file>.md
-  Output status: <DMP READY | TENTATIVE | INCOMPLETE>
-  Verification status: <PASS | PARTIAL | FAIL | UNVERIFIED>  (or "none to verify")
-  Funder: <nsf|nih|erc|horizon>   Data class: <public|restricted|human-subjects>
-  Sections: <count> total — <complete> complete, <clarify> with [CLARIFY:] placeholders
-  Disclosure/IRB folded in: <yes (Phase 2) | n/a — public data>
-  Repository: <openICPSR | Dataverse | domain repo>   PID: <DOI planned | [CLARIFY:]>
-  Next: resolve [CLARIFY:] items and any non-PASS verification status, then paste into <DMPTool | NIH ASSIST | Horizon portal>
+✓ 数据管理计划草稿已保存：quality_reports/dmp/<file>.md
+  输出状态：<DMP READY | TENTATIVE | INCOMPLETE>
+  核验状态：<PASS | PARTIAL | FAIL | UNVERIFIED>（或“无需核验”）
+  资助方：<nsf|nih|erc|horizon>   数据类别：<public|restricted|human-subjects>
+  章节：共 <count> 节——<complete> 节完整，<clarify> 节含 [CLARIFY:] 占位符
+  披露/IRB 约束：<已纳入（Phase 2） | 不适用——公开数据>
+  仓库：<openICPSR | Dataverse | 领域仓库>   持久标识符：<计划申请 DOI | [CLARIFY:]>
+  下一步：解决 [CLARIFY:] 项及所有非 PASS 核验状态，再粘贴到 <DMPTool | NIH ASSIST | Horizon 门户>
 ```
 
-**资助方清单**使用表格，逐项列出必需章节、是否齐备，以及状态为完整还是 `[CLARIFY:]`，让用户一眼判断计划能否通过资助方合规检查。对话中还要附上 **Post-Flight Verification** 块，列出抽取断言数、独立核验数、PASS / PARTIAL / FAIL 结果、已核实证据，以及无法核验或已在最终稿中修正的分歧；跳过核验时明确说明原因。
+**资助方清单**使用表格，逐项列出必需章节、是否齐备，以及状态为完整还是 `[CLARIFY:]`，让用户一眼判断计划能否通过资助方合规检查。对话中还要附上**完成后核验**块，列出抽取断言数、独立核验数、PASS / PARTIAL / FAIL 结果、已核实证据，以及无法核验或已在最终稿中修正的分歧；跳过核验时明确说明原因。
 
 ## 退出行为
 
 - **只有所有必需章节齐备、零 `[CLARIFY:]`，且核验无故障、无未解决 FAIL** → 才允许 "DMP READY"，清单全绿。核验器报错、超时、畸形结果、跳过核验，或仍有 PARTIAL / FAIL 时均不得标为 READY。
-- **核验器报错、超时或返回畸形结果** → 必须输出 `Output status: TENTATIVE` 与 `Verification status: UNVERIFIED`，并列出故障原因。
-- **有任何必需章节未解决** → "INCOMPLETE — N MUST items unresolved"，在清单里列出。草稿仍然写出（好让用户补），但不标为就绪。
+- **核验器报错、超时或返回畸形结果** → 必须输出“输出状态：TENTATIVE”与“核验状态：UNVERIFIED”，并列出故障原因。
+- **有任何必需章节未解决** → “INCOMPLETE——N 个 MUST 项未解决”，在清单里列出。草稿仍然写出（好让用户补），但不标为就绪。
 - 本技能**不阻塞**任何流程，只生成文档。真正的门禁在资助方，不在本技能。
 
 ## 交叉引用
@@ -129,7 +129,7 @@ DMP 不仅要承诺寄存数据，还要承诺*可复现性*：
 - `.codebuddy/skills/capture-environment/SKILL.md` —— Phase 3 引用的环境留存机制。
 - `.codebuddy/skills/replication-package/SKILL.md` —— Phase 3 承诺的那个复现包构建器。
 - `.codebuddy/skills/grant-proposal/SKILL.md` —— 为申请书的数据管理一节照着本技能做（通过一个读本 SKILL.md 的 Agent）。
-- [`.codebuddy/skills/preregister/SKILL.md`](../preregister/SKILL.md) —— 同类的文档生成器；共享 MUST/`[CLARIFY:]` + 落地后核验两条约定。
+- [`.codebuddy/skills/preregister/SKILL.md`](../preregister/SKILL.md) —— 同类的文档生成器；共享 MUST/`[CLARIFY:]` + 完成后核验两条约定。
 - [`.codebuddy/rules/replication-protocol.md`](../../rules/replication-protocol.md) —— 寄存的包必须满足的可复现性契约。
 
 ## 本技能不做什么

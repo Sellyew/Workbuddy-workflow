@@ -70,51 +70,51 @@ Drew Breunig 在 ["How Long Contexts Fail"](https://www.dbreunig.com/2025/06/22/
 生成一份包含以下小节的笔记：
 
 ```markdown
-# Session Compression — <YYYY-MM-DD> <topic-slug>
+# 会话压缩 — <YYYY-MM-DD> <topic-slug>
 
-**Source:** <session-log file or "current conversation">
-**Token budget at compression:** <approximate %>
-**Why compress now:** <approaching auto-compact | mid-plan handoff | accumulated noise | user-requested>
+**来源：** <会话日志文件，或“当前对话”>
+**压缩时的 token 预算：** <大约百分比>
+**现在压缩的原因：** <即将自动压缩 | 计划中途交接 | 噪音累积 | 用户要求>
 
-## Active state
+## 当前状态
 
-- **Plan:** [link to active plan in `quality_reports/plans/` or "no active plan"]
-- **Branch:** <git branch>
-- **Last commit:** <SHA + subject>
-- **Working tree:** <clean | N modified files>
+- **计划：** [`quality_reports/plans/` 中当前计划的链接，或“无当前计划”]
+- **分支：** <git 分支>
+- **最近提交：** <SHA + 主题>
+- **工作树：** <clean | N 个修改文件>
 
-## Decisions made (this session)
+## 本次会话作出的决定
 
-1. [Decision]. **Why:** [one sentence]. **Where recorded:** [file:line, plan, or memory].
+1. [决定]。**原因：** [一句话]。**记录位置：** [file:line、计划或记忆]。
 2. ...
 
-## Files touched
+## 改动的文件
 
-- [path:line] — [what changed, one sentence]
+- [path:line] — [一句话说明改动]
 - ...
 
-## Open questions
+## 待决问题
 
-- [Question]. **Blocker?** [Yes/No]. **Where to resume:** [pointer].
+- [问题]。**是否阻塞？** [是/否]。**续接位置：** [指针]。
 - ...
 
-## Next actions (1–3 only)
+## 后续动作（仅 1–3 项）
 
-1. [Specific next step with file pointer]
+1. [带文件指针的具体下一步]
 2. ...
 
-## Discarded as noise
+## 作为噪音丢弃
 
-Things explored during this session that should NOT carry forward — failed hypotheses, abandoned approaches, debugging dead-ends. Listing them explicitly defends against [Breunig's "poisoning" failure mode](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html) (hallucinated / wrong content from early turns getting quoted later).
+本次会话中探索过、但不应带入后续会话的内容，包括失败的假设、放弃的方案和调试死胡同。明确列出它们，可防御 [Breunig 所说的“poisoning”失败模式](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)（后续轮次引用早期轮次中的幻觉或错误内容）。
 
-- [Hypothesis / approach / dead-end] — [why it didn't work]
+- [假设/方案/死胡同] — [未能奏效的原因]
 - ...
 
-## Proposed `[LEARN]` entries
+## 提议的 `[LEARN]` 条目
 
-Lessons worth promoting to MEMORY.md (machine-specific ones stay in native auto memory). User reviews; nothing auto-merged.
+值得提升到 MEMORY.md 的经验（机器专属条目留在原生自动记忆中）。由用户审阅，不自动合并。
 
-- `[LEARN:<category>]` <lesson>. **Evidence:** <pointer>.
+- `[LEARN:<category>]` <经验>。**证据：** <指针>。
 - ...
 ```
 

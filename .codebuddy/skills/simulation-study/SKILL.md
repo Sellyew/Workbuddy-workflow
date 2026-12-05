@@ -38,19 +38,19 @@ metadata:
 **编写任何代码前，先输出开始前报告**，明确实验设计。这样可以避免最常见的失败：结果表看似完整，估计目标却不匹配，或把估计值误当作真值来计算覆盖率。
 
 ```markdown
-## Pre-Flight Report — Simulation Design
+## 开始前报告——模拟设计
 
-**Research question:** [what finite-sample property is being demonstrated]
-**Target estimand:** [ATT / ATE / coefficient θ — and how its TRUE value is computed from the DGP params]
-**Maintained assumptions:** [the FULL list the estimator(s) under study require — A1 … An, every one]
-**Regime:** [IN-ASSUMPTION — all hold | OUT-OF-ASSUMPTION — relaxes A[k] only, severity grid {…}, targeting pseudo-estimand …]
-**Verification:** [per assumption, the checkable property of the DGP that establishes it — by construction or by an assertion]
-**DGP:** [structure + the parameters that define it; what is held fixed vs. varied]
-**Estimator grid:** [list each estimator + which estimand it targets + how it returns est/se/CI]
-**Design grid:** [sample sizes, parameter values, scenarios to sweep]
-**Replications R:** [value] → implied MCSE on coverage ≈ sqrt(0.95·0.05/R) = [value]
-**Metrics:** bias, empirical SE, RMSE, coverage, size/power — each with MCSE
-**Conventions read:** simulation-conventions.md, r-code-conventions.md
+**研究问题：** [要展示哪项有限样本性质]
+**估计目标：** [ATT / ATE / 系数 θ，以及如何根据 DGP 参数计算其真值]
+**维持假设：** [被研究估计量所需的完整清单 A1…An，一项不漏]
+**假设情形：** [IN-ASSUMPTION——全部成立 | OUT-OF-ASSUMPTION——仅放松 A[k]，严重度网格 {…}，以伪估计目标 … 为目标]
+**核验：** [逐项说明 DGP 的哪条可检查性质能确立该假设——由构造保证或由断言检查]
+**DGP：** [结构及定义它的参数；哪些固定、哪些变化]
+**估计量网格：** [逐一列出估计量、其估计目标，以及如何返回 est/se/CI]
+**设计网格：** [要遍历的样本量、参数值和情形]
+**重复次数 R：** [数值] → 覆盖率的隐含 MCSE ≈ sqrt(0.95·0.05/R) = [数值]
+**指标：** 偏误、经验标准误、RMSE、覆盖率、水平／功效——每项均附 MCSE
+**已读约定：** simulation-conventions.md、r-code-conventions.md
 ```
 
 如果估计目标或其真值不明确，**先停下询问**，再写代码。
@@ -102,8 +102,8 @@ generate_data <- function(n, params) {
 2. 运行审查：
 
    ```
-   Delegate to the sim-reviewer agent:
-   "Review the simulation script at scripts/R/[name].R"
+   委派给 sim-reviewer 代理：
+   “审查 scripts/R/[name].R 中的模拟脚本”
    ```
 
    该代理只读并返回报告；主会话负责将报告保存到 `quality_reports/[name]_sim_review.md`。

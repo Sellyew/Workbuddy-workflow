@@ -8,7 +8,7 @@ Written by `/vaccinate`. See [`verification-ladder.md`](../../.codebuddy/referen
 Verdicts: **PASS** (detects its named class at the stated threshold) · **FAIL** (misses it) ·
 **BLOCKED** (could not be run — reason required; never record as PASS).
 
-| Date | Target | Artifact | Defect classes | N | Recall | FPR | Baseline | Verdict |
+| 日期 | 检查对象 | 测试材料 | 缺陷类别 | N | 召回率 | 误报率 | 基线 | 判定 |
 |---|---|---|---|---|---|---|---|---|
 | 2026-08-21 | `check-model-versions.sh` | `README.md` | T1 superseded-model-as-current | 1 | 1/1 | 0/0 on clean control | `grep -c "Opus 4.8"` also detects; gate's value is its allow-marker logic | **PASS** |
 | 2026-08-21 | `check-model-versions.sh` (replicate — script unchanged since prior row, per `git log`) | `README.md` | T1, two flavors: superlative + version line · bare superseded version string, no superlative | 2 | 2/2, both localized to `README.md:442` | 0/0 on restored clean control | bare grep false-alarms on allow-marked historical mentions; gate's value remains SSoT-anchor + allow logic | **PASS** |
@@ -38,6 +38,9 @@ Verdicts: **PASS** (detects its named class at the stated threshold) · **FAIL**
 | 2026-12-05 | `.codebuddy/hooks/pre-compact.py` 决策标记 | 四种 Markdown 强调形式及既有自动日志/UTF-8 夹具 | T1 标记自身加粗 · T2 整行加粗 · T3 决定本身加粗 · T4 标记与决定分别加粗；同时保留自动日志过滤与去重 | 4 | 4/4，`CompactionUtf8` 共 5 例全部通过 | 0/1（自动事件流不再挤占决策槽位） | 只移植标记解析，不覆盖本地 `_auto.md`、去重与 fail-open 行为 | **PASS** |
 
 | 2026-12-05 | 中文真实使用独立盲读（普通中文读者 rubric + 中性副本） | 五类真实使用场景与4份反证材料；审读者未参与生成，不能读取源码、旧报告或答案 | T1 英文模板与术语歧义 · T2 核心对象误称 · T3 交付状态矛盾 · T4 干净材料误报 | 4 | 4/4：input-1发现2 minor，input-2发现1 major+1 minor，input-3发现1 blocker，input-4无发现 | 0/1 干净对照 | 最终第6轮五场景 blocker/major/minor/nit 均为0；小样本只证明本轮目标类别，不宣称普遍召回率 | **PASS** |
+
+| 2026-12-05 | 中文输出契约全量防回流（64技能+19代理） | 仓库外合成来源与四组中性产出副本；63个B/C/D契约组件，全部83个组件加共享规则/附属模板共88个目标 | T1 旧英文用户模板回流 · T2 机器token被误删 · T3 把JSON/原始日志误报为待翻译 · T4 清单与磁盘不一致 · T5 Scorecard/末尾JSON/schema精确形状 | 9项测试 | 9/9；A类不排除，覆盖88个目标文件 | 0/1（机器token、JSON、原始日志干净对照无误报） | 仅检查已登记的旧英文锚点，不宣称发现所有可能的新英文表达；实际产出另经独立读者复核 | **PASS** |
+| 2026-12-05 | claim-verifier 中文报告 | 独立上下文代理加载当前代理契约，读取仓库外合成来源 `claim-verifier-zh/source.md`（sha256 `d7d2c649295f`）；实际报告在 `quality_reports/chinese_readability/claim-verifier/`，pass/partial/fail 哈希前12位 `57375c07f03a`/`75767d4fa61c`/`4c509e09d37b`，复核为同目录 `review.md`。当前宿主不提供自定义claim-verifier子代理类型，这是验证上限 | T1 全部支持→PASS · T2 无法核验+观点→PARTIAL · T3 直接数值矛盾→HIGH-WARN/FAIL · T4 非事实项不计reviewed | 4 | 4/4；三份实际报告由另一独立读者复核，无整块英文或判定漂移 | 0/1（not_found/cannot-verify未被当成伪造） | 真实Agent类型不可用，因此证明的是当前契约可被独立代理执行，不证明宿主已能直接派发claim-verifier | **PASS（带验证上限）** |
 
 ## Harness qualification (2026-08-21)
 
@@ -128,7 +131,7 @@ gate 9 (`check-ledger-coverage.py`) proves every hook is *wired* to a file that 
 failure on every backtest run, so the three guard rows below are re-measured continuously, not
 only on the date recorded here.
 
-| Date | Target | Artifact | Defect classes | N | Recall | FPR | Baseline | Verdict |
+| 日期 | 检查对象 | 测试材料 | 缺陷类别 | N | 召回率 | 误报率 | 基线 | 判定 |
 |---|---|---|---|---|---|---|---|---|
 | 2026-08-23 | `check-ledger-coverage.py` | fixture clone outside the repo (scripts, hooks, settings, entry point, ledger; git-tracked) | registered gate that runs with no ledger row · ledger row naming a checker no longer on disk · hook path in settings mistyped to a file that does not exist · debt-section heading reworded (`## Not yet qualified` → `## Unqualified (backlog)`) → CannotRun (exit 2), not a silent promotion of every unmeasured checker · debt heading de-headingified to bold `**Not yet qualified**` → CannotRun | 5 | 5/5 | **0/3** on controls (untouched fixture → exit 0; the same rowless gate declared under 'Not yet qualified' → exit 0 with a VISIBLE DEBT warning; a `## Change log` table backticking a debt hook path with 'qualification pending' → exit 0, the entry STAYS visible debt — name-extraction is scoped to qualification/debt sections, so an incidental mention no longer promotes) | grepping the ledger cannot know what actually runs — the registered set is derived live from the gate runner, the session settings, and the commit entry point | **PASS** |
 | 2026-08-23 | `scripts/hook-battery.sh` — **grading the grader** | copied hook directory, selected with `HOOK_DIR` | each of the three decision hooks stubbed to always allow, one at a time — `root-of-trust-guard.py` (73 cases in its own sections), `git-guardrails.py` (77 cases in its own sections), `claim-reconcile.py` (3 cases in its own sections). **Those three gated figures are SECTION TALLIES, not the stub outcomes** (narrowed 2026-08-24): a section letter records which hook a case FIRES, and a stub outcome turns on which hook DECIDES. The two coincide for `root-of-trust-guard.py` and `claim-reconcile.py` and do NOT for `git-guardrails.py`, because `root-of-trust-guard.py` imports it and delegates the destructive-verb deny list to it. The measured outcomes, their composition and the command that reproduces them are in the reproduction note below — the outcome is a number you take from a run, never one you read off this row | 3 | 3/3 (exit 1, the failing cases named) | 0/1 on the real hook directory (244/312 cases, exit 0) | none — nothing else in the repo executes a hook | **PASS** |

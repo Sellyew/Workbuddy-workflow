@@ -91,7 +91,7 @@ CLI_USER="${HOME}/.workbuddy/settings.json"
 - `hooks`、`permissions.defaultMode`、`permissions.allow`、`permissions.deny`。`defaultMode` 在桌面端没有可观察效果，另两项照常列出。
 - 任何以 `claudeCode.` 开头的键，标为不生效。
 
-绝不能打印整个文件，其余内容一律打码为 `(other keys redacted)`。
+绝不能打印整个文件，其余内容一律打码为 `（其他键已打码）`。
 
 ### 步骤 2 —— 计算解析出的状态
 
@@ -121,34 +121,36 @@ CLI_USER="${HOME}/.workbuddy/settings.json"
 ## 输出格式
 
 ```
-=== CONFIG SURFACE ===
+=== 配置面 ===
 
 .codebuddy/settings.json       permissions.allow: Edit(**), Write(**), MultiEdit(**), Bash(*),
                                                WebFetch(*), WebSearch, Read(**)
-                               permissions.deny:  (empty)
+                               permissions.deny:  （空）
                                hooks: PreToolUse(Bash|Write|Edit|MultiEdit -> git-guardrails.py)
                                       PreToolUse(Bash -> root-of-trust-guard.py, issue-guard.py)
                                       Stop: log-reminder.py
-.codebuddy/settings.local.json (absent)
-.vscode/settings.json          (absent)
+.codebuddy/settings.local.json （不存在）
+.vscode/settings.json          （不存在）
 
-claudeCode.* keys found:       none — upstream-only, not read here
+发现的 claudeCode.* 键：       无——仅属上游，本平台不读取
 
-=== BLOCKERS ===
+=== 阻塞项 ===
 
-(none observed in config) — a refusal at run time points at one of these:
-  git-guardrails.py      deny  destructive git command
-  root-of-trust-guard.py deny  Bash write to .codebuddy/ (root of trust)
-  issue-guard.py         deny  gh issue create that skips scripts/file-issue.py
+（配置中未观察到阻塞项）——运行时被拒绝，应检查以下机制之一：
+  git-guardrails.py      deny  破坏性 git 命令
+  root-of-trust-guard.py deny  用 Bash 写入 .codebuddy/（信任根）
+  issue-guard.py         deny  绕过 scripts/file-issue.py 的 gh issue create
 
-=== DIAGNOSIS ===
+=== 诊断 ===
 
-Rules and hooks above are what this repo actually enforces; the UI toggle
-(默认权限 / 完全访问权限) overrides prompts, not deny rules. If an action was still refused:
-  1. A PreToolUse hook denied it — the command is quoted above; change the command, not a setting.
-  2. A permissions.deny rule matched it — the tool name is quoted above.
-  3. The hook did not run — start it by hand through .codebuddy/hooks/lib/hook-runner.sh.
-  4. Session is stale (started before settings were applied) — start a new one.
+上述规则与钩子是本仓库实际执行的机制；界面权限模式
+（默认权限 / 完全访问权限）只影响是否弹出批准询问，不会覆盖 deny 规则。如果动作仍被拒绝：
+  1. 某个 PreToolUse 钩子拒绝了它——上面列出了对应命令；应修改命令，而不是设置。
+  2. 某条 permissions.deny 规则匹配了它——上面列出了对应工具名。
+  3. 钩子没有运行——用与该事件匹配的 JSON 输入手工重放：
+     printf '%s\n' '<事件JSON>' | bash .codebuddy/hooks/lib/hook-runner.sh <hook文件名>
+     检查是否出现钩子自己的拒绝或错误信息；退出码 0 本身不代表检查已执行。
+  4. 当前会话尚未加载新设置（会话启动早于设置生效）——新建一个会话。
 ```
 
 如果某文件的 `permissions` 段为空，而用户以为其中设有限制，就把诊断第一行改为说明这一点：「`permissions` 段为空，本模板之外没有任何规则在放行或拒绝」。

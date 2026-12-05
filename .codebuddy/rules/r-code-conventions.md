@@ -15,7 +15,7 @@ paths:
 
 ## 1. 可复现性
 
-- `set.seed()` 在顶部只调用一次（YYYYMMDD 格式）
+- 通常在顶部只调用一次 `set.seed()`（YYYYMMDD 格式）；§8 的自助法设种规则是明确例外，优先于本通用规则
 - 所有包在顶部通过 `library()` 加载（不用 `require()`）
 - 所有路径相对于仓库根目录
 - 输出目录用 `dir.create(..., recursive = TRUE)`
@@ -24,7 +24,7 @@ paths:
 
 - 使用 `snake_case` 命名，采用动词—名词结构
 - 使用 Roxygen 风格文档
-- 为参数设置默认值，不使用魔法数字
+- 为参数设置默认值，不要使用未命名的硬编码数值
 - 返回具名结果（列表或 tibble）
 
 ## 3. 领域正确性
@@ -108,7 +108,7 @@ saveRDS(result, file.path(out_dir, "descriptive_name.rds"))
 
 - **计数使用整数字面量。** 写 `nrow <- 1000L`，不写 `1000`；写 `for (i in 1L:nL)`，避免类型被静默提升。
 - **循环前预分配向量。** 使用 `numeric(n)` 或 `vector("list", n)`，绝不要用 `c()` 逐步扩展向量。
-- **为自助法设置确定性种子。** 在自助法开始前设置种子；自助法嵌套时，对第 `b` 次重复分别将种子设为 `seed_base + b`。
+- **为自助法设置确定性种子。** 本款是第 1 节「顶部只调用一次 `set.seed()`」通用规则的例外，并优先适用：在自助法开始前设置种子；自助法嵌套时，对第 `b` 次重复分别将种子设为 `seed_base + b`。
 - **显式写出 `na.rm = TRUE/FALSE`。** 数据可能含 NA 时，绝不要依赖 `mean()`、`sd()`、`sum()` 的默认值。
 - **不要使用 `T` / `F`。** 它们是变量，不是常量，应写 `TRUE` / `FALSE`。
 
@@ -116,7 +116,7 @@ saveRDS(result, file.path(out_dir, "descriptive_name.rds"))
 
 ```
 [ ] Packages at top via library()
-[ ] set.seed() once at top (YYYYMMDD)
+[ ] set.seed() once at top (YYYYMMDD), except bootstrap seeds (§8 takes precedence)
 [ ] All paths relative
 [ ] Functions documented (Roxygen)
 [ ] Figures: transparent bg, explicit dimensions

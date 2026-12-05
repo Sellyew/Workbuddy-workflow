@@ -5,7 +5,7 @@ paths:
   - "Slides/**/*.tex"
 ---
 
-# 单一真源：执行协议
+# 唯一权威来源：执行协议
 
 **Beamer `.tex` 文件是所有内容的权威来源，其余产物都由它派生。**
 
@@ -24,7 +24,7 @@ ALWAYS propagate changes from source → derived.
 
 ---
 
-## TikZ 新鲜度协议（强制）
+## TikZ 同步检查（强制）
 
 **在 Quarto 幻灯片中使用任何 TikZ SVG 之前，先确认它与当前 Beamer 源一致。**
 
@@ -59,11 +59,11 @@ ALWAYS propagate changes from source → derived.
 ## 内容保真清单
 
 ```
-[ ] Frame count: Beamer frames == Quarto slides
-[ ] Math check: every equation appears with identical notation
-[ ] Citation check: every \cite has a @key in Quarto
-[ ] Environment check: every Beamer box has CSS equivalent
-[ ] Figure check: every \includegraphics has SVG or plotly equivalent
-[ ] No added content: Quarto does not invent slides not in Beamer
-[ ] No dropped content: every Beamer idea appears in Quarto
+[ ] 页数：Beamer 帧数＝Quarto 幻灯片数
+[ ] 数学：每个公式的记号完全一致
+[ ] 引文：每个 \cite 在 Quarto 中都有对应的 @key
+[ ] 环境：每个 Beamer 框都有对应的 CSS
+[ ] 图片：每个 \includegraphics 都有对应的 SVG 或 plotly 图
+[ ] 不得新增 Beamer 中没有的幻灯片
+[ ] 不得遗漏 Beamer 中的任何内容
 ```

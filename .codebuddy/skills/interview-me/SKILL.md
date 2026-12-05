@@ -27,7 +27,7 @@ allowed-tools: ["Read", "Write", "Agent", "Task"]
 ### Phase 1: 全局图景（1-2 个问题）
 - "你想理解的是什么现象或谜题？"
 - "这件事为什么重要？谁应当关心答案？"
-- 用户回答后，可以追问："你对这篇论文*属于哪一类*有想法吗：reduced-form / structural / theory+empirics / descriptive / formal-theory / survey-experiment / unsure？"类型定义见 `.codebuddy/agents/methods-referee.md`，领域默认频率见 `.codebuddy/references/discipline-cards.md`。把答案写入研究需求说明的 `**Paper type:**` 表头字段。"unsure" 也是有效答案，记为 `**Paper type:** unsure`。
+- 用户回答后，可以追问："你对这篇论文*属于哪一类*有想法吗：reduced-form / structural / theory+empirics / descriptive / formal-theory / survey-experiment / unsure？"类型定义见 `.codebuddy/agents/methods-referee.md`，领域默认频率见 `.codebuddy/references/discipline-cards.md`。把答案写入研究需求说明的 `**论文类型（Paper type）：**` 表头字段。"unsure" 也是有效答案，记为 `**论文类型（Paper type）：** unsure`。
 
 ### Phase 2: 理论动机（1-2 个问题）
 - "对 X 为什么会发生 / 是什么驱动了 Y，你的直觉是什么？"
@@ -55,63 +55,63 @@ allowed-tools: ["Read", "Write", "Agent", "Task"]
 信息足够时，通常是 5-8 轮往复，生成一份**研究需求说明**：
 
 ```markdown
-# Research Requirements: [Title]
+# 研究需求说明：[标题]
 
-**Date:** [YYYY-MM-DD]
-**Researcher:** [from conversation context]
-**Paper type:** [reduced-form | structural | theory+empirics | descriptive | formal-theory | survey-experiment | unsure]
+**日期：** [YYYY-MM-DD]
+**研究者：** [根据对话上下文填写]
+**论文类型（Paper type）：** [reduced-form | structural | theory+empirics | descriptive | formal-theory | survey-experiment | unsure]
 
-## Research Question
+## 研究问题
 
-[Clear, specific question in one sentence]
+[用一句话写出清晰、具体的问题]
 
-## Motivation
+## 研究动机
 
-[2-3 paragraphs: why this matters, theoretical context, policy relevance]
+[2–3 段：说明问题为何重要、理论背景和政策相关性]
 
-## Hypothesis
+## 假设
 
-[Testable prediction with expected direction]
+[可检验的预测及其预期方向]
 
-## Empirical Strategy
+## 实证策略
 
-- **Method:** [e.g., regression discontinuity around an eligibility cutoff]
-- **Treatment:** [What varies]
-- **Control:** [Comparison group]
-- **Key identifying assumption:** [What must hold]
-- **Robustness checks:** [Placebo tests, bandwidth sensitivity, etc.]
+- **方法：** [例如围绕资格截点的断点回归]
+- **处理：** [什么因素发生变化]
+- **对照：** [比较组]
+- **关键识别假设：** [必须满足什么条件]
+- **稳健性检查：** [安慰剂检验、带宽敏感性等]
 
-## Data
+## 数据
 
-- **Primary dataset:** [Name, source, coverage]
-- **Key variables:** [Treatment, outcome, controls]
-- **Sample:** [Unit of observation, time period, N]
+- **主要数据集：** [名称、来源、覆盖范围]
+- **关键变量：** [处理、结果、控制变量]
+- **样本：** [观测单位、时段、N]
 
-## Expected Results
+## 预期结果
 
-[What the researcher expects to find and why]
+[研究者预期发现什么，以及为何如此预期]
 
-## Contribution
+## 研究贡献
 
-[How this advances the literature — 2-3 sentences]
+[说明本研究如何推进既有文献，2–3 句]
 
-## Open Questions
+## 待解决问题
 
-[Issues raised during the interview that need further thought]
+[访谈中提出、仍需进一步思考的问题]
 ```
 
 **保存到：** `quality_reports/specs/research_spec_[sanitized_topic].md`。`/grant-proposal`、`/data-management-plan`、`/power-analysis` 与 `/preregister` 都从这个目录读取研究需求说明。
 
 ---
 
-## 落地后核验（Post-Flight，强制，CoVe —— 研究需求说明含可独立核验的事实断言时适用）
+## 完成后核验（强制，CoVe——研究需求说明含可独立核验的事实断言时适用）
 
-研究需求说明可能包含论文引文、数据集结构、命名实体、数值或否定性文献论断，这些都容易编造。只要研究需求说明含有任何可依据来源独立核验的事实断言，保存前就必须执行 [`.codebuddy/rules/post-flight-verification.md`](../../rules/post-flight-verification.md) 的落地后核验协议；没有论文引文并不等于没有待核验断言。
+研究需求说明可能包含论文引文、数据集结构、命名实体、数值或否定性文献论断，这些都容易编造。只要研究需求说明含有任何可依据来源独立核验的事实断言，保存前就必须执行 [`.codebuddy/rules/post-flight-verification.md`](../../rules/post-flight-verification.md) 的完成后核验协议；没有论文引文并不等于没有待核验断言。
 
 ### 步骤（仅研究需求说明不含任何可独立核验的事实断言时默认跳过）
 
-1. **抽取断言：**检查整份研究需求说明，找出每条论文引文（"Smith 2019 shows X"）、每项数据集结构断言（"the CPS has field `educ_attain`"）、每项否定性文献断言（"nobody has studied Y"），以及其他可独立核验的数值事实和命名实体；不能只扫描动机／贡献中的引文。
-2. **生成核验问题：**为每条断言写出具体、可回答的问题，例如 "Does Smith (2019, *JEL*) Section 3 report finding X? Is the venue correct?"
+1. **抽取断言：**检查整份研究需求说明，找出每条论文引文（“Smith 2019 表明 X”）、每项数据集结构断言（“CPS 包含字段 `educ_attain`”）、每项否定性文献断言（“无人研究过 Y”），以及其他可独立核验的数值事实和命名实体；不能只扫描动机／贡献中的引文。
+2. **生成核验问题：**为每条断言写出具体、可回答的问题，例如“Smith（2019，*JEL*）第 3 节是否报告了 X？发表处是否正确？”
 3. **生成 `claim-verifier`**：用 `Agent` 工具设置 `subagent_type=claim-verifier`，发起一次使用独立上下文的具名调用，不能使用会继承草稿的对话分叉。只提供断言 + 问题 + 来源指针，包括 DOI、arXiv 链接和访谈中用户提供的 `master_supporting_docs/` PDF，不要提供已起草的研究需求说明。
 4. **对账：**PASS 时，把绿色块附到研究需求说明上；PARTIAL 时，给无法核验的断言标出不确定性；FAIL 时，先根据核验者提供的证据重写受影响段落，再保存研究需求说明。
 
@@ -124,7 +124,7 @@ allowed-tools: ["Read", "Write", "Agent", "Task"]
 
 ## 决策记录（权衡浮现时）
 
-研究者在访谈中明确选择某个备选方案时，例如识别策略（DiD vs IV vs RDD）、数据来源（行政 vs 调查）、结果度量或样本范围，就为每个选择另写一份 ADR 风格的**决策记录**。使用 [`templates/decision-record.md`](../../../templates/decision-record.md)，保存到 `quality_reports/decisions/YYYY-MM-DD_[short-topic].md`。必填字段为 Status / Problem / Options considered / Decision + rationale / Consequences / Rejected alternatives。
+研究者在访谈中明确选择某个备选方案时，例如识别策略（DiD vs IV vs RDD）、数据来源（行政 vs 调查）、结果度量或样本范围，就为每个选择另写一份 ADR 风格的**决策记录**。使用 [`templates/decision-record.md`](../../../templates/decision-record.md)，保存到 `quality_reports/decisions/YYYY-MM-DD_[short-topic].md`。必填字段为 `Status`（状态）/ `Problem`（问题）/ `Options considered`（已考虑选项）/ `Decision + rationale`（决定及理由）/ `Consequences`（后果）/ `Rejected alternatives`（已否决备选方案）。
 
 如果访谈只形成一个无人反对的方向，就跳过 ADR。ADR 记录的是*存在实际备选方案的选择*，不是用来宣告默认路径。
 

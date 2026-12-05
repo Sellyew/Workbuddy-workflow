@@ -7,7 +7,7 @@ paths:
 
 # TikZ 预防规则
 
-**编写 TikZ 时就要避免碰撞。**本规则与 `tikz-visual-quality.md` 的通用标准和 `tikz-measurement.md` 的修补公式互补。每次撰写或编辑 `\begin{tikzpicture}` 块时都要加载。
+**编写 TikZ 时就要避免碰撞。**本规则与 `tikz-visual-quality.md` 的通用标准和 `tikz-measurement.md` 的修补公式互补。每次撰写或编辑 `\begin{tikzpicture}` 块时，都应先阅读本规则。
 
 > 改编自 Scott Cunningham 的 `tikz_rules.md`，载于 [MixtapeTools](https://github.com/scunning1975/MixtapeTools)。已注明出处。
 
@@ -83,7 +83,7 @@ P1 刻意**不**约束普通标签、坐标轴刻度、坐标轴标题和自由�
 
 ## 规则 P4：每条边标签都要有方位关键词
 
-每条挂在边上的标签都必须带方位关键词：`above`、`below`、`left`、`right` 或它们的复合形式。裸写 `node {label}` 会把文字放在箭头上，造成稳定碰撞，而编译不会报警。
+每条挂在边上的标签都必须带方位关键词：`above`、`below`、`left`、`right` 或它们的复合形式。裸写 `node {label}` 会把文字放在箭头上，必然造成重叠，而编译不会报警。
 
 ```latex
 % BAD — label sits on the arrow line

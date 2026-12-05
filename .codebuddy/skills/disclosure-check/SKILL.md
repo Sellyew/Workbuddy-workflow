@@ -51,7 +51,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash"]
 - **单元格计数**：解析表格单元格／频数列，标出任何 `0 < n < threshold` 且尚未抑制的计数。
 - **互补抑制缺口**：某行／列抑制了一个单元格，但读者仍能用边际合计减去其余单元格反推它时，抑制就**不完整**。
 - **主导性**：对任何能获得或推断单位级贡献的合计／均值单元格，应用 `p`-percent 与 `(n,k)` 规则。
-- **可重识别的精确计数**：小整数会单独点出某个单位，例如「4 hospitals」「1 firm」，或某个只有一个观测的最大值／最小值。
+- **可重识别的精确计数**：小整数会单独点出某个单位，例如“4 家医院”“1 家企业”，或某个只有一个观测的最大值／最小值。
 - **PII 泄漏**：用正则查找姓名、SSN（`\d{3}-\d{2}-\d{4}`）、精确出生日期、地址、精确经纬度或细粒度地理编码，以及残留在产出中的记录 ID。
 - **未取整的敏感统计量**：提供方要求取整，但计数／合计仍保留精确值。
 
@@ -86,36 +86,36 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash"]
 写出 `quality_reports/disclosure_check_[outputs-dir-slug].md`：
 
 ```markdown
-# Disclosure Check: [outputs dir]
+# 披露检查：[输出目录]
 
-**Date:** [YYYY-MM-DD]
-**Provider profile:** census | irs | irb | generic   (rules source: confidential-data.md)
-**Min cell count:** [N]   **Dominance:** p=[p]%, (n,k)=([n],[k]%)   **Rounding base:** [b]
+**日期：** [YYYY-MM-DD]
+**提供方画像：** census | irs | irb | generic（规则来源：confidential-data.md）
+**最小单元格计数：** [N]   **主导性：** p=[p]%，(n,k)=([n],[k]%)   **取整基数：** [b]
 
-## Summary
-| Disposition | Count |
+## 摘要
+| 处置 | 数量 |
 |---|---|
 | CRITICAL | M |
 | WARNING | W |
 | OK | P |
-| **Verdict** | **PASS / FAIL** (FAIL iff M > 0) |
+| **判定** | **PASS / FAIL**（当且仅当 M > 0 时为 FAIL） |
 
-## CRITICAL (blocks release)
-| File | Location | Rule violated | Observed | Suggested remediation |
+## CRITICAL（阻断发布）
+| 文件 | 位置 | 违反的规则 | 观测值 | 建议补救 |
 |---|---|---|---|---|
-| tab3_by_cohort.tex | row "2008", col "n" | min cell (n<10) | n=4 | suppress cell + suppress complement in margin |
+| tab3_by_cohort.tex | “2008”行，“n”列 | 最小单元格计数（n<10） | n=4 | 抑制该单元格，并抑制边际中的互补单元格 |
 
-## WARNING (human judgment)
-| File | Location | Concern | Suggested action |
+## WARNING（需人工判断）
+| 文件 | 位置 | 风险 | 建议行动 |
 |---|---|---|---|
 
 ## OK
-[counts only, or a short list]
+[只列数量，或给出简短清单]
 
-## Next steps
-1. Resolve every CRITICAL — suppress / round / top-code / aggregate, then re-run.
-2. Review WARNINGs with the agreement's written rules in hand.
-3. Re-run until zero CRITICAL, THEN submit to the provider's OFFICIAL disclosure review.
+## 下一步
+1. 处理每项 CRITICAL：抑制、取整、顶编码或聚合，然后重跑。
+2. 对照协议的书面规则复核各项 WARNING。
+3. 重跑至 CRITICAL 为零，再提交给提供方进行官方披露审查。
 ```
 
 ## 退出行为

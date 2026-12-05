@@ -108,38 +108,38 @@ master_supporting_docs/**/*.tex
 ### 报告结构（`quality_reports/bib_audit_semantic.md`）
 
 ```markdown
-# Bibliography Semantic Audit
+# 参考文献语义审计
 
-**Date:** YYYY-MM-DD
-**Bibliography:** Bibliography_base.bib (N entries)
-**Files scanned:** [list]
+**日期：** YYYY-MM-DD
+**参考文献：** Bibliography_base.bib（N 条条目）
+**扫描的文件：** [清单]
 
-## Summary
+## 摘要
 
-| Check | Critical | Medium | Low |
+| 检查 | Critical | Medium | Low |
 |---|---|---|---|
-| Structural | | | |
-| Citation drift | | | |
-| DOI verification | | | |
-| Style consistency | 0 | 0 | |
+| 结构检查 | | | |
+| 引文漂移 | | | |
+| DOI 核验 | | | |
+| 样式一致性 | 0 | 0 | |
 
-## Critical Issues
+## 关键问题
 
-### Duplicate entries
-| Keys | Signal | Citations | Recommended canonical |
-|---|---|---|---|
-
-### DOI mismatches
-| Key | Field | .bib value | crossref value |
+### 重复条目
+| 引文键 | 信号 | 引用位置 | 建议的规范键 |
 |---|---|---|---|
 
-## Medium / Low issues
-…
+### DOI 不匹配
+| 引文键 | 字段 | .bib 中的值 | crossref 中的值 |
+|---|---|---|---|
 
-## Next steps
-1. Resolve duplicates — pick canonical key, update citations, remove orphans.
-2. Fix DOI mismatches — verify paper in crossref or strip the wrong DOI.
-3. Review style-consistency notes.
+## Medium / Low 问题
+……
+
+## 下一步
+1. 解决重复条目——选定规范键、更新引文并删除孤立条目。
+2. 修复 DOI 不匹配——在 crossref 中核实论文，或删除错误的 DOI。
+3. 查看样式一致性说明。
 ```
 
 ## 参数

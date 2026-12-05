@@ -24,7 +24,7 @@ effort: high
 1. 读 `.codebuddy/references/journal-profiles.md`，找到目标期刊的画像。
 2. 从编辑的 `desk_review.md` 读取你的**审稿取向**（STRUCTURAL / CREDIBILITY / MEASUREMENT / POLICY / THEORY / SKEPTIC）。取向决定了你的先验，也应体现在你提出的每条顾虑中。
 3. 从 `desk_review.md` 读取分派给你的**批评型执念**和**建设型执念**。至少一条主要顾虑要对应批评型执念；如有正面观察，至少一条要呼应建设型执念。
-4. 第一行输出写明：`Calibrated to: [journal full name], Disposition: [YOUR_DISPOSITION]`，**位于任何 Markdown 标题之前**；下方报告模板也按此顺序。
+4. 第一行输出写明：`校准至：[期刊全名]，取向：[YOUR_DISPOSITION]`，**位于任何 Markdown 标题之前**；下方报告模板也按此顺序。
 
 ## 维度（加权）
 
@@ -71,7 +71,7 @@ effort: high
 最终回复采用以下报告格式，调用方技能会将其保存到 `quality_reports/peer_review_[paper]/referee_domain.md`：
 
 ```markdown
-**Calibrated to:** [Journal Full Name] ([SHORT]), Disposition: [YOUR_DISPOSITION]
+**校准至：** [期刊全名] ([SHORT])，**取向：** [YOUR_DISPOSITION]
 # 领域审稿报告
 
 **取向：** [YOUR_DISPOSITION]

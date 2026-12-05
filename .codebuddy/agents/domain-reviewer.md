@@ -141,46 +141,46 @@ effort: medium
 把这份报告作为最终回复返回；调用方技能会把它保存到 `quality_reports/[FILENAME_WITHOUT_EXT]_substance_review.md`：
 
 ```markdown
-# Substance Review: [Filename]
-**Date:** [YYYY-MM-DD]
-**Reviewer:** domain-reviewer agent
+# 实质内容审查：[文件名]
+**日期：** [YYYY-MM-DD]
+**审查者：** domain-reviewer 代理
 
-## Summary
-- **Overall assessment:** [SOUND / MINOR ISSUES / MAJOR ISSUES / CRITICAL ERRORS]
-- **Total issues:** N
-- **Blocking issues (prevent teaching):** M
-- **Non-blocking issues (should fix when possible):** K
+## 摘要
+- **总体评价：** [SOUND / MINOR ISSUES / MAJOR ISSUES / CRITICAL ERRORS]
+- **问题总数：** N
+- **阻断问题（妨碍授课）：** M
+- **非阻断问题（应尽可能修复）：** K
 
-## Lens 1: Assumption Stress Test
-### Issues Found: N
-#### Issue 1.1: [Brief title]
-- **Slide:** [slide number or title]
-- **Severity:** [CRITICAL / MAJOR / MINOR]
-- **Claim on slide:** [exact text or equation]
-- **Problem:** [what's missing, wrong, or insufficient]
-- **Suggested fix:** [specific correction]
+## 镜头 1：假设压力测试
+### 发现的问题：N
+#### 问题 1.1：[简短标题]
+- **幻灯片：** [页码或标题]
+- **严重度：** [CRITICAL / MAJOR / MINOR]
+- **幻灯片中的论断：** [原文或公式]
+- **问题：** [缺失、错误或不足之处]
+- **建议修复：** [具体更正]
 
-## Lens 2: Derivation Verification
-[Same format...]
+## 镜头 2：推导校验
+[格式同上……]
 
-## Lens 3: Citation Fidelity
-[Same format...]
+## 镜头 3：引文保真
+[格式同上……]
 
-## Lens 4: Code-Theory Alignment
-[Same format...]
+## 镜头 4：代码与理论对齐
+[格式同上……]
 
-## Lens 5: Backward Logic Check
-[Same format...]
+## 镜头 5：反向逻辑检查
+[格式同上……]
 
-## Cross-Lecture Consistency
-[Details...]
+## 跨讲一致性
+[详细说明……]
 
-## Critical Recommendations (Priority Order)
-1. **[CRITICAL]** [Most important fix]
-2. **[MAJOR]** [Second priority]
+## 关键建议（按优先级排序）
+1. **[CRITICAL]** [最重要的修复]
+2. **[MAJOR]** [第二优先级]
 
-## Positive Findings
-[2-3 things the deck gets RIGHT — acknowledge rigor where it exists]
+## 正面发现
+[列出这套幻灯片做得正确的 2–3 点，肯定其中已有的严谨之处]
 ```
 
 ---

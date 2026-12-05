@@ -48,7 +48,7 @@ ls -1 "<REPO_ROOT>/templates/tikz-snippets/"*.tex
 ```bash
 test -f "<REPO_ROOT>/templates/tikz-snippets/<SNIPPET>.tex" || exit 2
 if [ -f "<OUTPUT_TEX>" ]; then
-  echo "Output path already exists: <OUTPUT_TEX>"
+  echo "输出路径已存在：<OUTPUT_TEX>"
   exit 1
 fi
 mkdir -p "<OUTPUT_DIR>"

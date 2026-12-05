@@ -45,11 +45,11 @@ allowed-tools: ["Read", "Write", "Grep", "Glob", "Bash", "Agent", "Task"]
 读取评教文件和上一轮计划（若给出）。聚类之前，先生成简短的开始前报告：
 
 ```markdown
-## Pre-Flight Report
-**Evals loaded:** N responses (M with free-text), instrument: [name/term]
-**Numeric items:** [list each scale item + mean, and the institution/department mean if present]
-**Prior plan:** [path, or "none — first round"] — changes promised last term: [bullet list]
-**Course artifacts in scope:** [syllabus path] · [deck(s) under Slides/ or Quarto/]
+## 开始前检查报告
+**已载入评教：** N 份回复（其中 M 份含自由文本），评教工具：[名称/学期]
+**数值题项：** [逐项列出量表题及均值；如有机构/院系均值也列出]
+**上一轮计划：** [路径，或“无——第一轮”] — 上学期承诺的改动：[项目符号清单]
+**范围内的课程材料：** [课程大纲路径] · [Slides/ 或 Quarto/ 下的课件]
 ```
 
 数值帮助定位问题，但不能压过文本。若一份 4.2/5 的评分同时伴随十条 "I was lost by week 6" 评语，就说明均值掩盖了实际问题。
@@ -72,9 +72,9 @@ allowed-tools: ["Read", "Write", "Grep", "Glob", "Bash", "Agent", "Task"]
 | **Investigate** | 是真信号，但根因不清楚，或你不同意所提的补救办法 —— 先收集证据（一次期中脉动调查、看一眼成绩分布、同行听课）再动手。 | 一个调查步骤，不是一次改动。 |
 | **Out-of-scope** | 超出你的控制（教室、时间段、指定教材、先修课），或与你坚持的某个刻意教学选择相悖。 | 一份记录下来的理由，不是一处改动。 |
 
-每个 **Change** 都要写到具体目标，例如 `syllabus §X`、`Slides/LectureNN.tex slide K`、一个新的详解例题或一次考核权重重配。这与 `/respond-to-referees` 对「我们在第 Y 页加了 X」的位置要求一致。对 **Investigate**，写明要收集的证据与判定规则；对 **Out-of-scope**，写下愿意在教学档案中公开说明的理由。
+每个 **Change** 都要写到具体目标，例如 `syllabus §X`、`Slides/LectureNN.tex 第 K 页`、一个新的详解例题或一次考核权重重配。这与 `/respond-to-referees` 对「我们在第 Y 页加了 X」的位置要求一致。对 **Investigate**，写明要收集的证据与判定规则；对 **Out-of-scope**，写下愿意在教学档案中公开说明的理由。
 
-出现分歧时，要明确写出论证。例如："Students asked to drop proofs; retained because the course's stated objective is derivation fluency — added two scaffolded worked examples (LectureNN slide K) to ease the on-ramp instead"。这属于 Keep-with-mitigation，不能用 Out-of-scope 把问题搁置。
+出现分歧时，要明确写出论证。例如：“学生要求删去证明；之所以保留，是因为课程明言的目标是推导熟练度——改为增加两个有脚手架的详解例题（LectureNN 第 K 页），降低入门难度。”这属于 Keep-with-mitigation，不能用 Out-of-scope 把问题搁置。
 
 ### Phase 3: 保存改进计划
 
@@ -97,14 +97,14 @@ allowed-tools: ["Read", "Write", "Grep", "Glob", "Bash", "Agent", "Task"]
 写完计划后，在**最终聊天消息**中给出以下内容，不要写进计划文件：
 
 ```
-## Teaching-improvement summary — [course], [term]
-Themes: K total — C Change · I Investigate · P Keep · O Out-of-scope
-Top 3 changes (by mentions): 1) … 2) … 3) …
-Open investigations: …
-Prior plan: x of y promised changes landed.
+## 教学改进摘要 — [课程]，[学期]
+主题：共 K 个 — C 个 Change · I 个 Investigate · P 个 Keep · O 个 Out-of-scope
+按提及数排序的前 3 项改动：1) … 2) … 3) …
+待调查事项：…
+上一轮计划：y 项承诺改动中已落地 x 项。
 ```
 
-若所有主题都已分类，且每个 Change 都指明了目标，就写 `All themes classified; every Change mapped to a syllabus or deck target.`
+若所有主题都已分类，且每个 Change 都指明了目标，就写 `所有主题均已分类；每个 Change 都映射到课程大纲或课件目标。`
 
 ## 退出行为
 

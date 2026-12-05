@@ -64,7 +64,7 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 
 **这一步做了什么：** WorkBuddy 会先阅读相关配置，列出准备调整的内容，等你批准后再按方案修改。以后需要运行具体工作流时，由你调用相应技能；技能只在自己的职责范围内实施、审读和核验。批准计划不会自动启动技能。达到质量分数、技能完成或「直接干」均不构成交付授权；提交、推送、发布和部署分别需要你另行明确授权。
 
-> **要把 CODEBUDDY.md 大幅改造成非学术项目？** 本平台提供 `/init-research-project`。它根据你的项目信息填写 `CODEBUDDY.md` 里的占位符，并按学科调整规则与代理，供你继续修改。本模板预置的 CODEBUDDY.md 已覆盖学术场景。只有项目与学术场景差异很大时才需要它，例如不用 LaTeX 或 Quarto 的 Python/ML 项目。
+> **如果你的项目不是学术项目，需要大改 CODEBUDDY.md 吗？** 本平台提供 `/init-research-project`。它根据你的项目信息填写 `CODEBUDDY.md` 里的占位符，并按学科调整规则与代理，供你继续修改。本模板预置的 CODEBUDDY.md 已覆盖学术场景。只有项目与学术场景差异很大时才需要它，例如不用 LaTeX 或 Quarto 的 Python/ML 项目。
 
 ### 3. 验证你的环境
 
@@ -96,7 +96,7 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 - **怎么导入第三方**：从市场安装、上传或用通用创建器创建的技能，默认进入用户技能库，不会自动进入当前项目的 `.codebuddy/skills/`。若要随仓库共享，必须显式把技能放进项目目录。
 - **怎么加载**：WorkBuddy 用技能元数据匹配需求，在触发时加载正文，并按需读取附属材料，不会每轮都从磁盘读取所有描述。
 
-`allowed-tools` 是官方定义的工具白名单，只应列出技能实际需要的工具。它限制技能可以调用哪些工具，却不是绝对的安全边界；你仍需核验模型行为、权限规则和钩子。当前没有 L3 证据表明桌面端存在相反行为。技能修改后是否会热重载尚未证实，不要假定无需重启。若实际运行没有采用新正文，记录客户端与技能版本，再新开会话复测。字段写法见单一真源 [`.codebuddy/references/skill-fields.md`](.codebuddy/references/skill-fields.md)。
+`allowed-tools` 是官方定义的工具白名单，只应列出技能实际需要的工具。它限制技能可以调用哪些工具，但你仍需核验模型行为、权限规则和钩子，不能把它当作绝对的安全边界。目前尚无[运行时实测证据（L3）](.codebuddy/references/platform-facts.md#观测级别)表明桌面端会绕过这份白名单。技能修改后是否会热重载尚未证实，不要假定无需重启。若实际运行没有采用新正文，记录客户端与技能版本，再新开会话复测。字段写法见唯一权威来源 [`.codebuddy/references/skill-fields.md`](.codebuddy/references/skill-fields.md)。
 
 ---
 
@@ -106,11 +106,11 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 
 你不必先写出完美的提示词。只要**说清目标，WorkBuddy 就能在门禁约束下反复推进工作**。专职代理负责执行，门禁检查结果是否合格，你裁决审读中发现的分歧。这套流程依靠以下四项机制：
 
-- **门禁会实际执行，不只是提醒。** 运行 `./scripts/backtest.sh` 会执行 **12 个门禁**，检查表面同步、技能完整性、模型版本是否跟得上单一真源、链接与锚点解析、Agent Skills 规范合规、陈旧度、仓库卫生、派生计数、台账覆盖、钩子测试、可移植性和幻灯片内容不变量。
+- **门禁会实际执行，不只是提醒。** 运行 `./scripts/backtest.sh` 会执行 **12 个门禁**，检查各处文档是否同步、技能是否完整、模型版本是否与唯一权威来源一致、链接与锚点能否解析、Agent Skills 规范是否合规，以及陈旧度、仓库卫生、由脚本重算的计数、台账覆盖、钩子测试、可移植性和幻灯片内容不变量。
 
-  陈旧度检查包括源码与已发布版本之间的分歧；派生计数按磁盘内容重算可枚举断言。台账覆盖要求资格台账与实际运行的检查双向一致，也要求 settings 声明的每个钩子都存在且可调用。路径错一个字符，也不会再让钩子静默失效。
+  陈旧度检查包括源码与已发布版本之间的分歧；脚本会根据磁盘内容重新计算能够枚举的数量，再核对文档中的计数断言。台账覆盖要求资格台账与实际运行的检查双向一致，也要求 settings 声明的每个钩子都存在且可调用。路径错一个字符，也不会再让钩子静默失效。
 
-  带固定种子的钩子测试组会让每个生效的防线钩子重新面对它要拦截的失败，同时运行无缺陷对照。可移植性回归集检查路径、编码、行尾和 git 输出在换机器后是否仍给出相同答案。本机缺少对应机制而无法运行的用例会逐条列出，并记为**有上限**的通过，不会悄悄并入 PASS。
+  带固定种子的钩子测试组会让每个生效的防线钩子重新面对它要拦截的失败，同时运行无缺陷对照。可移植性回归集检查路径、编码、行尾和 git 输出在换机器后是否仍给出相同答案。本机缺少对应机制而无法运行的用例会逐条列出，结果记为**有限通过**：已执行的部分通过，未执行的用例不计为 PASS。
 
   幻灯片内容不变量检查会确认每个引文键都能在唯一的文献库中解析，并检查每页彩色框是否超过 2 个。此前，这两条只有文字要求，没有脚本计数。运行一次 `./scripts/install-hooks.sh` 后，受版本控制的 pre-commit 钩子会在*每一次*提交时运行整套门禁和质量检查，质量分数须 ≥80。只有暂存内容包含钩子、对应 settings 或测试组本身时，pre-commit 才运行钩子测试组；CI 始终全部运行。这样，即使绕过技能，也不会绕过审读。
 
@@ -120,7 +120,7 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 
   **请把它看作尽力而为的文本检查，不要把它当作无法绕过的锁。** 它自身出错时会放行；受保护的文件仍可能通过模板明确允许的通道被替换，例如 `Edit`/`Write`/`MultiEdit`、分支切换、没有未提交改动的合并，或钩子自身的 bug。它真正改变的是修改通道：门禁改动会以可审读的 diff 出现，而不是被一次看不见的覆盖替换。它并不保证门禁无法禁用，也不提供恢复功能。转录和 `git reflog` 只能辅助审计轨迹和提交历史，两者都不保存未提交编辑或未跟踪文件的字节。评审运行时还会重新核验审阅者引入的任何「fatal」发现，确认后才计入。
 - **每个门禁都验证过有效性，台账本身也受检查。** 在 [`quality_reports/qualification/LEDGER.md`](quality_reports/qualification/LEDGER.md) 中可查到每项资格认定植入了什么缺陷、检查是否按预期失败，以及召回率和误报率。这份台账会实际影响构建：已登记的检查在台账中没有对应行，构建就会失败；台账行点名不存在的检查器，也会失败。*尚未*验证的检查会按名列出，明确显示哪些验证还没完成。未经有效性验证的检查不是弱证据，而是没有证据。运行 [`/vaccinate`](.codebuddy/skills/vaccinate/SKILL.md) 可以验证一个检查。
-- **编排运行时会实际调度审读。** 审读任务会通过相互独立的 Agent 调用并行派发给专职子代理，再按共享的发现 schema 归并，经幻觉门禁裁定，循环到空轮为止。详见 [`orchestrator-protocol.md`](.codebuddy/rules/orchestrator-protocol.md)。
+- **编排运行时会实际调度审读。** 审读任务通过相互独立的 Agent 调用，并行交给专职子代理。子代理按统一的发现 schema 返回结果；系统汇总并按固定规则归并发现，经幻觉核验裁定后继续审读，直到连续两轮没有新增 CRITICAL/MAJOR 发现。这里的「没有新增」是与本次运行迄今收集的全部发现比较。详见 [`orchestrator-protocol.md`](.codebuddy/rules/orchestrator-protocol.md)。
 - **错误和有依据的差异会区别处理。** 不一致并不总是失败。有据可依且*明确列出*的替代做法记为 `EXPLAINED`，并写入回复审稿人函；真正的错误仍按失败处理，必须解决后才能关闭。
 
 这**不是**一个自主守护进程。每轮循环都由你或某项技能发起，你始终负责审计。定时自动化只处理周期性任务，并且只在有发现时通知。需要日程、指定目录与权限档位的作业使用 [automation](.codebuddy/references/scheduled-routines.md)，例如收件箱分诊和夜间可复现性检查；会话内的短轮询使用 `CronCreate`；需要跨晚持续运行的任务使用它的 `durable: true`。这三种原语都在你的机器上运行，因此机器必须保持开机。
@@ -144,7 +144,7 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 
 ### 对抗式 QA
 
-两个角色分工相反：**critic** 同时阅读 Beamer 与 Quarto，提出严格、具体的审查发现；**fixer** 按这些发现逐项修复。它们**循环到空轮**，也就是连续两轮没有新增 CRITICAL/MAJOR 发现后才停止。5 轮上限只是退路，不是主要停止条件。这个流程能发现单遍审读漏掉的错误。
+两个角色分工相反：**critic** 同时阅读 Beamer 与 Quarto，提出严格、具体的审查发现；**fixer** 按这些发现逐项修复。它们会持续审读和修复，直到连续两轮没有新增 CRITICAL/MAJOR 发现。这里的「没有新增」是与本次运行迄今收集的全部发现比较，不只与上一轮比较；无新增不等于旧问题全部解决。5 轮上限只是后备停止条件，不是主要停止条件。这个流程能发现单遍审读漏掉的错误。
 
 ### 质量审读
 
@@ -156,7 +156,7 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 
 > **阈值如何执行：** 这些阈值在 harness 层是建议值，但 `/commit` 技能会运行质量检查，并在失败时中止。自 v2.0 起，运行一次 `./scripts/install-hooks.sh` 还会安装实际的 pre-commit 钩子 `.githooks/pre-commit`。它会在*每一次*提交时运行门禁总检和质量门禁，质量分数须 ≥80。只有暂存内容包含钩子、对应 settings 或测试组本身时，才运行钩子测试组；CI 始终全部运行。因此，绕过技能也不会绕过审读。你可以用 `SKIP_QUALITY_GATE=1` 或 `git commit --no-verify` 按次绕过。
 
-### 上下文存活
+### 跨会话保存上下文
 
 计划、需求说明与会话日志都保存在磁盘上，自动压缩或新会话不会抹掉它们。PreCompact 钩子会在 WorkBuddy 自动压缩前保存上下文快照，避免关键决策在压缩时丢失。MEMORY.md 则跨会话累积经验，让后续工作可以复用此前发现的模式。
 
@@ -170,7 +170,8 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 - **Beamer 页面检查**：`python scripts/beamer-qa.py Slides/<deck>.pdf` 逐页生成截图、映射 frame 并汇总日志问题；`/visual-audit` 使用同一工具。
 - **数据文件清单**：`python scripts/data-inventory.py <paths>` 生成路径、大小、哈希与格式清单，不输出单元格值；受限数据的整份输出仍须通过披露审查。
 - **三角核验**：`templates/triangulation-ledger.md` 在运行检查前冻结支持、削弱和不确定的判读标准，避免事后选择解释。
-- **`/verify-claims`**（v1.7.0）：使用链式核验，并由独立上下文中的核验者检查。核验者从未见过草稿，因此不能沿用草稿作者的自我确认。v1.9.0 加入 HIGH/MED/LOW-WARN 严重度分级。伪造引用、数值矛盾等 HIGH-WARN 发现按失败处理，必须解决后才能关闭，草稿不会被报告为已核验。`/commit` 不读取这些判定，所以你需要在提交前处理它们。
+- **`/verify-claims`**（v1.7.0）：使用链式核验，并由独立上下文中的核验者检查。核验者从未见过草稿，因此不能沿用草稿作者的自我确认。v1.9.0 加入 HIGH/MED/LOW-WARN 严重度分级。伪造引用、数值矛盾等 HIGH-WARN 发现按失败处理，必须解决后才能关闭，草稿不会被报告为已核验。`/commit` 不读取这些判定，所以你需要在提交前处理它们。报告标题、计数字段、表格和下一步均使用中文，机器状态保留；检索不到不等于伪造。
+- **中文输出契约**：全部技能和代理已审查用户可见输出，63 个契约组件纳入防回流测试，全部 83 个组件均参与扫描。报告导航和说明使用中文化模板，FINDING、Scorecard、代码、原始日志与状态枚举不翻译。
 - **`/audit-reproducibility`**（v1.4.0；Stata 覆盖 v1.9.0）：把稿件中的每条数值断言与生成它的脚本输出交叉核对。v1.9.0 加入 `passport.yaml`，为每篇论文保存一份 YAML 状态文件，逐条标记 PASS/FAIL/STALE/UNVERIFIED。
 - **`/humanize`**（v1.9.0）：在提交前检测套话过渡、限定词堆叠、谄媚等 AI 腔。它按设计只读，因为自动重写会降低质量。
 - **`/review-paper --peer <journal> --variance N`**（v1.9.0）：运行 N 位审稿人，对审稿取向抽样，并报告**判定分布**而非点估计。AgentReview（EMNLP 2024）发现，37% 的判定仅因审稿取向抽样而变动，这项技能正是由此设计。
@@ -200,13 +201,13 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 > [`.codebuddy/references/platform-facts.md`](.codebuddy/references/platform-facts.md)。
 > 那张表是唯一出处；本节与它冲突时，以它为准。
 
-- **模型档位**：本平台只有**三档**。`default` 是审读与批评的默认档，`lite` 处理机械性工作，`reasoning` 处理需要较强判断力的任务，包括期刊编辑、审稿、事实核查、对抗式批评和 TikZ 空间推理。平台没有第四档，也不提供按型号选择版本的列表、价格表或别名表。各档职责、上游层级映射和档位修改方法见单一真源 [`model-versions.md`](.codebuddy/references/model-versions.md)。这里只介绍档位，不写具体型号，因此不会随型号更新而过时；单一真源超过有效期后，陈旧度门禁会使构建失败。
-- **`/effort` 命令**：调整当前会话的思考预算，与模型档位相互独立。
-- **代理的 `effort:` 字段**：可取 `minimal` / `low` / `medium` / `high` / `xhigh` / `max`，用于设置子代理的思考预算。**技能**中的这个字段不起作用，因为技能加载器不读取它。`maxEffortLevel` 上限键不存在，见[模型单一真源](.codebuddy/references/model-versions.md)。
+- **模型档位**：本平台只有**三档**，即 `default`、`lite` 和 `reasoning`。平台没有第四档，也不提供按型号选择版本的列表、价格表或别名表。通用模型档位标准统一维护在 [`model-versions.md`](.codebuddy/references/model-versions.md)（唯一维护位置），其中说明各档职责、上游层级映射和档位修改方法；此处不再另列通用选档规则。该文件超过有效期后，陈旧度门禁会使构建失败。
+- **`/effort` 命令**：调整当前会话的思考强度，与模型档位相互独立。
+- **代理的 `effort:` 字段**：可取 `minimal` / `low` / `medium` / `high` / `xhigh` / `max`，用于设置子代理的思考强度。**技能**中的这个字段不起作用，因为技能加载器不读取它。`maxEffortLevel` 上限键不存在；相关说明见[模型档位标准（唯一维护位置）](.codebuddy/references/model-versions.md)。
 - **`/goal <可核验条件>`（CLI 有官方支持；桌面端未证实）**：[CodeBuddy Code CLI 官方文档](https://www.workbuddy.cn/docs/cli/goal)介绍了跨轮目标评估与 Web UI / ACP 面板。本机桌面共享引擎也注册了命令，并实现了 `GoalService`，这属于 L2 证据；但没有桌面运行时观测，因此本节不把它写成桌面端可用步骤。证据见 [`platform-facts.md`](.codebuddy/references/platform-facts.md)。
 - **并行任务视图**：`/review-paper --peer`、`/slide-excellence` 等并行审读任务显示在侧边栏的任务列表中。上游 CLI 提供 `claude agents` 单屏仪表盘，本平台桌面端没有这条命令，也不需要它。
 - **控制成本的编排**：平台提供提示词缓存 TTL、70/20/10 模型路由（`lite` / `default` / `reasoning`），以及 `/cost` + `/usage` 监控。上游订阅的额度池与缓存时长规则不适用于本平台，本仓库也不代为说明。
-- **技能 frontmatter**：平台实际读取的字段包括 `model`、`agent`、`disable-model-invocation`、`allowed-tools` 等。完整清单也列出了写了却不生效的字段，见单一真源 [`.codebuddy/references/skill-fields.md`](.codebuddy/references/skill-fields.md)。
+- **技能 frontmatter**：平台实际读取的字段包括 `model`、`agent`、`disable-model-invocation`、`allowed-tools` 等。完整清单也列出了写了却不生效的字段，见唯一权威来源 [`.codebuddy/references/skill-fields.md`](.codebuddy/references/skill-fields.md)。
 - **权限档位**：桌面端只有**默认权限**与**完全访问权限**。前者对应 `sandbox.defaultPermission`，越界就询问；后者对应 `sandbox.fullAccessPermission`，不再询问。上游的手动、接受编辑、计划、自动、Bypass 五档没有在桌面端提供。桌面选择器也不提供 `--permission-mode` 与 `Shift+Tab`，后两者属于 [CodeBuddy Code CLI](https://www.workbuddy.ai/docs/cli/permission-modes)。
 - **钩子处理类型**：平台支持 command、prompt 与 HTTP 处理类型，以及 20+ 种钩子事件。引擎实际识别 28 个事件，本仓库注册其中 7 个。**钩子载荷里没有 `effort.level`**。该字段属于会话状态，由 `statusline` 读取，不是钩子输入。
 - **高级代理配置**：`model`、`effort`、`maxTurns`、`isolation: worktree`、`tools` / `disallowedTools`、`memory`、`background` 都写在 `.codebuddy/agents/*.md` 的 frontmatter 中。`model-routing.md` 规则明确规定了各代理的档位（v1.9.0）。
@@ -283,11 +284,11 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 | `/visual-audit`                  | 对一套幻灯片做视觉布局审计（行内跑 `slide-auditor` 的那些检查）                                                                                                                                  |
 | `/pedagogy-review`               | 对某个文件启动 pedagogy-reviewer                                                                                                                                                 |
 | `/review-r`                      | 启动 R 代码审阅者                                                                                                                                                                |
-| `/qa-quarto`                     | 对抗式 critic-fixer 循环（循环到空轮；5 轮上限是退路）                                                                                                                                       |
+| `/qa-quarto`                     | 对抗式 critic-fixer 循环：连续两轮没有新增 CRITICAL/MAJOR 发现后停止；5 轮上限是后备停止条件                                                                                              |
 | `/slide-excellence`              | 多代理联合审读                                                                                                                                                                   |
 | `/translate-to-quarto`           | 完整翻译 Beamer 到 Quarto：先运行 Phase 0 开始前检查，再经过 12 个翻译阶段（1–11 以及一个 6.5 教学法审读）                                                                                                  |
 | `/vaccinate`                     | 验证检查、门禁或 AI 审阅者能否检出目标失败：植入缺陷并设置无缺陷对照，再把召回率与误报率写入资格台账                                                                                                                      |
-| `/adjudicate-review`             | 把 AI 审读、审稿意见、linter 或第二个模型给出的审查发现转化为经过核验的修复。对照源头核实前，每条发现都只是 CANDIDATE                                                                                                     |
+| `/adjudicate-review`             | 核验 AI 审读、审稿意见、linter 或第二个模型提出的发现，再据此修复。对照源头核实前，每条发现都标为 CANDIDATE                                                                                                            |
 | `/blast-radius`                  | 修改共享内容（返回值、schema、默认值、单位）前后，列出所有使用方并逐一运行                                                                                                                                  |
 | `/credible-claims`               | 委派前写研究简报，委派后写断言记录，避免把「跑得更快」误当成「证据可信」                                                                                                                                      |
 | `/differential-audit`            | 比较两套实现，适用于移植、复现、重构和版本升级，具体说明二者在哪些方面一致                                                                                                                                     |
@@ -315,8 +316,8 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 | `/checkpoint`                    | 结构化的会话交接快照（状态 + 计划指针 + 下一步动作）。叙述式会话日志的搭档。                                                                                                                                 |
 | `/preregister`                   | 从研究需求说明生成一份预注册文档（OSF / AsPredicted / AEA RCT Registry 风格）                                                                                                                 |
 | `/verify-claims` (v1.7.0)        | 链式核验式事实核查（独立上下文的核验者）。HIGH/MED/LOW-WARN 严重度分级（v1.9.0）；HIGH-WARN 发现按失败处理，必须解决后才能关闭；在此之前，草稿不会被报告为已核验。                                                                        |
-| `/humanize` (v1.9.0)             | 检测学术散文里的 AI 腔痕迹（10 个检测类别；只读，不重写）                                                                                                                                          |
-| `/compress-session` (v1.9.0)     | 在自动压缩之前，把当前会话提炼成结构化笔记（决策、下一步动作、*按噪声丢弃的东西*）                                                                                                                                |
+| `/humanize` (v1.9.0)             | 检测学术写作中的 AI 腔痕迹（10 个检测类别；只读，不重写）                                                                                                                                          |
+| `/compress-session` (v1.9.0)     | 在自动压缩之前，把当前会话整理成结构化笔记，记录决策、下一步动作，以及作为噪声丢弃的内容                                                                                                      |
 | `/promote-memory` (v1.9.0)       | 由五位评审投票决定哪些 `[LEARN]` 条目可以从原生自动记忆写入 MEMORY.md                                                                                                                             |
 | `/stata-replication` (v1.9.0)    | 经 `stata-mcp` MCP 服务器的端到端 Stata 流水线（为 R 优先的项目镜像 `/data-analysis`）                                                                                                         |
 | `/simulation-study` (v1.10.0)    | 搭建并跑一项可复现的蒙特卡洛研究——参数化 DGP、估计量网格、带种子的重复、带蒙特卡洛标准误的偏差/RMSE/覆盖率/水平/功效                                                                                                         |
@@ -329,8 +330,8 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 | `/grant-proposal` (v2.0)         | 通过组合基元搭一份 NSF/NIH/ERC/基金会的项目申请书（项目需求说明 → 目标/方法，委派 DMP + 设施，一致性通读 + 要求清单）                                                                                                  |
 | `/data-management-plan` (v2.0)   | 符合资助方要求的数据管理计划（NSF / NIH DMS 2023 / ERC / Horizon Europe）——并入披露风险防控 + IRB 约束，以及一份复现包/环境计划；输出草稿 + 资助方清单                                                                    |
 | `/coauthor-brief` (v2.0)         | 合作者交接简报——自上次简报以来改了什么、逐产物状态、未决问题、本地复现 + 受限数据获取步骤                                                                                                                           |
-| `/triage-inbox` (v2.0)           | 可定时的学术收件箱 + 日历分诊，经 Gmail/Calendar MCP——把审稿邀请、R\&R/编辑、合作者往来、研讨会/会议邀请、经费与行政截止分类；每条各提一个需人放行的动作（起草回复、占用日历、搭一个审稿项目、`/coauthor-brief`、稍后提醒）；输出一份摘要 + 审稿义务跟踪表；MCP 缺席时优雅降级；永不自动发送 |
-| `/diagnose` (v2.0)               | 给一个错误/失败的实证结果找根因——有纪律的复现 → 最小化 → 提出假设 → 插桩 → 修复循环；为研究代码的 bug 调校（类型转换、NA/合并爆炸、聚类/标准误选择、种子/包版本漂移）；`--no-fix` 只定位不改动                                                         |
+| `/triage-inbox` (v2.0)           | 提供可定时运行的学术收件箱与日历分诊。通过 Gmail/Calendar MCP 将审稿邀请、R\&R/编辑、合作者往来、研讨会/会议邀请、经费与行政截止分类；为每条事项提出一个需要人工批准的动作，包括起草回复、占用日历、创建审稿项目、`/coauthor-brief` 或稍后提醒；输出一份摘要和审稿义务跟踪表。MCP 不可用时，明确说明哪些功能受限，再运行仍可执行的部分；绝不会自动发送任何内容 |
+| `/diagnose` (v2.0)               | 找出错误或失败的实证结果的根本原因：先复现并缩小问题范围，再提出并验证假设，必要时插桩，最后修复。适用于研究代码中的类型转换、NA、合并后行数异常激增、聚类与标准误选择、种子或包版本变化等问题；`--no-fix` 只定位，不修改                              |
 | `/submission-disclosures` (v2.1) | 投稿时的披露段落：与目标期刊「已核验现行」政策匹配的 AI 使用披露、CRediT 贡献者角色、利益冲突、数据可得性声明（不是统计披露——那是 `/disclosure-check`）                                                                              |
 | `/syllabus` (v2.0)               | 从一个主题或书单搭/重构一份课程大纲——课程描述 + 先修要求、逐周日程（主题→阅读→交付物）、可度量的学习目标、考核方案 + 评分细则、标准政策（迟交 / AI 使用 / 学术诚信 / 无障碍）、以及一份把各周映射到 `/create-lecture` 讲义的逐周工作表；懂经济学（博士计量/微观/宏观序列、本科）            |
 | `/teach-from-paper` (v2.0)       | 端到端读一篇论文，并按指定受众的知识层级讲解这篇论文——讲义大纲（动机 → 设定 → 关键结果 → 方法 → 要点）、值得讲的 3-5 个结果及直觉、给 `/create-lecture` 的幻灯片骨架、讨论问题，以及给 `/scaffold-exercises` 的习题集简报                               |
@@ -361,17 +362,17 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 
 | 规则 | 它强制什么 |
 |------|-----------------|
-| `plan-first-workflow` | 非平凡任务进入计划模式 + 上下文保全 |
+| `plan-first-workflow` | 复杂任务先进入计划模式，并保存上下文 |
 | `session-logging` | 三个记日志的触发点：计划后、增量、会话结束 |
 | `progress-reports` | GitHub 当记忆——issue 是缺陷记忆，`quality_reports/` 是工作记忆，`MEMORY.md` 是教训记忆 |
 | `repo-hygiene` | 草稿区不得变成主干——由 `check-repo-hygiene.py` 在每次提交时强制执行 |
-| `prompt-shaping` (v2.0) | 日常习惯——动手之前先把随意/含糊的请求塑形（取代已退役的 `/prompt` + `/prompt-only` 技能） |
+| `prompt-shaping` (v2.0) | 日常习惯——动手之前，先把随意或含糊的请求整理清楚（取代已退役的 `/prompt` + `/prompt-only` 技能） |
 
 **按路径作用域**（只在处理匹配文件时加载）：
 
 | 规则 | 触发于 | 它强制什么 |
 |------|------------|-----------------|
-| `orchestrator-protocol` | `.codebuddy/skills/`、`.codebuddy/agents/`、编排相关参考 | 目标优先的审读运行时：扇出 → 归并 → 裁定（+ 幻觉门禁）→ 空轮收敛——在编写扇出技能与审阅代理时加载；那些技能直接链接它 |
+| `orchestrator-protocol` | `.codebuddy/skills/`、`.codebuddy/agents/`、编排相关参考 | 目标优先的审读流程：并行派发审读任务 → 汇总并归并发现 → 裁定并进行幻觉核验 → 连续两轮没有新增 CRITICAL/MAJOR 发现后停止。编写这类技能与审阅代理时加载；这些技能会直接链接该规则 |
 | `meta-governance` | 顶层文档、`guide/`、`docs/`、`templates/`、`.codebuddy/`、门禁脚本 | 模板与在用项目的区分——只用于维护者工作 |
 | `verification-protocol` | `.tex`、`.qmd`、`docs/` | 任务完成清单 |
 | `single-source-of-truth` | `Figures/`、`.tex`、`.qmd` | 不重复内容；以 Beamer 为准 |
@@ -401,7 +402,7 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 | `stata-code-conventions` (v1.9.0) | `**/*.do`、`scripts/stata/**` | Stata 文件头骨架、编号流水线、esttab、聚类纪律、AEA 合规 |
 | `simulation-conventions` (v1.10.0) | `**/*simulation*.R`、`**/*_sim.R`、`explorations/**` | 蒙特卡洛纪律：DGP/估计目标、L'Ecuyer 播种、蒙特卡洛标准误、以真值计算覆盖率、原始结果留存 |
 | `r-package-conventions` (v1.10.0) | `R/**`、`tests/**`、`DESCRIPTION`、`NAMESPACE`、`man/**` | R 包源码标准：`R/` 里不用 `library()`、roxygen NAMESPACE、Imports/Suggests、testthat 3e、CRAN 政策 |
-| `confidential-data` (v2.0) | `data/**`、`**/*.dta`、`**/restricted/**`、`**/confidential/**` | 受限/IRB 数据协议：绝不提交原始数据、发布前做披露清关、对受限数据安全的多作者 git 拓扑 |
+| `confidential-data` (v2.0) | `data/**`、`**/*.dta`、`**/restricted/**`、`**/confidential/**` | 受限/IRB 数据协议：绝不提交原始数据；发布前完成披露审查；使用适合受限数据的多作者 git 工作流 |
 | `inference-robustness` (v2.0) | `scripts/**/*.R`、`scripts/**/*.do`、`scripts/**/*.py` | 多重检验（FWER/Romano-Wolf vs FDR/Anderson 锐化 q，族要预注册）+ 设定曲线 / 逐一剔除 / wild-cluster bootstrap 稳健性 |
 
 ### 模板（`templates/`）
@@ -452,7 +453,7 @@ git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
 ## 按你的领域做适配
 
 1. **填好知识库**（`.codebuddy/rules/knowledge-base-template.md`），写入你的记号、应用与设计原则
-2. **定制领域审阅者**（`.codebuddy/agents/domain-reviewer.md`），换上你所在领域特有的审读透镜
+2. **定制领域审阅者**（`.codebuddy/agents/domain-reviewer.md`），写入你所在领域特有的审查视角
 3. **更新调色板**：同时修改 [`Preambles/header.tex`](Preambles/header.tex)（Beamer/TikZ）与 [`Quarto/theme-template.scss`](Quarto/theme-template.scss)（Quarto 幻灯片）顶部的 HEX 值，确保两边一致，然后运行 `./scripts/check-palette-sync.sh` 核验。只改一边会在没有提示的情况下造成 Beamer 与 Quarto 渲染不一致。完整约定与 TikZ 样式库见 [`Preambles/README.md`](Preambles/README.md)。
 4. **补上领域特有的 R 坑**，写进 `.codebuddy/rules/r-code-conventions.md`
 5. **填好讲义映射**，写在 `.codebuddy/rules/beamer-quarto-sync.md`

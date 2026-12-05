@@ -48,10 +48,10 @@ paths:
 
 人工修改 Quarto 文件后，本规则要求自动同步，而 [`single-source-of-truth.md`](single-source-of-truth.md) 规定 Beamer 为权威，两者可能冲突。此时按以下顺序处理：
 
-1. **Beamer 仍是权威。**直接在 Quarto 中增加*内容*，例如新幻灯片或不同公式，违反 SSOT。必须先把这些改动回灌到 Beamer，再向下同步。
+1. **Beamer 仍是权威。**直接在 Quarto 中增加*内容*，例如新幻灯片或不同公式，违反 SSOT。必须先把这些改动同步回 Beamer，再从 Beamer 同步到 Quarto。
 2. **允许仅涉及呈现的分歧。**HTML 专属的提示块可以只存在于 Quarto，例如 `.smaller`、`{.scrollable}`、plotly 嵌入。传播 Beamer 改动时，自动同步不得删除这些内容，覆盖前必须先 diff。
 3. **遇到含糊之处，从 Beamer 重新生成 Quarto 文件。**例如用 `/translate-to-quarto [file]` 输出到草稿区路径，再与现有 Quarto 做 diff，以便按结构比对。随后手工合并，保留仅用于 HTML 的装饰。
-4. **两个文件已经结构性漂移时，按缺陷处理。**幻灯片数对不上、小节次序不同都属于这种情况。先修 Beamer，再用 `/translate-to-quarto` 从头重新生成 Quarto。
+4. **两个文件已经结构性漂移时，按缺陷处理。**幻灯片数对不上、小节次序不同都属于这种情况。先修 Beamer，再用 `/translate-to-quarto` 从头重新生成 Quarto，并按第 2、3 条保留 HTML 专属装饰。
 
 ## 何时更新这张表
 

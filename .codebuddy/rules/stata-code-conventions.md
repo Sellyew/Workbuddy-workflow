@@ -6,7 +6,7 @@ paths:
 
 # Stata 代码规范
 
-**可复现性是默认要求，不是可选功能。** 一个 `.do` 文件应当能从干净的 shell 直接运行，不需要手工干预。无论运行多少次，每个脚本都应结束于同一状态。
+**可复现性是默认要求，不是可选功能。** 一个 `.do` 文件应当能从干净的 shell 直接运行，不需要手工干预。无论运行多少次，每个脚本都应得到相同结果，并留下相同的会话状态。
 
 > 本规则与 [`r-code-conventions.md`](r-code-conventions.md) 对应，面向优先使用 Stata 的用户。在同一项目中同时使用 R 和 Stata 时，两条规则分别适用于对应文件。
 
@@ -176,5 +176,5 @@ graph export "output/fig_eventstudy.png", replace as(png) width(2000)
 
 - [`r-code-conventions.md`](r-code-conventions.md) — 适用于 R 优先流水线的同类要求。
 - [`replication-protocol.md`](replication-protocol.md) — 适用于 R / Stata / Python 的容差约定。
-- [`../references/release-engineering.md`](../references/release-engineering.md) — 将 `.ado` 包或复现包发布为带版本的产物：普查 message 与 silent-resolution、归档 preflight、约定生成的 status，以及固定下游版本。
+- [`../references/release-engineering.md`](../references/release-engineering.md) — 将 `.ado` 包或复现包发布为带版本的产物：全面检查 message 和 silent-resolution，执行归档前检查（preflight），按约定生成 status，并固定下游版本。
 - [stata-mcp on GitHub](https://github.com/SepineTam/stata-mcp) — 让 WorkBuddy 执行 Stata `.do` 文件的 MCP 服务器。安装方法见 [`stata-replication`](../skills/stata-replication/SKILL.md) 的前置条件：依次进入插件页、MCP 服务器、配置 MCP，或把它写入用户级 `~/.workbuddy/mcp.json`。本平台没有与上游 `claude mcp add --scope user` 对应的命令。

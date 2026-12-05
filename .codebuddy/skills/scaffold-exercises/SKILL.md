@@ -43,14 +43,14 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash"]
 先读取用户指定的素材（讲义 `.tex`/`.qmd`、论文、数据集头部），再在生成题目**之前**输出开始前报告：
 
 ```markdown
-## Pre-Flight Report — Problem Set
+## 开始前检查报告 — 习题集
 
-**Topic:** [topic]
-**Source(s) read:** [lecture/paper/dataset — one-line takeaway each]
-**Difficulty:** intro | core | advanced
-**Counts by type:** analytical=N, empirical=N, coding=N  (total = `--count`)
-**Dataset:** [provided path | simulated with seed YYYYMMDD | none]
-**Learning objectives:** [2-4 bullets the set should exercise]
+**主题：** [主题]
+**已读来源：** [讲义/论文/数据集——各用一句话概括要点]
+**难度：** intro | core | advanced
+**各题型数量：** analytical=N, empirical=N, coding=N（总计 = `--count`）
+**数据集：** [提供的路径 | 使用种子 YYYYMMDD 模拟 | 无]
+**学习目标：** [本习题集要训练的 2-4 个要点]
 ```
 
 在这一阶段确定所有参数，交互式选择也应在生成前完成，不要中途再询问。如果主题模糊到无法写出学习目标，只问一个澄清问题并停下；否则继续。
@@ -87,19 +87,19 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash"]
 学生版：
 
 ```markdown
-# Problem Set: [Topic]  (Difficulty: core)
+# 习题集：[主题]（难度：core）
 
-## Section 1 — Analytical
-**1.** [Motivation sentence.] [Prompt.]
+## 第 1 节 — 分析题
+**1.** [动机句。] [题干。]
 
-## Section 2 — Empirical
-**2.** Using `data/<file>` (vars: ...), [estimate + interpret prompt].
+## 第 2 节 — 实证题
+**2.** 使用 `data/<file>`（变量：……），[估计并解释的要求]。
 
-## Section 3 — Coding (R)
-**3.** [Implement-X prompt.]
+## 第 3 节 — 编程题（R）
+**3.** [实现 X 的要求。]
 ```
 
-解答册沿用相同编号，每题增加 `### Solution` 与 `> Why this matters:` 块。聊天回复最后用一行清单说明写入了哪些文件、各题型有多少题，以及代码答案是实际执行过还是仅完成起草。
+解答册沿用相同编号，每题增加 `### 解答` 与 `> 为什么重要：` 块。聊天回复最后用一行清单说明写入了哪些文件、各题型有多少题，以及代码答案是实际执行过还是仅完成起草。
 
 ---
 

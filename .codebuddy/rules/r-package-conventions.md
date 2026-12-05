@@ -11,7 +11,7 @@ paths:
 
 # R 包开发标准
 
-**标准：**包必须达到 CRAN 就绪状态。`R CMD check --as-cran` 返回 0 个 error、0 个 warning，只允许保留已解释的 note。
+**标准：**包必须达到 CRAN 的发布要求。`R CMD check --as-cran` 返回 0 个 error、0 个 warning，只允许保留已解释的 note。
 
 > **范围：**本规则覆盖 R **包源码**，包括 `R/`、`tests/`、`DESCRIPTION`、`NAMESPACE`、`man/`、vignette。一次性的**分析脚本**、模拟和图形代码见 [`r-code-conventions.md`](r-code-conventions.md)，两者规则不同：分析脚本要求顶层 `set.seed()`、`library()` 放在顶部、使用相对输出路径；包则正好相反，`R/` 中没有 `library()`，使用具名空间导入和生成的文档。
 
@@ -51,7 +51,7 @@ pkg/
 - **不泄漏全局状态：**用 `withr::*` 或 `on.exit()` 恢复 `options()`、`par()`、工作目录、环境变量和 RNG 状态。测试如果改变全局状态却不恢复，就会破坏无关测试。
 - 慢或依赖网络的测试使用 `skip_on_cran()` / `skip_if_offline()`。信息量大的打印输出使用 `expect_snapshot()`。
 
-## 5. 影响 CRAN 就绪的警示项
+## 5. 影响 CRAN 发布要求的警示项
 
 | 红旗 | 为什么过不了 | 改为 |
 |---|---|---|
@@ -67,7 +67,7 @@ pkg/
 
 ## 6. 版本与 NEWS
 
-- 每次改动都在 `DESCRIPTION` 中提升 `Version`，开发版使用第 4 段，例如 `1.2.0.9000`。采用类语义化版本：破坏 API 的改动提升 major。
+- 每次改动都递增 `DESCRIPTION` 中的 `Version`；开发版使用第 4 段，例如 `1.2.0.9000`。采用类似语义化版本的规则：破坏 API 的改动递增 major。
 - 每个面向用户的改动都要在目标版本下添加一条 `NEWS.md` 条目。使用 `lifecycle::deprecate_warn()` 优雅地弃用，不得在没有弃用周期的情况下移除导出函数。
 
 ## 7. 发布门禁
@@ -93,4 +93,4 @@ pkg/
 - [`../agents/r-package-reviewer.md`](../agents/r-package-reviewer.md)：执行本规则的代理。
 - [`../agents/r-reviewer.md`](../agents/r-reviewer.md)：通用 R 数值纪律（第 11 类），同样适用于包函数内部。
 - [`replication-protocol.md`](replication-protocol.md)：包需要复现已发表结果时使用。
-- [`../references/release-engineering.md`](../references/release-engineering.md)：除干净的 check 外，*发布*还要求普查报错信息与静默解决、用 `git archive HEAD` 构建发布前归档、遵守生成状态契约，以及固定下游。
+- [`../references/release-engineering.md`](../references/release-engineering.md)：除 `R CMD check --as-cran` 达到 0 error、0 warning 外，发布还要求全面检查报错信息与静默解决，使用 `git archive HEAD` 构建发布前归档，遵守生成状态契约，并固定下游依赖版本。

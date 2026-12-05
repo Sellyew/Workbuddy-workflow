@@ -110,11 +110,11 @@ ViewImage 不可用、截图缺失或图像无法读取时，视觉检查记为 
 ## 报告格式
 
 ```markdown
-### Slide: "[Slide Title]" (slide N)
-- **Issue:** [description]
-- **Severity:** [High / Medium / Low]
-- **Recommendation:** [specific fix following spacing-first principle]
-- **Format-specific note:** [Quarto or Beamer specific suggestion, if applicable]
+### 幻灯片：“[页标题]”（第 N 页）
+- **问题：** [说明]
+- **严重度：** [High / Medium / Low]
+- **建议：** [遵循间距优先原则的具体修复]
+- **格式相关说明：** [适用时给出 Quarto 或 Beamer 的专属建议]
 ```
 
 ## 输出契约（机器可读的审查发现）

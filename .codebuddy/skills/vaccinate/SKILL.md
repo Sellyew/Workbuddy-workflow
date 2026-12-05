@@ -63,7 +63,7 @@ metadata:
 追加到 `quality_reports/qualification/LEDGER.md`：
 
 ```
-| date | target | artifact | isolation | defect classes | N | C | recall | FPR | thresholds | baseline | verdict |
+| 日期 | 检查对象 | 测试材料 | 隔离方式 | 缺陷类别 | N | C | 召回率 | 误报率 | 阈值 | 基线 | 判定 |
 ```
 
 `artifact` 记录中立副本/完整夹具及其来源哈希，`isolation` 记录仓库外位置、完整夹具边界和 Agent 无仓库访问权的实现方式。判定为：**PASS**（达到运行前固定的召回率与误报对照率阈值）、**FAIL**（未达到任一固定阈值）或 **BLOCKED**（无法运行或无法保证隔离，需说明原因，不得记为 PASS）。

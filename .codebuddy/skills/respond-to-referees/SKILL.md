@@ -115,13 +115,13 @@ allowed-tools: ["Read", "Write", "Edit", "Grep", "Glob", "Bash", "Agent", "Task"
 文档完成后，将以下摘要放在**发给用户的最后一条聊天消息**中，**不要**写进回复文档：
 
 ```
-## Unaddressed concerns requiring author input
+## 需要作者输入的未处理关切
 
-- R1.3: [summary] — no evidence of revision found
-- R2.7: [summary] — flagged as deferred but no rationale yet drafted
+- R1.3：[摘要] — 未找到修订证据
+- R2.7：[摘要] — 已标为延期，但尚未起草理由
 ```
 
-如果所有关切都已覆盖，最后一条消息写 `All concerns addressed or explicitly classified.`
+如果所有关切都已覆盖，最后一条消息写 `所有关切均已处理或已明确分类。`
 
 ## 输出文件
 

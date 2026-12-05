@@ -12,7 +12,7 @@ issue tracker 是**已确认缺陷的持久台账**。它的作用不是增加 i
 
 ## 什么情况开 issue
 
-tracker 保存项目跨会话、跨机器的记忆，因此，凡是需要比一次会话活得更久的工作，都应写入 tracker：
+tracker 保存项目跨会话、跨机器的记忆，因此，凡是需要跨会话保留或跨机器共享的工作，都应写入 tracker：
 
 | 情形 | 开 issue？ |
 |---|---|
@@ -50,7 +50,7 @@ tracker 保存项目跨会话、跨机器的记忆，因此，凡是需要比一
 
 **不要在提交或 PR 中使用自动关闭关键词**（`Closes`、`Fixes`、`Resolves`）。合并只是代码事件，关闭则需要*判断*；自动关闭可能抢在最新科学判断之前。最终状态必须由人工变更。
 
-修改承重数值面时，要运行聚焦测试、失败即关闭的审计夹具、不变量指纹比对和全量测试套件。**绝不要只为让门禁通过就重新认可已经变化的指纹；必须先解释每一处变动的原因**（[`provenance-and-ground-truth.md`](../references/provenance-and-ground-truth.md)）。
+修改会影响关键数值结果的代码或数据时，要运行聚焦测试、失败时默认拒绝的审计夹具、不变量指纹比对和全量测试套件。**绝不要只为让门禁通过就重新认可已经变化的指纹；必须先解释每一处变动的原因**（[`provenance-and-ground-truth.md`](../references/provenance-and-ground-truth.md)）。
 
 ## 关闭评论
 
@@ -77,7 +77,7 @@ tracker 保存项目跨会话、跨机器的记忆，因此，凡是需要比一
 
 ## 审计规则
 
-在每个成型的检查点，根据当前源码分诊新的审查线程。**抓取失败不等于收件箱为空。**审查工具绝不能自动回复，也不能自动把线程标为已解决。
+在每个明确的检查点，根据当前源码分诊新的审查线程。**审查结果抓取失败，不代表没有待处理的审查意见。**审查工具绝不能自动回复，也不能自动把线程标为已解决。
 
 交接前，必须核实本轮发现的每个缺陷都有对应记录：要么有一个开放的 issue，要么有一个已完成的 issue，且其最终评论符合上述关闭标准。可能影响结果、数字或对用户承诺的缺陷必须写全七节，小修可以使用短格式。例外情况要写入交接，不能通过悄悄修改 issue 状态来掩盖。
 
@@ -86,4 +86,4 @@ tracker 保存项目跨会话、跨机器的记忆，因此，凡是需要比一
 - [`verification-ladder.md`](../references/verification-ladder.md) —— 第 5 级；台账作为裁决者
 - [`provenance-and-ground-truth.md`](../references/provenance-and-ground-truth.md) —— §8 证据契约
 - [`.codebuddy/skills/adjudicate-review/SKILL.md`](../skills/adjudicate-review/SKILL.md) —— 来自他人的发现
-- [`agent-authored-code.md`](agent-authored-code.md) —— 同一条版本戳标准，写给关于代码状态的每一条断言，而不只是那些最终变成 issue 的
+- [`agent-authored-code.md`](agent-authored-code.md) —— 该规则要求，凡是对代码状态作出断言，都使用同一版本标识标准，而不仅限于最终登记为 issue 的断言。

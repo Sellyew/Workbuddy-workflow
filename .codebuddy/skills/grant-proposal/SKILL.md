@@ -32,10 +32,10 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
 
 | 资助方 | 核心章节（按资助方命名） | 页数/格式信号 |
 |---|---|---|
-| **`nsf`** | Project Summary (Overview/Intellectual Merit/Broader Impacts) · Project Description · Broader Impacts · Data Management & Sharing Plan · Facilities/Equipment · Budget Justification | Project Description 为 15 页；必须提供 DMSP |
-| **`nih`** | Specific Aims (1 p.) · Research Strategy (Significance/Innovation/Approach) · Vertebrate/Human Subjects (if any) · Data Management & Sharing · Facilities & Other Resources · Budget Justification | Aims 页承担核心论证 |
-| **`erc`** | Extended Synopsis (B1) · Scientific Proposal (B2: state-of-art, objectives, methodology) · CV + track record · Resources/Budget · Data Management | 以 PI 为中心；采用 "high-risk/high-gain" 框架 |
-| **`foundation`** | Project Summary · Statement of Need · Goals & Objectives · Methods/Approach · Evaluation Plan · Budget Justification · Sustainability | 强调使命契合；方法部分较轻 |
+| **`nsf`** | 项目摘要（Project Summary：概述 Overview／学术价值 Intellectual Merit／广泛影响 Broader Impacts）· 项目说明（Project Description）· 广泛影响（Broader Impacts）· 数据管理与共享计划（Data Management & Sharing Plan）· 设施／设备（Facilities/Equipment）· 预算说明（Budget Justification） | 项目说明（Project Description）为 15 页；必须提供 DMSP |
+| **`nih`** | 具体目标（Specific Aims，1 页）· 研究策略（Research Strategy：重要性 Significance／创新性 Innovation／研究方法 Approach）· 脊椎动物／人类受试者（Vertebrate/Human Subjects，如适用）· 数据管理与共享（Data Management & Sharing）· 设施及其他资源（Facilities & Other Resources）· 预算说明（Budget Justification） | 具体目标（Aims）页承担核心论证 |
+| **`erc`** | 扩展摘要（Extended Synopsis，B1）· 科学申请书（Scientific Proposal，B2：研究现状 state-of-art、目标 objectives、方法 methodology）· 个人简历与科研记录（CV + track record）· 资源／预算（Resources/Budget）· 数据管理（Data Management） | 以 PI 为中心；采用“高风险／高收益”（high-risk/high-gain）框架 |
+| **`foundation`** | 项目摘要（Project Summary）· 需求陈述（Statement of Need）· 宗旨与目标（Goals & Objectives）· 方法／研究路径（Methods/Approach）· 评估计划（Evaluation Plan）· 预算说明（Budget Justification）· 可持续性（Sustainability） | 强调使命契合；方法部分较轻 |
 
 主要以经济学为视角（DiD/事件研究、IV、RCT、面板，以及 AEA Data Editor / openICPSR / DCAS 的数据共享预期），但章节骨架不限学科。fork 本仓库的生物学者或计算机学者也可以填写相同槽位。
 
@@ -45,7 +45,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
 
 1. 解析 `--funder`，或根据请求措辞推断；默认使用 `nsf`。起草前先给出所选画像。
 2. 定位研究需求说明：优先使用 `--input <path>`，否则读取 `/interview-me` 最近生成的 `quality_reports/specs/research_spec_*.md`。两者都没有时，**停止并建议运行 `/interview-me`**，不要编造科学内容。
-3. 从研究需求说明中提取研究问题、带方向的假设、识别策略（DiD / IV / RDD / RCT / 结构式）、数据来源、样本、预期结果和贡献。如果研究需求说明中有 `**Paper type:**` 值，也要记录。这是 `/interview-me` 写入的表头行；手写研究需求说明中的 `paper_type:` 字段同样有效。
+3. 从研究需求说明中提取研究问题、带方向的假设、识别策略（DiD / IV / RDD / RCT / 结构式）、数据来源、样本、预期结果和贡献。如果研究需求说明中有 `**论文类型（Paper type）：**` 值，也要记录。这是 `/interview-me` 写入的表头行；为兼容既有研究需求说明，旧表头 `**Paper type:**` 与手写研究需求说明中的 `paper_type:` 字段同样有效。
 4. **读取项目自己的招标文件。** 询问一次实际的 solicitation、NOFO、RFP 或 work-programme 文本，可通过 `--call <file>` 提供 PDF 或纯文本，Read 都能处理。拿到文件后，提取必需章节和文书、页数或字数上限、评审标准，引用原文并附页码；**绝不改写任何上限的措辞**。未拿到时继续使用通用画像，并在输出表头注明。
 5. 扫描 `quality_reports/` 中可复用的相关产物：`/lit-review` 综合用于既有研究，`/preregister` 的 PAP 用于分析计划，`passport.yaml` 或 `/data-analysis` 产出用于初步结果。
 
@@ -53,20 +53,20 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
 
 生成所选资助方的章节集合，并把研究需求说明内容映射到对应槽位：
 
-- **Specific Aims / Project Summary**：研究问题，加上从研究需求说明的假设中提炼的 2–3 条带编号、带方向的目标。
-- **Background & Significance**：研究动机和既有工作。如果有 `/lit-review` 综合，直接使用其中的引文；除非用户要求，否则不要重新检索。
-- **Research Design & Methods**：逐字采用研究需求说明中的识别策略，包括估计目标、处理/对照、识别假设、稳健性与安慰剂策略、聚类。明确写出估计量，例如 `fixest::feols`、`AER::ivreg`、Stata `reghdfe`。
-- **Preliminary Results**：概述已有 `/data-analysis` 或 passport 产出；如果没有，写 `[PRELIMINARY RESULTS: none yet — describe planned pilot]`。
-- **Timeline & Milestones**：按季度或年份列出与目标对应的表，每个目标至少有一个里程碑。
-- **Broader Impacts / Significance**：采用适合资助方的框架，分别对应 NSF Broader Impacts、NIH Significance 或基金会 mission-fit。
-- **Budget Justification 骨架**：列出人员、数据获取、算力、差旅和传播等条目占位，每项都关联到一个目标。
+- **具体目标（Specific Aims）／项目摘要（Project Summary）**：研究问题，加上从研究需求说明的假设中提炼的 2–3 条带编号、带方向的目标。
+- **背景与重要性（Background & Significance）**：研究动机和既有工作。如果有 `/lit-review` 综合，直接使用其中的引文；除非用户要求，否则不要重新检索。
+- **研究设计与方法（Research Design & Methods）**：逐字采用研究需求说明中的识别策略，包括估计目标、处理/对照、识别假设、稳健性与安慰剂策略、聚类。明确写出估计量，例如 `fixest::feols`、`AER::ivreg`、Stata `reghdfe`。
+- **初步结果（Preliminary Results）**：概述已有 `/data-analysis` 或 passport 产出；如果没有，写 `[PRELIMINARY RESULTS: 尚无——说明计划的预实验]`。
+- **时间表与里程碑（Timeline & Milestones）**：按季度或年份列出与目标对应的表，每个目标至少有一个里程碑。
+- **广泛影响／重要性（Broader Impacts / Significance）**：采用适合资助方的框架，分别对应 NSF 广泛影响（Broader Impacts）、NIH 重要性（Significance）或基金会使命契合（mission-fit）。
+- **预算说明（Budget Justification）骨架**：列出人员、数据获取、算力、差旅和传播等条目占位，每项都关联到一个目标。
 
-研究需求说明未提供的 MUST 槽位写为 `[CLARIFY: <specific question>]`，绝不捏造。沿用 [`templates/requirements-spec.md`](../../../templates/requirements-spec.md) 中的 MUST / SHOULD / MAY 清晰度用语。
+研究需求说明未提供的 MUST 槽位写为 `[CLARIFY: <具体问题>]`，绝不捏造。沿用 [`templates/requirements-spec.md`](../../../templates/requirements-spec.md) 中的 MUST / SHOULD / MAY 清晰度用语。
 
 ### Phase 2 —— 拼装 DMP 与计算环境陈述（委派）
 
-1. **Data Management (& Sharing) Plan**：启动一个 `Agent`，让它读取 [`/data-management-plan`](../data-management-plan/SKILL.md) 的 `SKILL.md`，根据研究需求说明中的资助方和数据来源执行。该技能只能由用户调用（`disable-model-invocation`），所以这里要求代理照其内容执行，而不是调用技能。代理返回 DMP 章节，涵盖仓库选择（openICPSR / Dataverse / Zenodo）、访问和保留，以及 FAIR/DCAS 对齐。如果任何数据来源涉及敏感信息，例如受限行政数据、PII 或 IRB 受限数据，代理必须遵守 [`.codebuddy/rules/confidential-data.md`](../../rules/confidential-data.md)，用安全飞地或 FSRDC 描述访问方式，而不是承诺开放发布。**不要起草承诺公开机密数据的共享计划。**
-2. **Facilities / Computational-Environment statement**：通过 `Agent` 工具调用 [`/capture-environment`](../capture-environment/SKILL.md)，生成算力、软件和依赖陈述，包括集群、R/Stata/Python 工具链，以及 `renv.lock` / `DESCRIPTION` / `requirements.txt` 溯源，供 Facilities 章节使用。
+1. **数据管理（与共享）计划（Data Management (& Sharing) Plan）**：启动一个 `Agent`，让它读取 [`/data-management-plan`](../data-management-plan/SKILL.md) 的 `SKILL.md`，根据研究需求说明中的资助方和数据来源执行。该技能只能由用户调用（`disable-model-invocation`），所以这里要求代理照其内容执行，而不是调用技能。代理返回 DMP 章节，涵盖仓库选择（openICPSR / Dataverse / Zenodo）、访问和保留，以及 FAIR/DCAS 对齐。如果任何数据来源涉及敏感信息，例如受限行政数据、PII 或 IRB 受限数据，代理必须遵守 [`.codebuddy/rules/confidential-data.md`](../../rules/confidential-data.md)，用安全飞地或 FSRDC 描述访问方式，而不是承诺开放发布。**不要起草承诺公开机密数据的共享计划。**
+2. **设施／计算环境陈述（Facilities / Computational-Environment statement）**：通过 `Agent` 工具调用 [`/capture-environment`](../capture-environment/SKILL.md)，生成算力、软件和依赖陈述，包括集群、R/Stata/Python 工具链，以及 `renv.lock` / `DESCRIPTION` / `requirements.txt` 溯源，供设施（Facilities）章节使用。
 
 如果某个被委派的技能不可用，保留 `[DELEGATE: /data-management-plan]` 占位符，不要自行写出一半内容充数。
 
@@ -78,11 +78,11 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
 - **方法 ↔ 预算**：每项成本都能追溯到目标。例如 RCT 目标需要受试者激励条目，行政数据需要获取或飞地条目，大规模模拟需要算力条目。
 - **目标 ↔ 时间表**：每个目标至少有一个里程碑，每个里程碑都归属于某个目标。
 - **DMP ↔ 方法**：方法中列出的数据与 DMP 描述一致，机密来源没有被承诺开放。
-- **页数/格式预算**：标出可能超过页数上限的章节。有招标文件时使用其中的上限，否则使用画像上限，例如 NSF 15 页 Project Description、NIH 1 页 Aims。有招标文件时，还要确认所有必需章节均已包含、每条评审标准均有回应，并引用招标文件页码。
+- **页数/格式预算**：标出可能超过页数上限的章节。有招标文件时使用其中的上限，否则使用画像上限，例如 NSF 15 页项目说明（Project Description）、NIH 1 页具体目标（Aims）。有招标文件时，还要确认所有必需章节均已包含、每条评审标准均有回应，并引用招标文件页码。
 
-### Phase 4 —— 落地后核验 + 输出
+### Phase 4 —— 完成后核验 + 输出
 
-- **落地后（CoVe）**：如果 Background/Significance 引用既有文献，运行 [`.codebuddy/rules/post-flight-verification.md`](../../rules/post-flight-verification.md) 的 Post-Flight 协议。通过 `Agent` 工具启动 `claim-verifier` 核验引文，必须使用独立上下文，绝不能使用对话分叉。报告 PASS / PARTIAL / FAIL / ERROR / INCOMPLETE。核验器超时、崩溃、返回无效报告，或重试尚未完成、已耗尽仍未获得有效结果时，记为 ERROR 或 INCOMPLETE，绝不能按通过处理。使用 `--no-verify` 时在表头和 Post-Flight 区明确标注 `UNVERIFIED — 未经核验（--no-verify）`，不得写 PASS；没有引文时标注 `NOT RUN — no citations`。
+- **完成后核验（CoVe）**：如果背景／重要性（Background/Significance）部分引用既有文献，运行 [`.codebuddy/rules/post-flight-verification.md`](../../rules/post-flight-verification.md) 的完成后核验协议。通过 `Agent` 工具启动 `claim-verifier` 核验引文，必须使用独立上下文，绝不能使用对话分叉。报告 PASS / PARTIAL / FAIL / ERROR / INCOMPLETE。核验器超时、崩溃、返回无效报告，或重试尚未完成、已耗尽仍未获得有效结果时，记为 ERROR 或 INCOMPLETE，绝不能按通过处理。使用 `--no-verify` 时在表头和完成后核验区明确标注 `UNVERIFIED — 未经核验（--no-verify）`，不得写 PASS；没有引文时标注 `NOT RUN — no citations`。
 - **写出**：把各章节写入 `--out`，默认 `quality_reports/grants/YYYY-MM-DD_<slug>/`。每章一个 Markdown 文件，另附 `checklist.md`。
 
 ## 输出 / 报告格式
@@ -90,34 +90,34 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Agent", "Task"]
 生成一份拼接各章节的 `proposal_draft.md` 和一份 `checklist.md`：
 
 ```markdown
-# Grant Proposal Draft — [Title]
-**Funder:** NSF | NIH | ERC | foundation     **Date:** YYYY-MM-DD
-**Source spec:** quality_reports/specs/research_spec_<slug>.md
-**Call:** <path> (read YYYY-MM-DD) | NOT PROVIDED — structure from the generic <funder> profile
-**Verification:** PASS / PARTIAL / FAIL / ERROR / INCOMPLETE / NOT RUN — no citations / UNVERIFIED — 未经核验（--no-verify）
-**Draft status:** DRAFT READY / DRAFT COMPLETE — UNVERIFIED / INCOMPLETE
+# 基金申请书草稿——[标题]
+**资助方：** NSF | NIH | ERC | foundation     **日期：** YYYY-MM-DD
+**来源研究需求说明：** quality_reports/specs/research_spec_<slug>.md
+**招标文件：** <路径>（读取于 YYYY-MM-DD）| NOT PROVIDED——结构来自通用 <funder> 画像
+**核验：** PASS / PARTIAL / FAIL / ERROR / INCOMPLETE / NOT RUN — no citations（无引文，未运行）/ UNVERIFIED — 未经核验（--no-verify）
+**草稿状态：** DRAFT READY / DRAFT COMPLETE — UNVERIFIED / INCOMPLETE
 
-## Funder-Requirements Checklist
-| Requirement | Status | Source |
+## 资助方要求清单
+| 要求 | 状态 | 来源 |
 |---|---|---|
-| Project Summary / Specific Aims | DRAFTED | Phase 1 |
-| Research Design & Methods | DRAFTED | spec |
-| Data Management & Sharing Plan | DELEGATED | /data-management-plan |
-| Facilities / Computational Env | DELEGATED | /capture-environment |
-| Budget Justification | SKELETON | Phase 1 |
-| Broader Impacts / Significance | DRAFTED | Phase 1 |
-| [n] [CLARIFY:] items unresolved | TODO | — |
+| 项目摘要（Project Summary）/ 具体目标（Specific Aims） | DRAFTED | Phase 1 |
+| 研究设计与方法（Research Design & Methods） | DRAFTED | 研究需求说明 |
+| 数据管理与共享计划（Data Management & Sharing Plan） | DELEGATED | /data-management-plan |
+| 设施 / 计算环境（Facilities / Computational Environment） | DELEGATED | /capture-environment |
+| 预算说明（Budget Justification） | SKELETON | Phase 1 |
+| 广泛影响 / 重要性（Broader Impacts / Significance） | DRAFTED | Phase 1 |
+| [n] 个未解决的 [CLARIFY:] 项 | TODO | — |
 
-## Coherence Report
-- Aims ↔ Methods: PASS / [n issues]
-- Methods ↔ Budget: PASS / [n issues]
-- Aims ↔ Timeline: PASS / [n issues]
-- DMP ↔ Methods (confidential-data check): PASS / [n issues]
-- Page-budget flags: [sections at risk of overflow]
+## 一致性报告
+- 目标 ↔ 方法：PASS / [n 个问题]
+- 方法 ↔ 预算：PASS / [n 个问题]
+- 目标 ↔ 时间表：PASS / [n 个问题]
+- DMP ↔ 方法（机密数据检查）：PASS / [n 个问题]
+- 页数预算警示：[可能超页的章节]
 
-## Post-Flight Verification
-Claims extracted: N · Reviewed: N · Supported: N · Contradicted: N · Cannot-verify: N · Outcome: PASS / PARTIAL / FAIL / ERROR / INCOMPLETE / NOT RUN — no citations / UNVERIFIED
-Retry status: not needed / complete / pending / exhausted without a valid report
+## 完成后核验
+提取断言数：N · reviewed：N · supported：N · contradicted：N · cannot-verify：N · 核验结果：PASS / PARTIAL / FAIL / ERROR / INCOMPLETE / NOT RUN — no citations / UNVERIFIED
+重试状态：无需重试 / 已完成 / 待完成 / 已耗尽但仍无有效报告
 ```
 
 ## 退出行为
@@ -137,7 +137,7 @@ Retry status: not needed / complete / pending / exhausted without a valid report
 | `--call` | `<file>`，项目的 solicitation / NOFO / RFP，支持 PDF 或纯文本。其中的必需章节、上限和评审标准覆盖通用画像。默认不提供，使用通用画像并在表头注明。 |
 | `--input` | `<spec>`，`/interview-me` 研究需求说明的路径，用于生成目标和方法。默认使用最新的 `quality_reports/specs/research_spec_*.md`；不存在时停止并建议 `/interview-me`。 |
 | `--out` | `<dir>`，章节文件的写入目录。默认 `quality_reports/grants/YYYY-MM-DD_<slug>/`，每章一个 Markdown 文件，另附 `checklist.md`。 |
-| `--no-verify` | 跳过 Phase 4 的落地后核验；所有输出醒目标注 `UNVERIFIED — 未经核验`，不得写 PASS、“已核验”或 DRAFT READY。仅在其他完成条件全部满足时报告 DRAFT COMPLETE — UNVERIFIED，否则 INCOMPLETE 优先。没有引文时也跳过，但标为 `NOT RUN — no citations`。 |
+| `--no-verify` | 跳过 Phase 4 的完成后核验；所有输出醒目标注 `UNVERIFIED — 未经核验`，不得写 PASS、“已核验”或 DRAFT READY。仅在其他完成条件全部满足时报告 DRAFT COMPLETE — UNVERIFIED，否则 INCOMPLETE 优先。没有引文时也跳过，但标为 `NOT RUN — no citations`。 |
 
 ## 交叉引用
 

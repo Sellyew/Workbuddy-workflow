@@ -172,7 +172,7 @@ humanize-auditor 代理检查以下类别：
 4. **接收代理返回的结构化报告**。每条发现使用以下格式：
 
    ```
-   line N | category | severity | current text | suggested rewrite or "remove"
+   行号 | 类别 | 严重度 | 当前文字 | 建议改写或“删除”
    ```
 
 5. **把报告写入** `quality_reports/audits/humanize_<filename>_report.md`。报告包含：

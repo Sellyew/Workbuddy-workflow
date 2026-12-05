@@ -115,7 +115,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash", "Agent", "Task"]
 - 量级相似性（若两个候选值与报告值相差在 10% 以内，优先取标准误更接近的那个）
 - 来自论断 `raw_context` 字段的上下文线索（表号、行标签、描述）
 
-为每条论断生成带置信度的候选匹配。置信度低于 0.7 时，标记为"UNMATCHED — manual review needed"，不能默默判过。
+为每条论断生成带置信度的候选匹配。置信度低于 0.7 时，标记为“UNMATCHED——需人工复核”，不能默默判过。
 
 ### Phase 4：容差检查
 
@@ -148,7 +148,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash", "Agent", "Task"]
 
 只有为该确切论断记录了*具体且具名的替代方案*，FAIL 才**可以**降级为 EXPLAINED。记录位置是 passport 条目的 `notes:` 字段（passport 模式），或审计报告的作者注记列（默认模式）。有效注记示例：
 
-> "reghdfe vs feols 聚类自由度调整；在 reghdfe 小样本校正下，发表值为 −1.19，与脚本的 −1.187 在舍入范围内。CODE-CORRECTED pending。"
+> “reghdfe 与 feols 的聚类自由度调整；在 reghdfe 小样本校正下，发表值为 −1.19，与脚本的 −1.187 在舍入范围内。CODE-CORRECTED，待处理。”
 
 作者负责**审计**：技能同时展示报告值与计算值，作者写下一行具名替代方案，技能记录并据此判定。结论必须标为 `PAPER-CORRECTED`、`CODE-CORRECTED` 或 `DEFENSIBLE-ALTERNATIVE`。
 
@@ -181,62 +181,62 @@ Phase 4 比较论断与代码，本阶段则将同一论断的各个呈现**相�
 写入 `quality_reports/reproducibility_audit_[manuscript-name].md`：
 
 ```markdown
-# Reproducibility Audit: [Manuscript Title]
+# 复现性审计：[稿件标题]
 
-**Date:** [YYYY-MM-DD]
-**Manuscript:** [path]
-**Outputs directory:** [path]
-**Tolerance source:** .codebuddy/rules/replication-protocol.md
+**日期：** [YYYY-MM-DD]
+**稿件：** [路径]
+**输出目录：** [路径]
+**容差来源：** .codebuddy/rules/replication-protocol.md
 
-## Summary
+## 摘要
 
-| Status | Count |
+| 状态 | 数量 |
 |---|---|
-| PASS (vertical and horizontal) | N |
-| FAIL (diff > tolerance, no named alternative) | M |
-| EXPLAINED (out of tolerance, named alternative recorded) | E |
-| UNMATCHED (manual review) | K |
-| HORIZONTAL DRIFT (declared displays disagree, or a display not found) | H |
-| HORIZONTALLY UNCHECKED (claim declares no `appears_in`) | U |
-| **Overall verdict** | **PASS / FAIL** (FAIL iff M > 0 or H > 0; EXPLAINED does not fail the audit) |
+| PASS（纵向与横向均通过） | N |
+| FAIL（差值 > 容差，且无具名替代方案） | M |
+| EXPLAINED（超出容差，已记录具名替代方案） | E |
+| UNMATCHED（需人工复核） | K |
+| HORIZONTAL DRIFT（横向漂移：已声明呈现不一致，或找不到呈现） | H |
+| HORIZONTALLY UNCHECKED（横向未检查：论断未声明 `appears_in`） | U |
+| **总体判定** | **PASS / FAIL**（当且仅当 M > 0 或 H > 0 时为 FAIL；EXPLAINED 不导致审计失败） |
 
-## PASS (all within tolerance)
-| Claim | Reported | Computed | Diff | Tolerance |
+## PASS（均在容差内）
+| 论断 | 报告值 | 计算值 | 差值 | 容差 |
 |---|---|---|---|---|
 | Table2_col3_ATT | -1.632 (0.584) | -1.628 (0.591) | 0.004 / 0.007 | 0.01 / 0.05 |
 
-## FAIL (outside tolerance — BLOCKER)
-| Claim | Reported | Computed | Diff | Tolerance | Location in paper | Author note (name a concrete alternative to downgrade → EXPLAINED) |
+## FAIL（超出容差——BLOCKER／阻断项）
+| 论断 | 报告值 | 计算值 | 差值 | 容差 | 论文中的位置 | 作者注记（写明具体替代方案才可降级为 EXPLAINED） |
 |---|---|---|---|---|---|---|
 
-## EXPLAINED (out of tolerance; defensible named alternative recorded — non-blocking, carry into response-to-referees)
-| Claim | Reported | Computed | Named alternative (why the gap is defensible) | Resolution |
+## EXPLAINED（超出容差；已记录可辩护的具名替代方案——不阻断，带入审稿回复）
+| 论断 | 报告值 | 计算值 | 具名替代方案（差距为何可辩护） | 处置 |
 |---|---|---|---|---|
-| Table3_col2_ATT | -1.187 | -1.19 | reghdfe vs feols clustering-df adjustment | DEFENSIBLE-ALTERNATIVE |
+| Table3_col2_ATT | -1.187 | -1.19 | reghdfe 与 feols 的聚类自由度调整 | DEFENSIBLE-ALTERNATIVE |
 
-## UNMATCHED (manual review)
-| Claim | Raw context | Candidate sources |
+## UNMATCHED（需人工复核）
+| 论断 | 原始上下文 | 候选来源 |
 |---|---|---|
 
-## HORIZONTAL DRIFT (one number, two values — BLOCKER)
-| Claim | Display A | Display B | Compared at | Values | Which side moved |
+## HORIZONTAL DRIFT（横向漂移：同一数字出现两个值——BLOCKER／阻断项）
+| 论断 | 呈现 A | 呈现 B | 比较精度 | 数值 | 哪一侧发生变化 |
 |---|---|---|---|---|---|
-| C3 | manuscript.tex — Table 1, Col 2 | Slides/Lecture04_Results.tex — frame 'Main result' | 2 decimals | 0.34 vs 0.29 | deck older than the claim's output_file |
+| C3 | manuscript.tex——表 1，第 2 列 | Slides/Lecture04_Results.tex——“Main result”帧 | 2 位小数 | 0.34 对 0.29 | 幻灯片早于该论断的 output_file |
 
-## HORIZONTALLY UNCHECKED (no `appears_in` declared)
-| Claim | Primary display | Other artifacts to declare |
+## HORIZONTALLY UNCHECKED（横向未检查：未声明 `appears_in`）
+| 论断 | 主要呈现 | 需要声明的其他产物 |
 |---|---|---|
 
-## Environment
-[sessionInfo excerpt]
+## 环境
+[sessionInfo 摘录]
 
-## Next steps
-1. Resolve each FAIL row — either correct the manuscript, rerun the analysis, or (if the gap is a defensible alternative spec) record a concrete named alternative to downgrade it to EXPLAINED.
-2. Resolve each HORIZONTAL DRIFT row — regenerate the lagging display from the claim's output, never by retyping the other display's value. A `NOT_FOUND` display is fixed by correcting the `locator`, not by dropping the entry.
-3. Review UNMATCHED rows — add explicit lookup keys or widen the search scope.
-4. Declare `appears_in` for the HORIZONTALLY UNCHECKED rows — every artifact a reader sees the number in.
-5. Review EXPLAINED rows before submission — each should map to a sentence in the response-to-referees.
-6. After zero FAILs and zero HORIZONTAL DRIFT (EXPLAINED rows allowed), the paper is replication-ready.
+## 下一步
+1. 处理每一行 FAIL：更正稿件、重跑分析；如果差距来自可辩护的替代设定，则记录具体的具名替代方案，将其降级为 EXPLAINED。
+2. 处理每一行 HORIZONTAL DRIFT：根据论断的输出重新生成滞后的呈现，绝不能照抄另一处呈现的数值。呈现为 `NOT_FOUND` 时，应更正 `locator`，不能删除该条目。
+3. 复核 UNMATCHED 行：添加明确的查找键或扩大搜索范围。
+4. 为 HORIZONTALLY UNCHECKED 行声明 `appears_in`：列出读者能看到该数字的每份产物。
+5. 投稿前复核 EXPLAINED 行：每一行都应对应审稿回复中的一句话。
+6. FAIL 和 HORIZONTAL DRIFT 均为零后（允许存在 EXPLAINED 行），论文即达到复现就绪状态。
 ```
 
 ### Phase 5b：追加到复现日志
@@ -250,8 +250,8 @@ Phase 4 比较论断与代码，本阶段则将同一论断的各个呈现**相�
 
 ```bash
 LOG=quality_reports/replication-log.md
-[ -f "$LOG" ] || printf '%s\n' "# Replication log" "" \
-  "Append-only record of /audit-reproducibility runs: what was checked, against which commit, and how each number was computed. Never edit a past entry; a correction is a new run." "" > "$LOG"
+[ -f "$LOG" ] || printf '%s\n' "# 复现日志（Replication log）" "" \
+  "/audit-reproducibility 运行的只追加记录：检查了什么、对应哪个提交，以及每个数字如何计算。绝不编辑历史条目；纠错通过一次新运行完成。" "" > "$LOG"
 # -dirty = anything uncommitted outside quality_reports/, untracked files included (the audit writes its own files in quality_reports/)
 if REV=$(git rev-parse --short HEAD 2>/dev/null); then
   [ -n "$(git status --porcelain -- . ':(exclude)quality_reports' 2>/dev/null)" ] && REV="$REV-dirty"
@@ -261,11 +261,11 @@ fi
 printf '## %s — %s @ %s\n\n' "$(date +%F)" "<manuscript path>" "$REV" >> "$LOG"
 # Quoted heredoc: nothing below is expanded, so an accessor's `$` or backtick is written as-is.
 cat >> "$LOG" <<'EOF'
-Outputs: `<outputs dir>` · Verdict: **<PASS|FAIL>** (<M> FAIL, <H> horizontal drift, <E> EXPLAINED, <K> unmatched)
+输出：`<outputs dir>` · 判定：**<PASS|FAIL>**（<M> 个 FAIL，<H> 个横向漂移，<E> 个 EXPLAINED，<K> 个未匹配项）
 
-| Claim | Location | Reported | Computed | How computed | Tolerance | Verdict |
+| 论断 | 位置 | 报告值 | 计算值 | 计算方式 | 容差 | 判定 |
 |---|---|---|---|---|---|---|
-| Table2_col3_ATT | main.tex: Table 2, col 3 | -1.632 | -1.628 | `readRDS("output/results.rds")$coef[["treatment"]]` | 0.01 | PASS |
+| Table2_col3_ATT | main.tex：表 2，第 3 列 | -1.632 | -1.628 | `readRDS("output/results.rds")$coef[["treatment"]]` | 0.01 | PASS |
 
 EOF
 ```

@@ -10,7 +10,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Edit", "Bash", "Agent", "Task"
 
 用 R 完成从加载、探索到分析的完整流程，并生成可用于发表的输出。
 
-**输入：** `$ARGUMENTS`，可以是数据集路径（例如 `data/county_panel.csv`），也可以是分析目标（例如 "regress wages on education with state fixed effects using CPS data"）。
+**输入：** `$ARGUMENTS`，可以是数据集路径（例如 `data/county_panel.csv`），也可以是分析目标（例如“使用 CPS 数据，在州固定效应下将工资对教育回归”）。
 
 ---
 
@@ -29,7 +29,7 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Edit", "Bash", "Agent", "Task"
 
 ### Phase 0：开始前检查报告
 
-**编写任何分析代码前，先输出开始前检查报告（Pre-Flight Report），证明你已经读取输入。** 这一步可以避免代理编造变量名或忽略项目约定。
+**编写任何分析代码前，先输出开始前检查报告，证明你已经读取输入。** 这一步可以避免代理编造变量名或忽略项目约定。
 
 在给用户的回复中输出以下块，位置必须在 Phase 1 之前：
 
@@ -83,15 +83,15 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Edit", "Bash", "Agent", "Task"
 本阶段每估计一个设定，无论后来保留、弃用还是失败，都要在运行时向 `quality_reports/spec-ledger.md` 追加一行。这样审稿人问「你还试过什么」时，就有完整记录可查。台账让搜索过程可见，但不阻止搜索，也不建议应该运行哪个设定。
 
 - **只追加。** 绝不编辑或删除已有行；需要更正时新增一行。如果一次提交改动了已经提交的行，仓库卫生门禁会拒绝该提交。
-- **Status** 取 `kept`、`dropped` 或 `failed`；**Why** 说明未保留任何项的原因。
-- **Estimate** 可以留空。使用受限数据时，先留空这一格，直到数字通过披露审查（[`confidential-data.md`](../../rules/confidential-data.md)）。
+- **状态（Status）** 取 `kept`、`dropped` 或 `failed`；**原因（Why）** 说明未保留任何项的原因。
+- **估计值（Estimate）** 可以留空。使用受限数据时，先留空这一格，直到数字通过披露审查（[`confidential-data.md`](../../rules/confidential-data.md)）。
 - 公式中的 `|` 要转义成 `\|`，否则表格会断。含反引号的设定（例如 Stata 局部宏 `` `x' ``）要放进双反引号跨度里：``` `` reg y `controls' `` ```。
 
 ```bash
 LEDGER=quality_reports/spec-ledger.md
-[ -f "$LEDGER" ] || printf '%s\n' "# Specification ledger" "" \
-  "Every specification estimated, kept or not, one row each, appended as it is run. Never edit a past row; a correction is a new row." "" \
-  "| Date | Commit | Script:line | Outcome | Specification | Sample | Status | Why | Estimate |" \
+[ -f "$LEDGER" ] || printf '%s\n' "# 设定台账" "" \
+  "每估计一个设定就追加一行，无论后来是否保留。绝不编辑历史行；更正通过新增一行完成。" "" \
+  "| 日期 | 提交 | 脚本:行 | 结果变量 | 设定 | 样本 | 状态 | 原因 | 估计值 |" \
   "|---|---|---|---|---|---|---|---|---|" > "$LEDGER"
 if REV=$(git rev-parse --short HEAD 2>/dev/null); then       # -dirty = anything uncommitted outside quality_reports/, untracked files included
   [ -n "$(git status --porcelain -- . ':(exclude)quality_reports' 2>/dev/null)" ] && REV="$REV-dirty"
@@ -100,7 +100,7 @@ else
 fi
 printf '| %s | %s ' "$(date +%F)" "$REV" >> "$LEDGER"          # one printf + one heredoc per specification
 cat >> "$LEDGER" <<'EOF'
-| scripts/R/03_analyze.R:42 | [outcome] | [approved specification] | [approved sample] | kept | [reason from research design] | [estimate after disclosure review] |
+| scripts/R/03_analyze.R:42 | [结果变量] | [已批准的设定] | [已批准的样本] | kept | [研究设计给出的原因] | [披露审查后的估计值] |
 EOF
 ```
 
@@ -128,8 +128,8 @@ EOF
 4. 上述检查全部通过后，才让 r-reviewer 代理审查生成的脚本：
 
 ```
-Delegate to the r-reviewer agent:
-"Review the script at scripts/R/[script_name].R"
+委派给 r-reviewer 代理：
+“审查 scripts/R/[script_name].R 中的脚本”
 ```
 
 5. 处理复核中任何 Critical 或 High 级别的问题。每次修改脚本后，都必须重新执行第 2–3 步的实际 `Rscript` 运行与产物检查，再重新复核。

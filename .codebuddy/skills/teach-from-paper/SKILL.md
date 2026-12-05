@@ -36,13 +36,13 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash"]
 先从头到尾读完论文，再确定受众层级和时间预算。用户提供了 `--level` / `--minutes` 就直接使用，否则只询问一次。提取教学要点前，先给出开始前检查报告：
 
 ```markdown
-## Pre-Flight Report
-**Paper:** [title, authors, year]
-**One-line thesis:** [the paper's central claim in your words]
-**Audience level:** undergrad | phd | seminar   (drives notation depth + which proofs survive)
-**Time budget:** N minutes (~N/2 slides)
-**Prerequisites assumed:** [concepts students must already have]
-**Running example candidate:** [the paper's application that can thread the lecture]
+## 开始前检查报告
+**论文：** [标题、作者、年份]
+**一句话主旨：** [用你自己的话概括论文的核心断言]
+**受众层级：** undergrad | phd | seminar（决定记号深度和保留哪些证明）
+**时间预算：** N 分钟（约 N/2 页幻灯片）
+**假定先修知识：** [学生必须已掌握的概念]
+**贯穿例题候选：** [可用于贯穿整讲的论文应用]
 ```
 
 请用户用一句话确认层级和主旨后再继续。层级会决定后续所有取舍：本科课保留直觉、删去证明；PhD 课保留识别假设和一处关键推导；研讨课优先交代「贡献 vs 文献」的框定。
@@ -68,25 +68,25 @@ allowed-tools: ["Read", "Grep", "Glob", "Write", "Bash"]
 写入 `quality_reports/teach_from_paper_[sanitized-title].md`：
 
 ```markdown
-# Teaching Package: [Paper Title]
-**Audience:** [level] · **Budget:** [N min] · **Date:** [YYYY-MM-DD]
+# 教学包：[论文标题]
+**受众：** [层级] · **预算：** [N 分钟] · **日期：** [YYYY-MM-DD]
 
-## 1. Lecture Outline
-Motivation → Setup → Key Result → Method → Takeaways  (one line each)
+## 1. 讲次提纲
+动机 → 设定 → 关键结果 → 方法 → 要点（每项一行）
 
-## 2. Results Worth Presenting
-### R1 — [name]
-- **Statement:** … · **Intuition:** … · **Breaks when:** …
+## 2. 值得讲解的结果
+### R1 — [名称]
+- **形式化陈述：** … · **直觉：** … · **失效情形：** …
 [R2..R5]
 
-## 3. Slide Skeleton  (→ /create-lecture)
-| # | Title | Content note | Figure/diagram |
+## 3. 幻灯片骨架（→ /create-lecture）
+| # | 标题 | 内容注记 | 图/示意 |
 
-## 4. Discussion Questions
-1. [comprehension] … 5. [critique] …
+## 4. 讨论题
+1. [理解] … 5. [批评] …
 
-## 5. Exercise Brief  (→ /scaffold-exercises)
-- **E1:** [prompt] — drills [skill] — answer shape: [form]
+## 5. 习题简报（→ /scaffold-exercises）
+- **E1:** [题干] — 训练 [能力] — 答案形态：[形式]
 ```
 
 ## 退出行为

@@ -22,7 +22,7 @@ clean.rds      ──by──> scripts/R/02_clean.R
 
 ## 适用时机
 
-`/review-paper` 审读一份引用分析脚本的稿件时，适用本规程。规程根据**模式**检测依赖：稿件不含下列任何信号时，不会开展跨产物工作，`--no-cross-artifact` 也不会产生实际作用。对于没有这些信号但仍需跨产物审查的论文，可以让 `/review-paper` 指向一份通过 `\input{}` 引入脚本输出的稿件，也可以绕过 `/review-paper`，直接调用 `/review-r` 与 `/audit-reproducibility`。
+`/review-paper` 审读一份引用分析脚本的稿件时，适用本规程。规程根据下列检测信号识别依赖：稿件不含任何信号时，不会开展跨产物工作，`--no-cross-artifact` 也不会产生实际作用。对于没有这些信号但仍需跨产物审查的论文，可以让 `/review-paper` 指向一份通过 `\input{}` 引入脚本输出的稿件，也可以绕过 `/review-paper`，直接调用 `/review-r` 与 `/audit-reproducibility`。
 
 检测信号：
 
@@ -41,7 +41,7 @@ clean.rds      ──by──> scripts/R/02_clean.R
 
 在稿件中查找：
 
-- `\input{path}` 命令（从文件拉进来的表格、图）
+- `\input{path}` 命令（用于从其他文件引入表格、图）
 - `%% from: scripts/...` 行注释
 - 与 `output/` 下文件名对应的表格标签（例如 `Table:main_ATT` ↔ `results_main.rds`）
 
@@ -60,21 +60,21 @@ clean.rds      ──by──> scripts/R/02_clean.R
 在论文审查报告中新增一节：
 
 ```markdown
-## Cross-Artifact Findings
+## 跨产物审查发现
 
-**Scripts reviewed:** N (see `quality_reports/cross_artifact_[paper]/`)
-**Reproducibility:** PASS / FAIL — k of m claims within tolerance
-**Code quality (merged from /review-r reports):** C critical, M major, L minor
+**已审查脚本：** N（见 `quality_reports/cross_artifact_[paper]/`）
+**可复现性：** PASS / FAIL——m 条断言中有 k 条在容差内
+**代码质量（归并 /review-r 报告）：** C 项严重、M 项主要、L 项次要
 
-### Critical cross-artifact issues (paper + code together)
-| Paper claim | Code location | Issue |
+### 论文与代码共同存在的严重问题
+| 论文断言 | 代码位置 | 问题 |
 |---|---|---|
 
-### Code-only issues (won't block paper, but file a follow-up)
+### 仅代码存在的问题（不阻断论文，但须登记后续修复）
 …
 
-### Paper-only issues (code is clean)
-[Rest of the paper review goes here]
+### 仅论文存在的问题（代码检查通过）
+[论文审查报告的其余部分放在这里]
 ```
 
 
@@ -103,6 +103,6 @@ clean.rds      ──by──> scripts/R/02_clean.R
 
 ## `--peer` 模式下的次序
 
-在 `/review-paper --peer [journal]` 模式下，跨产物审查作为 Phase 0，先于编辑的案头审查运行。这样，编辑可以先取得可复现性证据；承重断言出现任何 FAIL，都足以支持案头退稿。相关情况下，编辑会在 desk_review.md 中引用具体的 `/audit-reproducibility` 发现。
+在 `/review-paper --peer [journal]` 模式下，跨产物审查作为 Phase 0，先于编辑的案头审查运行。这样，编辑可以先取得可复现性证据；支撑论文核心结论的断言出现任何 FAIL，都足以成为编辑初筛退稿的依据。相关情况下，编辑会在 `desk_review.md` 中引用具体的 `/audit-reproducibility` 发现。
 
 在默认模式与 `--adversarial` 模式下，跨产物审查仍在 Step 6b 运行，即论文审查之后。两种次序都有效；`--peer` 把跨产物审查放在开始前，是因为编辑会依据数据错误的证据决定是否案头退稿。

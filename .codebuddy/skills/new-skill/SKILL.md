@@ -72,7 +72,7 @@ disable-model-invocation: true
 
 打印可直接粘贴的 README 行，并 REMIND 用户完成这个独立步骤：
 
-1. 在 **README.md** 的技能表中加一行：`` | `/<name>` | <what it does> | ``。该表受门禁约束。
+1. 在 **README.md** 的技能表中加一行：`` | `/<name>` | <功能说明> | ``。该表受门禁约束。
 2. 在指南 `guide/workflow-guide.qmd` 的 `## 全部技能 {#all-skills}` 附录表中加一行。该表没有 surface-sync 标记，漏行不会有门禁发现。
 3. 更新所有技能计数。运行 `python scripts/check-surface-sync.py`，每行 `asserts N skills (actual: M)` 都会指出需要更新的 file:line。
 4. 仅当新技能属于最常用技能时，才可把它加入 CODEBUDDY.md 的「## 技能速查」项目符号清单；该清单没有门禁检查。

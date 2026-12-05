@@ -100,19 +100,19 @@ metadata:
 ```markdown
 ## `[LEARN:foo] <原则/总结>`
 
-**Vote:** 4-of-5 YES (promote with note)
+**Vote:** 5 票中 4 票 YES（附说明后提升）
 
-| Critic | Vote | Rationale |
+| 评审员 | 投票 | 理由 |
 |---|:---:|---|
-| Generality | YES | ... |
-| Staleness | YES | ... |
-| Redundancy | YES | ... |
-| Evidence | NO  | Entry lacks a reusable rationale, applicability boundary, or currently checkable evidence. Add those before promoting; an incident citation is optional. |
-| Format | YES | ... |
+| 通用性 | YES | ... |
+| 时效性 | YES | ... |
+| 冗余性 | YES | ... |
+| 证据 | NO  | 条目缺少可复用的理由、适用边界或当前可复核的证据。提升前补齐这些内容；单次事故引用是可选项。 |
+| 格式 | YES | ... |
 
-**Recommendation:** Address Evidence critic, then promote.
+**建议：**先处理证据评审员的关切，再提升。
 
-**Proposed MEMORY.md addition:**
+**拟添加到 MEMORY.md 的内容：**
 ```text
 [LEARN:foo] <原则/总结>
 **Why:** <通用理由>

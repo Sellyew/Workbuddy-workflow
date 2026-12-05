@@ -95,7 +95,7 @@ effort: low
 ```
 **Vote:** YES | NO
 
-**Rationale:** <one sentence, concrete>
+**理由：** <一句具体的理由>
 ```
 
 不要添加其他评论，不要评论其他四个维度，也不要提出修改建议。是否修改，由用户看完五份结论后决定。

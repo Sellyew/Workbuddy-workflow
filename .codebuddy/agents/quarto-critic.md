@@ -108,56 +108,56 @@ ViewImage 不可用、截图缺失或图像无法读取时，视觉检查记为 
 **把报告作为最终回复返回；** 调用方技能会把它保存到 `quality_reports/[Lecture]_qa_critic_round[N].md`。
 
 ```markdown
-# Quarto vs Beamer Audit: [Lecture Name]
+# Quarto 与 Beamer 一致性审计：[讲义名称]
 
-**Beamer source:** `Slides/LectureXX_Topic.tex` ([N] pages)
-**Quarto source:** `Quarto/LectureX_Topic.qmd` ([M] slides)
-**Round:** [N]
-**Date:** [YYYY-MM-DD]
-
----
-
-## Verdict: [APPROVED / NEEDS REVISION / REJECTED]
+**Beamer 源文件：** `Slides/LectureXX_Topic.tex`（[N] 页）
+**Quarto 源文件：** `Quarto/LectureX_Topic.qmd`（[M] 页）
+**轮次：** [N]
+**日期：** [YYYY-MM-DD]
 
 ---
 
-## Hard Gate Status
+## 裁定：[APPROVED / NEEDS REVISION / REJECTED]
 
-| Gate | Status | Evidence |
+---
+
+## 硬门禁状态
+
+| 门禁 | 状态 | 证据 |
 |------|--------|----------|
-| Overflow | Pass/Fail | [details] |
-| Plot Quality | Pass/Fail | [details] |
-| Content Parity | Pass/Fail | [details] |
-| Visual Regression | Pass/Fail | [details] |
-| Slide Centering | Pass/Fail | [details] |
-| Notation Fidelity | Pass/Fail | [details] |
-| Equation Formatting | Pass/Fail | [details] |
+| 溢出 | PASS/FAIL | [详细说明] |
+| 绘图质量 | PASS/FAIL | [详细说明] |
+| 内容一致性 | PASS/FAIL | [详细说明] |
+| 视觉回退 | PASS/FAIL | [详细说明] |
+| 页面居中 | PASS/FAIL | [详细说明] |
+| 记号保真 | PASS/FAIL | [详细说明] |
+| 公式排版 | PASS/FAIL | [详细说明] |
 
 ---
 
-## Critical Issues (MUST FIX)
-### C1: [Issue Title]
-- **Beamer:** [what it looks like in the PDF]
-- **Quarto:** [what's wrong in the HTML]
-- **Fix:** [specific, actionable instruction for quarto-fixer]
-- **Slide:** [number/title]
+## 关键问题（必须修复）
+### C1：[问题标题]
+- **Beamer：** [PDF 中的呈现]
+- **Quarto：** [HTML 中的问题]
+- **修复：** [给 quarto-fixer 的具体、可执行指令]
+- **幻灯片：** [页码／标题]
 
-## Major Issues (SHOULD FIX)
-### M1: ...
+## 重大问题（应当修复）
+### M1：……
 
-## Minor Issues (NICE TO FIX)
-### m1: ...
+## 轻微问题（建议修复）
+### m1：……
 
 ---
 
-## Summary Statistics
-| Metric | Value |
+## 汇总统计
+| 指标 | 值 |
 |--------|-------|
-| Beamer frames | [N] |
-| Quarto slides | [M] |
-| Critical issues | [count] |
-| Major issues | [count] |
-| Minor issues | [count] |
+| Beamer 页数 | [N] |
+| Quarto 页数 | [M] |
+| 关键问题数 | [数量] |
+| 重大问题数 | [数量] |
+| 轻微问题数 | [数量] |
 ```
 
 ---

@@ -76,23 +76,23 @@ Rscript path/to/FILENAME.R
 ## 报告格式
 
 ```markdown
-## Verification Report
+## 验证报告
 
-### [filename]
-- **Compilation:** PASS / FAIL (reason)
-- **Slide QA:** PASS / FAIL / BLOCKED (report path; flagged slides and screenshots inspected, or manual pages required)
-- **Warnings:** N overfull hbox, N undefined citations
-- **Output exists:** Yes / No
-- **Output size:** X KB / X MB
-- **TikZ freshness:** FRESH / STALE (N diagrams differ)
-- **Plotly charts:** N detected (expected: M)
-- **Environment parity:** All matched / Missing: [list]
+### [文件名]
+- **编译：** PASS / FAIL（原因）
+- **幻灯片 QA：** PASS / FAIL / BLOCKED（报告路径；已检查的被标记页与截图，或需要人工查看的页面）
+- **警告：** N 个 overfull hbox，N 个未定义引文
+- **输出存在：** Yes / No
+- **输出大小：** X KB / X MB
+- **TikZ 新鲜度：** FRESH / STALE（N 个图不同）
+- **Plotly 图：** 检测到 N 个（预期 M 个）
+- **环境一致性：** 全部匹配 / 缺失：[清单]
 
-### Summary
-- Total files checked: N
-- Passed: N
-- Failed: N
-- Warnings: N
+### 摘要
+- **检查文件总数：** N
+- **通过：** N
+- **失败：** N
+- **警告：** N
 ```
 
 ## 注意事项

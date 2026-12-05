@@ -75,19 +75,19 @@ allowed-tools: ["Read", "Write", "Glob"]
 ## 输出 / 报告格式
 
 ```markdown
-# Inbox Triage — YYYY-MM-DD   (window: last N days · referee cap: K)
+# 收件箱分诊 — YYYY-MM-DD   （时间窗：最近 N 天 · 审稿上限：K）
 
-## Needs a decision (M)
-- **[R&R]** *J. of X* — minor revision, **due 2026-07-15**. → Propose calendar hold (−14d reminder); conflicts: none.
-- **[Referee]** *Econometrica* — review request, manuscript 12-345. Open reviews 2/3 → under cap. → Offer to scaffold a referee project.
-- **[Co-author]** A. Smith — "can you redo Table 3 with not-yet-treated controls?" → Summarized; offer `/coauthor-brief`.
+## 需要决定（M）
+- **[R&R]** *J. of X* — 小修，**截止 2026-07-15**。→ 提议日历占位（提前 14 天提醒）；冲突：无。
+- **[审稿]** *Econometrica* — 审稿邀请，稿件 12-345。在办评审 2/3 → 未超上限。→ 提议搭建审稿项目脚手架。
+- **[合作者]** A. Smith — “能否用尚未接受处理的对照组重做表 3？”→ 已总结；提议使用 `/coauthor-brief`。
 
-## FYI / snoozed (P)
-- **[Seminar]** Dept. brown-bag poll — snoozed to 2026-06-16.
+## 知会/已稍后提醒（P）
+- **[研讨会]** 系里棕色袋午餐会排期投票 — 已推迟至 2026-06-16 提醒。
 
-## Noise: 24 threads (newsletters, receipts) — not itemized.
+## 噪音：24 个会话串（简报、收据）——不逐项列出。
 
-## Referee load: 2 open / cap 3  (see referee-obligations.md)
+## 审稿负荷：2 篇在办 / 上限 3 篇（见 referee-obligations.md）
 ```
 
 另在对话中给出摘要文件路径、各类别计数、在办评审数与上限，以及本次输入来源；若使用 MCP，列出实际只读工具 ID 和探针结果。

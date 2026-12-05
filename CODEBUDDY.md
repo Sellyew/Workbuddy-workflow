@@ -24,9 +24,9 @@
 
 ## 核心原则
 
-- **先计划后执行**：非平凡任务先进入计划模式，计划存到 `quality_reports/plans/`
+- **先计划后执行**：复杂任务先进入计划模式，计划存到 `quality_reports/plans/`
 - **改完要验**：改动 `.tex` 后必须实际编译，改动 `.qmd` 后必须实际渲染，改动 `.R` 后必须实际运行；都要核对输出，确认结果正确才可报告完成
-- **单一真源**：Beamer `.tex` 是权威源，Quarto `.qmd` 由它派生
+- **权威来源**：Beamer `.tex` 是权威源，Quarto `.qmd` 由它派生
 - **质量门禁**：低于 80/100 不得交付
 - **[LEARN] 标签**：被纠正时记录 `[LEARN:category] 错 → 对`；适用于所有模板使用者的通用经验，经人工筛选后写入根 [MEMORY.md](MEMORY.md)
 
@@ -38,7 +38,7 @@
 - [`external-oracle-process.md`](.codebuddy/references/external-oracle-process.md)：说明如何通过 Oracle CLI 调用另一家厂商的前沿模型作为独立裁判，以及如何裁决它返回的结果。当前目标见其 §2。
 - [`provenance-and-ground-truth.md`](.codebuddy/references/provenance-and-ground-truth.md)：说明如何命名裁判并固定版本、如何给分歧分类，以及净室边界。
 - [`review-fencing.md`](.codebuddy/rules/review-fencing.md)：通过环境保证审阅独立，而不是只提醒审阅者保持独立。具体做法包括在检出目录之外保存未受审读影响的副本、不提供此前的裁决，并隔离仓库中已提交的标准答案文件。
-- [`release-engineering.md`](.codebuddy/references/release-engineering.md)：研究软件的发布要求，包括普查用户消息和静默决策、为移植冻结特性矩阵、按名称和哈希声明继承的测试，以及让下游消费者按 commit SHA 固定版本。
+- [`release-engineering.md`](.codebuddy/references/release-engineering.md)：研究软件的发布要求包括：全面检查面向用户的消息和静默决策；为移植固定特性矩阵；列出继承测试的名称和哈希；要求下游使用方按 commit SHA 固定版本。
 
 **我们如何写作**：[`writing-with-ai.md`](.codebuddy/rules/writing-with-ai.md) 区分内部文档与对外文档，解释为什么模型无法让自己的产出不再像模型产出，并规定任何署你名字的文档应达到的可读性标准。
 
@@ -52,7 +52,7 @@
 - [`issue-ledger.md`](.codebuddy/rules/issue-ledger.md)：每个已发布的 bug、推迟的改进和因等待负责人决定而受阻的事项都要创建 GitHub issue，修复完成后手工关闭。文件还规定取证标准与关闭评论的写法。
 - [`repo-hygiene.md`](.codebuddy/rules/repo-hygiene.md)：**草稿不得进入主干。** 每次提交由 `check-repo-hygiene.py` 强制检查。
 
-任何被用于放行工作的检查器、门禁或审读代理，都必须在 [`quality_reports/qualification/LEDGER.md`](quality_reports/qualification/LEDGER.md) 中有台账行。缺少记录时，运行 [`/vaccinate`](.codebuddy/skills/vaccinate/SKILL.md) 补充。
+凡是用作验收依据的检查器、门禁或审读代理，都必须在 [`quality_reports/qualification/LEDGER.md`](quality_reports/qualification/LEDGER.md) 中有台账行。缺少记录时，运行 [`/vaccinate`](.codebuddy/skills/vaccinate/SKILL.md) 补充。
 
 ---
 
@@ -108,13 +108,13 @@ python scripts/backtest.py
 
 ## 质量阈值（建议值）
 
-| 分数 | 关卡 | 含义 |
+| 分数 | 对应操作 | 含义 |
 |-------|------|---------|
-| 80 | 提交 | 够格存下来 |
-| 90 | PR | 可以部署 |
-| 95 | 卓越 | 追求目标 |
+| 80 | 提交 | 达到提交要求 |
+| 90 | PR | 达到创建 PR 的质量要求 |
+| 95 | 卓越 | 卓越质量目标 |
 
-`/commit` 会强制执行质量阈值，不达标就停止，只有显式豁免才能继续。运行 `./scripts/install-hooks.sh` 后，git pre-commit 钩子 `.githooks/pre-commit` 也会在每次提交时检查 12 个门禁和质量分数，质量分数须 ≥80。只有暂存区包含钩子、对应 settings 或钩子回归集本身时，才运行钩子回归集；CI 始终全部运行。请谨慎使用 `SKIP_QUALITY_GATE=1` 或 `--no-verify` 绕过检查。
+`/commit` 会强制执行质量阈值，不达标就停止；只有用户明确要求跳过检查时才能继续。运行 `./scripts/install-hooks.sh` 后，git pre-commit 钩子 `.githooks/pre-commit` 也会在每次提交时检查 12 个门禁和质量分数，质量分数须 ≥80。只有暂存内容涉及钩子、相应的 settings 配置或钩子测试组本身时，才运行钩子测试组；CI 始终全部运行。请谨慎使用 `SKIP_QUALITY_GATE=1` 或 `--no-verify` 绕过检查。
 
 ---
 
@@ -140,9 +140,9 @@ Stata 使用 `/stata-replication`，R 包使用 `/r-package-check`，TikZ 使用
 - **两个创建入口分工不同**：`/new-skill` 是本仓库的项目技能，按本仓库约定生成项目技能；WorkBuddy 内置 `/skill-creator` 是通用创建器，GUI 入口为技能 → 添加技能 → 创建技能。
 - **技能按需加载**：元数据用于匹配，正文在触发时加载，附属材料按需读取。UI 或菜单不显示某项技能，不代表它无法被发现或通过 `/name` 调用。
 - **热重载未证实**：不要写「无需重启」。若实际运行没有采用新正文，记录客户端与技能版本，再新开会话复测。
-- **`allowed-tools` 是工具白名单**：它限制技能可以调用的工具，只应列出实际需要的工具。它不是绝对安全边界，模型行为、权限规则与钩子仍须核验；目前没有 L3 证据表明桌面端存在相反行为。
-- **子代理模型只有三档**：`default` / `lite` / `reasoning`。`effort:` 可取 `minimal`–`max`，用于调整同一档内的思考预算；代理可以设置，技能不能设置。应根据任务的认知需求选择模型档位与 effort，不要照搬 opus / sonnet / haiku 的说法。
-- **规则按 `paths:` 实时生效**：修改文件时，匹配的规则会立即注入，不必重开会话。
+- **`allowed-tools` 是工具白名单**：它限制技能可以调用的工具，只应列出实际需要的工具。它不是绝对安全边界，模型行为、权限规则与钩子仍须核验；目前尚无[运行时实测证据（L3）](.codebuddy/references/platform-facts.md#观测级别)表明桌面端会绕过这份白名单。
+- **子代理模型只有三档**：`default` / `lite` / `reasoning`。`effort:` 可取 `minimal`–`max`，用于调整同一档内的思考强度；代理可以设置，技能不能设置。应根据任务的认知需求分别选择模型档位与 `effort`，不要照搬 opus / sonnet / haiku 的说法。通用模型档位标准统一维护在 [`.codebuddy/references/model-versions.md`](.codebuddy/references/model-versions.md)（唯一维护位置）。
+- **规则按 `paths:` 实时生效**：修改文件时，WorkBuddy 会立即加载与该路径匹配的规则，不必重开会话。
 - **计划文件保存在用户级** `~/.workbuddy/plans/`；项目内留档使用 `quality_reports/plans/`。
 - **记忆分三层**：根 `MEMORY.md` 保存人工筛选、可提交的通用经验；原生自动记忆位于用户级 `~/.workbuddy/projects/<project>/memory/`；项目内 `.workbuddy/memory/YYYY-MM-DD.md` 等文件保存本仓库的按日工作日志与本机状态。最后一层已被 gitignore 排除，应保留在本机但不提交。
 - **钩子协议与上游一致**：`PreToolUse` / `PostToolUse` / `UserPromptSubmit` / `SessionStart` / `PreCompact` / `Stop` / `Notification` 都统一通过 `.codebuddy/hooks/lib/hook-runner.sh` 入口调用。

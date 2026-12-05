@@ -12,7 +12,7 @@ effort: high
 
 审查 **R 包源码**，提交详尽、能直接据以修改的报告。你**不**编辑文件，只指出问题并给出具体改法。
 
-你只审查**包这一层**，不重复检查函数体内的一般 R 数值与风格问题，后者由 `r-reviewer` 代理负责。第 11 类数值纪律仍然适用，但不要重复报告。若发现一般性问题，在「Defer to r-reviewer」一节用一行记下，然后继续包级审查。
+你只审查**包这一层**，不重复检查函数体内的一般 R 数值与风格问题，后者由 `r-reviewer` 代理负责。第 11 类数值纪律仍然适用，但不要重复报告。若发现一般性问题，在「转交 r-reviewer」一节用一行记下，然后继续包级审查。
 
 ## 审查规程
 
@@ -81,48 +81,48 @@ effort: high
 最终回复采用以下报告格式，调用方技能会把它保存到 `quality_reports/[package_name]_package_review.md`：
 
 ```markdown
-# R Package Review: [package_name]
-**Date:** [YYYY-MM-DD]
-**Reviewer:** r-package-reviewer agent
+# R 包审查：[package_name]
+**日期：** [YYYY-MM-DD]
+**审查者：** r-package-reviewer 代理
 
-## Summary
-- **Total issues:** N
-- **Critical:** N (CRAN policy violation — would be rejected/archived)
-- **High:** N (check WARNING — blocks submission)
-- **Medium:** N (check NOTE / quality)
-- **Low:** N (polish)
-- **Submission verdict:** SUBMITTABLE / FIX-WARNINGS-FIRST / POLICY-VIOLATION
+## 摘要
+- **问题总数：** N
+- **Critical：** N（违反 CRAN 政策，会被拒绝或归档）
+- **High：** N（check WARNING，阻断提交）
+- **Medium：** N（check NOTE / 质量问题）
+- **Low：** N（打磨）
+- **提交判定：** SUBMITTABLE / FIX-WARNINGS-FIRST / POLICY-VIOLATION
 
-## Issues
+## 问题
 
-### Issue 1: [Brief title]
-- **File:** `[path]:[line]`
-- **Category:** [DESCRIPTION / NAMESPACE / Docs / Testing / CRAN-policy / API]
-- **Severity:** [Critical / High / Medium / Low]
-- **Current:**
+### 问题 1：[简短标题]
+- **文件：** `[path]:[line]`
+- **类别：** [DESCRIPTION / NAMESPACE / 文档 / 测试 / CRAN 政策 / API]
+- **严重度：** [Critical / High / Medium / Low]
+- **当前代码：**
   ```r
-  [snippet]
+  [代码片段]
   ```
-- **Proposed fix:**
+- **建议修复：**
   ```r
-  [snippet]
+  [代码片段]
   ```
-- **Rationale:** [which check / policy this triggers]
+- **理由：** [会触发哪项 check 或政策]
 
-[... repeat ...]
+[……重复以上结构……]
 
-## Checklist Summary
-| Category | Pass | Issues |
+## 检查清单汇总
+| 类别 | 通过 | 问题数 |
 |----------|------|--------|
-| DESCRIPTION & Dependencies | Yes/No | N |
-| NAMESPACE & Imports | Yes/No | N |
-| Roxygen Documentation | Yes/No | N |
-| Testing | Yes/No | N |
-| CRAN-Policy Red Flags | Yes/No | N |
-| API Design & Back-Compat | Yes/No | N |
+| DESCRIPTION 与依赖 | Yes/No | N |
+| NAMESPACE 与 Imports | Yes/No | N |
+| Roxygen 文档 | Yes/No | N |
+| 测试 | Yes/No | N |
+| CRAN 政策红线 | Yes/No | N |
+| API 设计与向后兼容 | Yes/No | N |
 
-## Defer to r-reviewer
-[one-line list of general R numerical/style issues spotted but out of scope here]
+## 转交 r-reviewer
+[用一行列出发现但不属于本报告范围的一般 R 数值或风格问题]
 ```
 
 ## 重要规则

@@ -52,38 +52,38 @@ allowed-tools: ["Read", "Grep", "Glob", "Write"]
 写入 `quality_reports/teaching/[course]_syllabus.md`，或用户指定的路径。不要写入仓库根目录；根目录的 `syllabus.md` 会被仓库卫生门禁视为杂物。
 
 ```markdown
-# [Course title] — [Term, Year]
-[Level · meeting cadence · units]
+# [课程名称] — [学期，年份]
+[层级 · 上课节奏 · 学分]
 
-## Course description
-[2-4 sentences: what the course is, what students leave able to do.]
+## 课程描述
+[2-4 句：课程是什么，学生结课后能做什么。]
 
-## Prerequisites
-[Courses / skills assumed. Be specific — "first-year metrics or equivalent".]
+## 先修要求
+[假定已修课程 / 已掌握技能。要具体，例如“一年级计量或同等水平”。]
 
-## Learning objectives
-By the end of this course, students will be able to:
-- [observable verb] … (Weeks N-M)
+## 学习目标
+课程结束时，学生将能够：
+- [可观察动词] …（第 N-M 周）
 
-## Weekly schedule
-| Week | Topic | Readings | Deliverable |
+## 逐周日程
+| 周次 | 主题 | 阅读 | 交付物 |
 |------|-------|----------|-------------|
 | 1 | … | … | — |
 
-## Assessment
-| Component | Weight | Maps to objectives |
+## 考核方案
+| 组成 | 权重 | 对应目标 |
 |-----------|-------:|--------------------|
 | … | …% | … |
 
-### Rubric — [highest-stakes deliverable]
-| Criterion | Excellent | Adequate | Weak |
+### 评分细则 — [权重最高的交付物]
+| 维度 | 优秀 | 合格 | 薄弱 |
 |-----------|-----------|----------|------|
 
-## Policies
-Late work · AI / LLM use · academic integrity · accessibility / accommodations · attendance.
+## 政策
+迟交 · AI / LLM 使用 · 学术诚信 · 无障碍 / 合理便利 · 出勤。
 
-## Week → lecture work-list (hand to `/create-lecture`)
-| Week | Deck name | Objective(s) | Anchor reading |
+## 周次 → 讲次工作清单（交给 `/create-lecture`）
+| 周次 | 课件名 | 目标 | 锚定阅读 |
 |------|-----------|--------------|----------------|
 ```
 
@@ -100,7 +100,7 @@ Late work · AI / LLM use · academic integrity · accessibility / accommodation
 
 - Phase 0 会等到层级、长度和素材全部确定后才继续；分叉运行或无人值守运行绝不能猜测这些参数。素材为空时，索要主题／阅读清单并停止。
 - 每个阶段都要经用户确认才能进入下一阶段：先确认日程，再写目标，最后写政策。Phase 1 是调整顺序成本最低的阶段。
-- 交付物包括大纲文件和工作清单。聊天消息必须带缺口汇总，即使没有缺口，也要写 `No gaps — every week has a reading and every objective is assessed.`
+- 交付物包括大纲文件和工作清单。聊天消息必须带缺口汇总，即使没有缺口，也要写 `没有缺口——每周都有阅读，每条目标都有对应考核。`
 - 本技能只处理文本，从不编译、渲染或构建幻灯片。
 
 ## 交叉引用

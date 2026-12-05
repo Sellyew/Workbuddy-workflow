@@ -11,8 +11,8 @@ paths:
 
 ## 对 Quarto/HTML 幻灯片：
 1. 运行 `./scripts/sync_to_docs.sh` 或 `./scripts/sync_to_docs.sh LectureN`，完成渲染和部署。
-2. 度量这次渲染。运行 `"${SLIDE_QA_PYTHON:-python}" scripts/slide-qa.py Quarto/LectureN.html`，在无头 Chrome 中加载幻灯片，生成 `quality_reports/audits/slide-qa/LectureN/report.md`，并为每页生成一张 `slide-NN.png` 截图。先读取报告，再查看被标记页和内容密集页的截图。如果命令以 2 退出，说明它无法运行，通常是缺少 Playwright，见 `TROUBLESHOOTING.md`。此时改读内容密集页的渲染 HTML，用 Read 查看用户提供的任何截图或 PDF 导出，并明确列出需要用户亲眼检查的页面；`open` 打开的窗口只有用户自己看得见。
-3. 读取 2-3 个图片文件并确认内容有效，验证图片能够正常显示。
+2. 检查本次渲染结果。运行 `"${SLIDE_QA_PYTHON:-python}" scripts/slide-qa.py Quarto/LectureN.html`，在无头 Chrome 中加载幻灯片，生成 `quality_reports/audits/slide-qa/LectureN/report.md`，并为每页生成一张 `slide-NN.png` 截图。先读取报告，再查看被标记页和内容密集页的截图。如果命令以 2 退出，说明它无法运行，通常是缺少 Playwright，见 `TROUBLESHOOTING.md`。此时改读内容密集页的渲染 HTML，用 Read 查看用户提供的任何截图或 PDF 导出，并明确列出需要用户亲眼检查的页面；`open` 打开的窗口只有用户自己看得见。
+3. 读取 2–3 个图片文件，确认图片非空、内容未裁切，且与源文件中的图一致，验证图片能够正常显示。
 4. 检查 HTML 源码中的图片路径是否正确。
 5. 从 slide-qa 报告获取溢出项。退出码 1 表示存在溢出、内容裁切、资源损坏或大小写错误。如果 slide-qa 无法运行，就扫描源文件中的内容密集页，并明确说明溢出判断仅来自源文件。
 6. 验证环境对齐：每个 Beamer box 环境在 QMD 中都有对应的 CSS。
@@ -29,7 +29,7 @@ paths:
 3. **绝不要用 PNG 画图**，因为 PNG 是点阵格式，会显得模糊。
 4. 验证 SVG 文件含有合法的 XML/SVG 标记。
 5. 通过 `sync_to_docs.sh` 把 SVG 复制到 `docs/Figures/LectureX/`。
-6. **新鲜度检查：**使用任何 TikZ SVG 之前，先确认 extract_tikz.tex 与当前 Beamer 源一致。
+6. **同步检查：**使用任何 TikZ SVG 之前，先确认 `extract_tikz.tex` 与当前 Beamer 源一致。
 
 ## 对 R 脚本：
 1. 运行 `Rscript scripts/R/filename.R`。
@@ -48,11 +48,11 @@ paths:
 
 ## 验证清单：
 ```
-[ ] Output file created successfully
-[ ] No compilation/render errors
-[ ] Images/figures display correctly
-[ ] Paths resolve in deployment location (docs/)
-[ ] Rendered output inspected, or the slides to eyeball named for the user
-[ ] Any claim about code state carries the revision it was read at
-[ ] Reported results to user
+[ ] 输出文件已成功创建
+[ ] 编译或渲染无错误
+[ ] 图片和图形显示正确
+[ ] 路径能在部署位置 docs/ 中解析
+[ ] 已检查渲染结果，或已向用户列明需要亲眼检查的幻灯片
+[ ] 关于代码状态的断言均带有所读版本
+[ ] 已向用户报告结果
 ```

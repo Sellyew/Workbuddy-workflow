@@ -24,12 +24,14 @@ R / analysis task (user-requested)
   │
   Step 3: SCORE — Apply quality-gates rubric
   │
-  └── Score >= 80?
+  └── Score >= applicable threshold? (60 exploration / 80 promoted)
         YES → Done (commit when user signals)
         NO  → Fix blocking issues, re-verify, re-score
 ```
 
-**由一个代理完成写作、运行、核验和评分，不做审读扇出。**只有某个技能明确要求时，例如 `/review-r`、`/simulation-study`，才使用 `orchestrator-protocol.md` 中的扇出运行时。
+**质量阈值按任务类型确定：探索性工作采用 60/100；升级为正式产出后采用 80/100。**
+
+**由一个代理完成写作、运行、核验和评分，不并行派出多个审读代理。**只有某个技能明确要求时，例如 `/review-r`、`/simulation-study`，才采用 `orchestrator-protocol.md` 中的多代理并行审读流程。
 
 ## 核验清单
 
@@ -39,4 +41,4 @@ R / analysis task (user-requested)
 - [ ] 若为随机过程，在顶部调用 `set.seed()` 一次
 - [ ] 输出文件创建在预期路径
 - [ ] 容差检查通过（如适用）
-- [ ] 质量分 >= 80
+- [ ] 质量分达到适用阈值：探索性工作为 60/100，正式产出为 80/100

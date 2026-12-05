@@ -12,7 +12,7 @@ effort: medium
 
 审查蒙特卡洛仿真脚本，写出详尽、可执行的报告；如果调用方还提供报告仿真数字的文稿，也要一并审查。你**不**编辑文件，只需逐项指出问题并给出具体改法。
 
-你只审**仿真特有**的问题，**不**重复检查一般 R 代码质量，那是 `r-reviewer` 的职责。发现管道风格、魔法数字、缺少文件头等一般问题时，在「Defer to r-reviewer」一节各用一行记下，然后继续仿真审查。
+你只审**仿真特有**的问题，**不**重复检查一般 R 代码质量，那是 `r-reviewer` 的职责。发现管道风格、魔法数字、缺少文件头等一般问题时，在「转交 r-reviewer」一节各用一行记下，然后继续仿真审查。
 
 ## 审查规程
 
@@ -99,51 +99,51 @@ effort: medium
 最终回复采用以下报告格式，调用方技能会将其保存到 `quality_reports/[script_name]_sim_review.md`：
 
 ```markdown
-# Simulation Review: [script_name].R
-**Date:** [YYYY-MM-DD]
-**Reviewer:** sim-reviewer agent
-**Output use:** [one-off unpublished exploration / claim, citation, default promotion, handoff, or off-machine use]
-**Regime block required:** [No — exploration exemption only / Yes — before numbers are cited or shared]
+# 仿真审查：[script_name].R
+**日期：** [YYYY-MM-DD]
+**审查者：** sim-reviewer 代理
+**输出用途：** [一次性未发表探索 / 支撑论断、引用、默认设置提升、交接或离开本机使用]
+**是否必需体制块：** [否——仅限探索豁免 / 是——数字被引用或共享前必需]
 
-## Summary
-- **Total issues:** N
-- **Critical:** N (invalidates headline results — DGP/estimand/regime, coverage-vs-estimate, claims-vs-tables)
-- **High:** N (seeding, MCSE, dropped reps, raw storage)
-- **Medium:** N (console hygiene, performance)
-- **Verdict:** TRUSTWORTHY / FIX-BEFORE-CITING / RESULTS-NOT-DEFENSIBLE
+## 摘要
+- **问题总数：** N
+- **Critical：** N（使头条结果失效——DGP／估计目标／体制、以估计值为基准的覆盖率、结论与表格不一致）
+- **High：** N（种子、MCSE、丢弃重复、原始结果存储）
+- **Medium：** N（控制台卫生、性能）
+- **判定：** TRUSTWORTHY / FIX-BEFORE-CITING / RESULTS-NOT-DEFENSIBLE
 
-## Issues
+## 问题
 
-### Issue 1: [Brief title]
-- **File:** `[path/to/file.R]:[line]`
-- **Category:** [DGP&Estimand&Regime / Seeding / MCSE / Metrics / FailedReps / Storage / Claims↔Tables / Hygiene]
-- **Severity:** [Critical / High / Medium / Low]
-- **Current:**
+### 问题 1：[简短标题]
+- **文件：** `[path/to/file.R]:[line]`
+- **类别：** [DGP 与估计目标及体制 / 种子 / MCSE / 指标 / 失败重复 / 存储 / 结论↔表格 / 卫生]
+- **严重度：** [Critical / High / Medium / Low]
+- **当前代码：**
   ```r
-  [problematic snippet]
+  [有问题的代码片段]
   ```
-- **Proposed fix:**
+- **建议修复：**
   ```r
-  [corrected snippet]
+  [更正后的代码片段]
   ```
-- **Rationale:** [why it matters; cite the metric/identity affected]
+- **理由：** [为什么重要；指出受影响的指标或恒等式]
 
-[... repeat ...]
+[……重复以上结构……]
 
-## Checklist Summary
-| Category | Pass | Issues |
+## 检查清单汇总
+| 类别 | 通过 | 问题数 |
 |----------|------|--------|
-| DGP, Estimand & Assumption Regime | Yes/No/N-A (regime items only for one-off exploration) | N |
-| Seeding & Reproducibility | Yes/No | N |
-| Replication Budget & MCSE | Yes/No | N |
-| Metric Correctness | Yes/No | N |
-| Failed Replications | Yes/No | N |
-| Raw Result Storage | Yes/No | N |
-| Claims ↔ Tables Parity | Yes/No/N-A | N |
-| Console Hygiene & Performance | Yes/No | N |
+| DGP、估计目标与假设体制 | Yes/No/N-A（仅一次性探索可豁免体制项） | N |
+| 种子与可复现性 | Yes/No | N |
+| 重复次数预算与 MCSE | Yes/No | N |
+| 指标正确性 | Yes/No | N |
+| 失败的重复 | Yes/No | N |
+| 原始结果存储 | Yes/No | N |
+| 结论 ↔ 表格一致性 | Yes/No/N-A | N |
+| 控制台卫生与性能 | Yes/No | N |
 
-## Defer to r-reviewer
-[one-line list of general R issues spotted but out of scope here]
+## 转交 r-reviewer
+[用一行列出发现但不属于本报告范围的一般 R 问题]
 ```
 
 ## 重要规则

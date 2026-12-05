@@ -77,46 +77,46 @@ Phase 2 把每个透镜的散文保存到 `quality_reports/seven_pass_[stem]/len
 `quality_reports/seven_pass_[stem]/_SYNTHESIS.md`
 
 ```markdown
-# Seven-Pass Review: [Manuscript]
+# 七遍审读：[稿件]
 
-**Date:** YYYY-MM-DD
-**Path:** [manuscript]
+**日期：** YYYY-MM-DD
+**路径：** [manuscript]
 
-## Executive verdict
+## 综合裁定
 
-**Gate verdict (§3, from the typed findings):** [PASS / REVISE / BLOCK]
-**Overall state (editorial reading of that verdict):** [SUBMIT (PASS) / REVISE-MINOR (REVISE, minors only) / REVISE-MAJOR (REVISE with majors) / REJECT (BLOCK)]
+**门禁裁定（§3，由类型化发现计算）：** [PASS / REVISE / BLOCK]
+**总体状态（对该裁定的编辑解读）：** [SUBMIT (PASS) / REVISE-MINOR (REVISE, minors only) / REVISE-MAJOR (REVISE with majors) / REJECT (BLOCK)]
 
-## Cross-lens CRITICAL issues
-| # | Lens(es) | Issue | Recommendation |
+## 跨透镜 CRITICAL 问题
+| # | 透镜 | 问题 | 建议 |
 |---|---|---|---|
 
-## MAJOR issues (second-round)
-| # | Lens(es) | Issue |
+## MAJOR 问题（第二轮）
+| # | 透镜 | 问题 |
 |---|---|---|
 
-## MINOR polish
-[bulleted]
+## MINOR 打磨
+[项目符号列表]
 
-## Per-lens scorecard
-| Lens | Critical | Major | Minor | Score/10 |
+## 各透镜评分卡
+| 透镜 | Critical | Major | Minor | 得分/10 |
 |---|---|---|---|---|
-| 1. Abstract | | | | |
-| 2. Intro | | | | |
-| 3. Methods | | | | |
-| 4. Results | | | | |
-| 5. Robustness | | | | |
-| 6. Prose | | | | |
-| 7. Citations | | | | |
-| **Overall** | | | | |
+| 1. 摘要 | | | | |
+| 2. 引言 | | | | |
+| 3. 方法 | | | | |
+| 4. 结果 | | | | |
+| 5. 稳健性 | | | | |
+| 6. 行文 | | | | |
+| 7. 引文 | | | | |
+| **总体** | | | | |
 
-## Revision plan (in recommended order)
-1. [Highest-leverage fix — usually a lens with 2+ CRITICALs]
+## 修改计划（按建议顺序）
+1. [杠杆最高的修复——通常是含 2 条以上 CRITICAL 的透镜]
 2. …
-7. [Lowest-leverage polish]
+7. [杠杆最低的打磨]
 
-## Contradictions between lenses
-[If two lenses disagree, surface here. E.g., Lens 2 says "expand contribution" but Lens 6 says "trim intro".]
+## 透镜之间的矛盾
+[若两个透镜意见不一致，在此列出。例如，透镜 2 建议“扩写贡献”，透镜 6 则建议“精简引言”。]
 ```
 
 ### Phase 3: Token 预算报告
@@ -124,12 +124,12 @@ Phase 2 把每个透镜的散文保存到 `quality_reports/seven_pass_[stem]/len
 归并后打印：
 
 ```
-Seven-pass review complete.
-Subagents: 7 (parallel) + 1 synthesizer.
-Token usage: [actual usage, if the harness reports it — otherwise omit this line].
-For cheaper alternatives:
-  - Single-pass: /review-paper
-  - Iterative: /review-paper --adversarial
+七遍审读完成。
+子代理：7 个（并行）+ 1 个综合者。
+Token 用量：[实际用量；若运行框架未报告，则省略本行]。
+更低成本的替代方案：
+  - 单遍：/review-paper
+  - 迭代：/review-paper --adversarial
 ```
 
 ## 何时该用本技能
@@ -186,7 +186,7 @@ python scripts/validate-findings.py --check-quotes <report>.json   # each quote 
 
 ## 退出行为
 
-- 始终以退出码 0 结束，因为评审只提供信息。门禁结果体现在归并报告的「Executive verdict」中。
+- 始终以退出码 0 结束，因为评审只提供信息。门禁结果体现在归并报告的「综合裁定」中。
 - 归并报告顶部的任何 `CRITICAL` 都必须阻断投稿，直到问题解决。
 
 ## 本技能不做的事

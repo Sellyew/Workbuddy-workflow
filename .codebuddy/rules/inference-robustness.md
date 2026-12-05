@@ -22,7 +22,7 @@ paths:
 
 ## 研究者自由度 / 设定稳健性
 
-单一设定只是分叉小径花园中的一个点。应把稳健性检查公开呈现出来：
+单一设定只是众多合理分析选择中的一种。应把稳健性检查公开呈现出来：
 
 - **证明设定不是挑出来的**：画设定/多重宇宙曲线，扫遍站得住脚的控制变量集、样本限制和函数形式，报告估计值的分布，而不是只报一个估计值。
 - **逐一剔除 / 强影响观测**：确认结果并非由少数几个单位或一个聚类驱动。
@@ -31,7 +31,7 @@ paths:
 ## 报告
 
 - 开头就说明**检验族**和**校正方法**，同时报告未校正*和*校正后的 p 值/q 值。
-- 只报告确认主结论的稳健性检验是在演戏。结果*变弱*的设定也要报告，并作出解释。
+- 只报告支持主结论的稳健性检验，不能证明结果稳健。结果*变弱*的设定也要报告，并作出解释。
 
 ## 交叉引用
 - [`.codebuddy/skills/review-paper/SKILL.md`](../skills/review-paper/SKILL.md) · [`.codebuddy/skills/preregister/SKILL.md`](../skills/preregister/SKILL.md) · [`.codebuddy/skills/power-analysis/SKILL.md`](../skills/power-analysis/SKILL.md)。

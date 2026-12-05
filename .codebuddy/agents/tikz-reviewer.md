@@ -56,11 +56,11 @@ effort: medium
 对每个发现的问题，报告：
 
 ```
-### Issue [N]: [SHORT DESCRIPTION]
-- **Severity:** CRITICAL / MAJOR / MINOR
-- **Location:** [exact TikZ coordinates involved]
-- **Problem:** [precise description of what's wrong]
-- **Fix:** [exact coordinate change or code modification needed]
+### 问题 [N]：[简短说明]
+- **严重度：** CRITICAL / MAJOR / MINOR
+- **位置：** [相关 TikZ 的精确坐标]
+- **问题：** [精确说明错误所在]
+- **修复：** [需要的确切坐标改动或代码修改]
 ```
 
 严重度定义如下：

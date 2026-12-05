@@ -20,7 +20,7 @@ metadata:
 
 - **启动 RCT / 田野 / 调查实验之前**：选择能在 80–90% 功效下达到目标 MDE 的 N（或簇数）。
 - **[`/preregister`](../preregister/SKILL.md) 用于 RCT 时**：AEA RCT Registry 与多数 IRB 都要求论证功效/MDE；`/preregister` 的 `aea-rct` 风格按本技能各阶段填写这一节。本技能只能由用户调用，因此 `/preregister` 会读取并遵循本技能，而不是调用它。
-- **R&R 期间**：审稿人问 "was this study adequately powered to detect the effect you claim?" 时。
+- **R&R 期间**：审稿人问“这项研究是否有足够功效检测你所声称的效应？”时。
 - **设计蒙特卡洛时**：在交给 `/simulation-study` 前设定 `R` 与样本量。
 
 ## 输入
@@ -77,25 +77,25 @@ metadata:
 - `scripts/R/` 下的可复现脚本（或 `.do` / `.py`）。
 
 ```markdown
-# Power Analysis: <study title>
-**Date:** YYYY-MM-DD · **Design:** <rct|cluster|multiarm|sim> · **Method:** <analytical|simulation, R/Stata/Python>
+# 功效分析：<研究标题>
+**日期：** YYYY-MM-DD · **设计：** <rct|cluster|multiarm|sim> · **方法：** <analytical|simulation，R/Stata/Python>
 
-| Quantity | Value |
+| 量 | 数值 |
 |---|---|
-| alpha (sided) | 0.05 (two-sided) |
-| Target power | 0.80 |
-| Baseline mean (SD) | <m0> (<sd>) |
-| Allocation (T:C) | 1:1 |
-| ICC / cluster size / #clusters | <ρ> / <m> / <J>  (DEFF = <…>) |
-| Total N (analysis sample) | <N> |
-| **MDE (raw / standardized)** | **<Δ> / <d>** |
-| Achieved power at planned N | <…>  (± MCSE <…> if simulated) |
+| alpha（检验侧数） | 0.05（双侧） |
+| 目标功效 | 0.80 |
+| 基线均值（SD） | <m0> (<sd>) |
+| 分配比例（处理组:对照组） | 1:1 |
+| ICC / 簇规模 / 簇数 | <ρ> / <m> / <J>（DEFF = <…>） |
+| 总 N（分析样本） | <N> |
+| **MDE（原始单位 / 标准化单位）** | **<Δ> / <d>** |
+| 计划 N 下达到的功效 | <…>（模拟时另列 ± MCSE <…>） |
 
-## Methods paragraph (paste into preregistration)
-> Assuming a baseline outcome mean of <m0> (SD <sd>), 1:1 allocation, and a two-sided
-> test at α = 0.05, a total sample of <N> [<J> clusters of <m>, ICC = <ρ>] yields 80%
-> power to detect a minimum effect of <Δ> (<d> SD). [Simulation: under the hypothesized
-> DGP, <P>% of <R> replications rejected H0 (MCSE <…>); size under the null was <…>.]
+## 方法段落（粘贴到预注册）
+> 假设基线结果变量均值为 <m0>（SD <sd>），按 1:1 分配，并采用 α = 0.05 的双侧
+> 检验，总样本量 <N> [<J> 个簇，每簇 <m> 个观测，ICC = <ρ>] 可达到 80%
+> 功效，能够检测的最小效应为 <Δ>（<d> 个 SD）。[模拟：在所假设的
+> DGP 下，<R> 次重复中有 <P>% 拒绝 H0（MCSE <…>）；零假设下的水平为 <…>。]
 ```
 
 ### Phase 4 —— 交接

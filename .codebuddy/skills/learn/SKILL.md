@@ -70,39 +70,39 @@ grep -r -i "KEYWORD" .codebuddy/skills/ 2>/dev/null
 ---
 name: descriptive-kebab-case-name
 description: |
-  [What the skill does, then the situations it applies to — the key use first.
-   Include an exact error string only when that string is the trigger.]
-  - What the skill does
-  - Trigger conditions (symptoms; an exact error message when that is the trigger)
-  - When to use it (contexts, scenarios)
+  [说明技能做什么，再说明适用情境——把关键用途放在最前。
+   只有精确报错字符串本身是触发条件时，才写入该字符串。]
+  - 技能做什么
+  - 触发条件（症状；精确报错本身是触发条件时，写入该报错）
+  - 何时使用（上下文、场景）
 metadata:
-  author: [you]
+  author: [你]
   version: "1.0"
-argument-hint: "[expected arguments]"  # Optional
+argument-hint: "[预期参数]"  # 可选
 ---
 
-# Skill Name
+# 技能名称
 
-## Problem
-[Clear problem description — what situation triggers this skill]
+## 问题
+[清楚描述问题，以及什么情境会触发此技能]
 
-## Context / Trigger Conditions
-[When to use — exact error messages, symptoms, scenarios]
-[Be specific enough that you'd recognize it again]
+## 上下文 / 触发条件
+[何时使用——精确报错信息、症状、场景]
+[具体到再次遇到时能识别出来]
 
-## Solution
-[Step-by-step solution]
-[Include commands, code snippets, or workflows]
+## 解法
+[逐步解法]
+[包含命令、代码片段或工作流]
 
-## Verification
-[How to verify it worked]
-[Expected output or state]
+## 核验
+[如何核验它已奏效]
+[预期输出或状态]
 
-## Example
-[Concrete example of the skill in action]
+## 示例
+[技能实际运行的具体示例]
 
-## References
-[Documentation links, related files, or prior discussions]
+## 参考资料
+[文档链接、相关文件或先前讨论]
 ```
 
 ### PHASE 4：质量门禁
@@ -121,9 +121,9 @@ argument-hint: "[expected arguments]"  # Optional
 创建技能后，报告：
 
 ```
-✓ Skill created: .codebuddy/skills/[name]/SKILL.md
-  Trigger: [when to use]
-  Problem: [what it solves]
+✓ 技能已创建：.codebuddy/skills/[name]/SKILL.md
+  触发条件：[何时使用]
+  问题：[解决什么问题]
 ```
 
 ## 示例：创建一个技能
@@ -134,37 +134,36 @@ argument-hint: "[expected arguments]"  # Optional
 ---
 name: fixest-missing-covariate-handling
 description: |
-  Handle silent observation dropping in fixest when covariates have missing values.
-  Use when: estimates seem wrong, sample size unexpectedly small, or comparing
-  results between packages.
+  处理 fixest 在协变量含缺失值时静默丢弃观测的问题。
+  适用于：估计值看似有误、样本量意外变小，或比较不同包的结果。
 metadata:
-  author: [you]
+  author: [你]
   version: "1.0"
 ---
 
-# fixest Missing Covariate Handling
+# fixest 协变量缺失处理
 
-## Problem
-The fixest package silently drops observations when covariates have NA values,
-which can produce unexpected results when comparing to other packages.
+## 问题
+当协变量含 NA 值时，fixest 包会静默丢弃观测；
+与其他包比较结果时，这可能会产生意外结果。
 
-## Context / Trigger Conditions
-- Sample size in fixest is smaller than expected
-- Results differ from Stata or other R packages
-- Model has covariates with potential missing values
+## 上下文 / 触发条件
+- fixest 的样本量小于预期
+- 结果与 Stata 或其他 R 包不同
+- 模型的协变量可能有缺失值
 
-## Solution
-1. Check for NA patterns before regression:
+## 解法
+1. 回归前检查 NA 模式：
    ```r
    summary(complete.cases(data[, covariates]))
    ```
-2. Explicitly handle NA values or use `na.action` parameter
-3. Document the expected sample size in comments
+2. 显式处理 NA 值，或使用 `na.action` 参数
+3. 在注释中记录预期样本量
 
-## Verification
-Compare `nobs(model)` with `nrow(data)` — difference indicates dropped obs.
+## 核验
+比较 `nobs(model)` 与 `nrow(data)`——差值表示被丢弃的观测数。
 
-## References
-- fixest documentation on missing values
-- [LEARN:r-code] entry in MEMORY.md
+## 参考资料
+- fixest 关于缺失值的文档
+- MEMORY.md 中的 [LEARN:r-code] 条目
 ```

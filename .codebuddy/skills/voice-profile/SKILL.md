@@ -40,12 +40,12 @@ find <corpus-dir> -maxdepth 1 \( -name '*.pdf' -o -name '*.tex' \) | wc -l
 **单文档笔记 schema** —— 每份笔记都使用同样的六个标题，便于综合时相互比较：
 
 ```
-## Lexicon      words and phrases used repeatedly; words conspicuously avoided
-## Rhythm       typical sentence length; variance; where long sentences appear
-## Openings     how sections and paragraphs begin; how the paper opens
-## Transitions  the actual connectives used, verbatim, with rough frequency
-## Hedging      how uncertainty is expressed; how strong claims are made
-## Quirks       anything distinctive — punctuation habits, first person, humour, footnotes
+## 词汇（Lexicon）      反复使用的词语与短语；明显避用的词
+## 节奏（Rhythm）        典型句长、句长差异、长句出现的位置
+## 开篇（Openings）      各节与段落如何开始；全文如何展开
+## 过渡（Transitions）  实际使用的连接语，逐字记录并给出大致频率
+## 限定（Hedging）      如何表达不确定性；断言的强度如何把握
+## 特点（Quirks）       有辨识度的习惯——标点、第一人称、幽默、脚注等
 ```
 
 ### 3. 综合，并标出什么是*稳定*的

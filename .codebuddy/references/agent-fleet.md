@@ -1,18 +1,17 @@
 # 代理组清单
 
-18 个专项子代理，各自负责什么、跑在哪个模型档位（[`model-routing.md`](../rules/model-routing.md)），以及由哪个技能派发它。这让代理组变得可读——当某个扇出型技能挑选一个透镜时，这就是它从中挑人的花名册。审读器是**只读**的（它们按 [`orchestration-schemas.md`](orchestration-schemas.md) 报告 `FINDING`）；只有修复者会编辑文件。
+18 个专项子代理，各自负责什么、跑在哪个模型档位（[`model-routing.md`](../rules/model-routing.md)），以及由哪个技能派发它。当并行审读技能需要按不同审查视角选择代理时，可以从本表查到各代理的职责、模型档位和派发技能。审读器是**只读**的（它们按 [`orchestration-schemas.md`](orchestration-schemas.md) 报告 `FINDING`）；只有修复者会编辑文件。
 
-> **让本表与 `.codebuddy/agents/*.md` 的 frontmatter（`model:` 与 `effort:`）以及 `model-routing.md` 保持同步。** 表面同步门禁会数代理数量，但还不会逐行比对本表，所以新增代理或改档位时要更新它。（本文件是 `references/` 下的文件，因此它本身不算作一个代理。另有 `ping` 一个冒烟探针不在代理组内。）
+> **让本表与 `.codebuddy/agents/*.md` 的 frontmatter（`model:` 与 `effort:`）以及 `model-routing.md` 保持同步。** 文档一致性门禁会数代理数量，但还不会逐行比对本表，所以新增代理或改档位时要更新它。（本文件是 `references/` 下的文件，因此它本身不算作一个代理。另有一个用于最小连通性检查的 `ping` 探针不在代理组内。）
 
-> **[WorkBuddy 适配 · 2026-10-30] 两根轴都在，但只有三档。**
+> **[WorkBuddy 适配 · 2026-10-30] 模型档位与思考强度分别设置，模型档位只有三档。**
 > 上游那张表按模型层级（Opus / Sonnet / Haiku）分节、用 `effort` 调强度。本平台：
 > 子代理按 frontmatter 的 `model:` 取 `reasoning` / `default` / `lite` 三档之一；
-> `effort:`（`minimal`–`max`）是**同一档内的强度旋钮**，经
-> `setOverrideThinking(reasoningEffort)` 落到子代理会话的思考预算。两根轴正交，
-> 所以下表在档位之外也标出投入。
+> `effort:`（`minimal`–`max`）控制同一档内的思考强度，经
+> `setOverrideThinking(reasoningEffort)` 设置子代理会话的思考预算。因此，下表在档位之外也标出 `effort`。
 >
 > 这就是上游「审读／批评 = Sonnet + `effort: high`、应用／翻译 = Sonnet + `effort: medium`」
-> 的对应物：两组都在 `default` 档，**靠 effort 拆开强度**。把关代理则同时给到
+> 的对应物：两组代理可以同属 `default` 档，但通过不同的 `effort` 值区分强度。把关代理则同时设置为
 > `reasoning` + `effort: high`。
 >
 > **一个反例记在这里。** 2026-10-30 早些时候曾判定「代理的 `effort:` 不被读」，并据此
@@ -22,9 +21,9 @@
 
 ## 高判断档 —— `reasoning`
 
-这批代理里错一个「看起来没问题」代价很高（一封 desk-reject、一条幻觉引用、一个带偏误的估计量被交付）。不要为了省钱降档（[`model-routing.md`](../rules/model-routing.md) 反模式）。
+如果这些代理把存在严重问题的产物误判为「看起来没问题」，代价会很高，例如编辑直接拒稿、引用捏造或交付有偏估计量。不要为了省钱降档（[`model-routing.md`](../rules/model-routing.md) 反模式）。
 
-| 代理 | `effort` | 职责 | 读/写 | 感知审稿取向 | 派发方 |
+| 代理 | `effort` | 职责 | 读/写 | 使用审稿取向分类 | 派发方 |
 |---|---|---|---|---|---|
 | `editor` | `high` | 初审、审稿人遴选、编辑综合 | 只读 | 选择审稿取向 | `/review-paper --peer` / `--variance` |
 | `domain-referee` | `high` | 实质审稿人（贡献、定位、外部效度） | 只读 | 是（6 分法分类） | `/review-paper --peer` |
@@ -38,7 +37,7 @@
 
 ## 审读／批评档 —— `default`
 
-机械上不需要最高判断、但需要读懂内容的那些透镜。这一组全是 `effort: high`——它们要判断，只是不需要最强的模型。
+这些审查任务需要读懂内容并作出判断，但不需要最高档模型，因此统一使用 `default` 档和 `effort: high`。
 
 | 代理 | `effort` | 职责 | 读/写 | 派发方 |
 |---|---|---|---|---|
@@ -51,7 +50,7 @@
 
 ## 应用／翻译档 —— `default`
 
-与上一节同档位，但 `effort` 降到 `medium`：它们**应用**别人已经做出的判断，不自己做判断；分开列也因为它们**写文件**（唯一的两张写权限）。
+与上一节同档位，但 `effort` 降到 `medium`：它们**应用**别人已经做出的判断，不自己做判断；分开列也因为它们**写文件**，只有这两个代理拥有写权限。
 
 | 代理 | `effort` | 职责 | 读/写 | 派发方 |
 |---|---|---|---|---|
@@ -66,7 +65,7 @@
 
 ## 审稿取向分类法
 
-只有审稿人（`domain-referee`、`methods-referee`）以及给它们派活的 `editor` 感知审稿取向。6 分法分类是：**STRUCTURAL · CREDIBILITY · MEASUREMENT · POLICY · THEORY · SKEPTIC**。`--peer` 抽 2 个；`--variance N` 抽 N 个（有放回，N≥3 时至少 1 个 SKEPTIC）；`--stress` 强制 SKEPTIC×2。取向在启动前的 `RUN_CONFIG` 里就已固定（审稿人是分叉出来的，无法在运行中被重新提问）。
+只有审稿人（`domain-referee`、`methods-referee`）以及给它们派活的 `editor` 使用审稿取向分类。6 分法分类是：**STRUCTURAL · CREDIBILITY · MEASUREMENT · POLICY · THEORY · SKEPTIC**。`--peer` 抽 2 个；`--variance N` 抽 N 个（有放回，N≥3 时至少 1 个 SKEPTIC）；`--stress` 强制 SKEPTIC×2。取向在启动前的 `RUN_CONFIG` 里就已固定；启动后不能再询问审稿人或更改已固定的取向。
 
 ## 交叉引用
 

@@ -46,28 +46,28 @@ ls -lt quality_reports/session_logs/*.md 2>/dev/null | head -1
 
 ### 第 4 步：报告状态
 
-实际读取并确认 PreCompact 钩子与压缩后恢复配置是否存在，不能仅凭文档或命令名称推断。只有两者都确认存在时，才能输出「已配置压缩前保存与压缩后恢复；执行是否成功仍需实际核验」；组件存在只说明已配置保存／恢复，不代表执行必然成功。任一缺失或无法确认时，必须明确输出「Session state preservation is NOT guaranteed」，并指出未确认的组件。
+实际读取并确认 PreCompact 钩子与压缩后恢复配置是否存在，不能仅凭文档或命令名称推断。只有两者都确认存在时，才能输出「已配置压缩前保存与压缩后恢复；执行是否成功仍需实际核验」；组件存在只说明已配置保存／恢复，不代表执行必然成功。任一缺失或无法确认时，必须明确输出「无法保证会话状态会被保留」，并指出未确认的组件。
 
 按下面的格式输出：
 
 ```
-📊 Session Status
+📊 会话状态
 ─────────────────────────────────
-Context Usage:  ~XX% (estimated)
-Auto-compact:   [approaching | not imminent]
+上下文用量：  约 XX%（估计值）
+自动压缩：    [approaching | not imminent]
 
-📋 Active Plan
-File:   quality_reports/plans/YYYY-MM-DD_description.md
-Status: [draft | approved | in_progress | completed]
-Task:   [current unchecked task or "none"]
+📋 当前计划
+文件：  quality_reports/plans/YYYY-MM-DD_description.md
+状态：  [draft | approved | in_progress | completed]
+任务：  [当前未勾选任务，或 "none"]
 
-📝 Session Log
-File:   quality_reports/session_logs/YYYY-MM-DD_description.md
+📝 会话日志
+文件：  quality_reports/session_logs/YYYY-MM-DD_description.md
 
-Preservation Check
-  • Pre-compact hook: [confirmed present | missing/unconfirmed]
-  • Post-compact restore: [confirmed present | missing/unconfirmed]
-  • Session state: [已配置保存/恢复；执行是否成功仍需实际核验 | preservation is NOT guaranteed]
+保留机制检查
+  • 压缩前钩子：     [confirmed present | missing/unconfirmed]
+  • 压缩后恢复：     [confirmed present | missing/unconfirmed]
+  • 会话状态：       [已配置保存/恢复；执行是否成功仍需实际核验 | 无法保证会话状态会被保留]
 ```
 
 ## 说明

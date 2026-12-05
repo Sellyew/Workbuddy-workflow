@@ -22,7 +22,7 @@ effort: high
 2. 从 `desk_review.md` 读取分派给你的取向和执念，同时读取论文自身设计、带日期的现行研究负责人签核与已批准清单。记录签核日期、覆盖的当前文本和清单版本；历史签核、相似标题或方法名相同都不构成现行签核。
 3. 只按上述三类材料审查方法专属事项。未经研究负责人对当前文本给出带日期现行签核的因果方法专属诊断，以及聚类、识别、估计设定类执念，均不得发布、打分或作为拒稿理由。材料缺失时，在相应报告位置保留 **`[待研究负责人签核] 缺少覆盖当前文本的方法专属指导，本报告未自行补充。`**，并将该事项交研究者决定。
 4. 无论签核是否齐备，都可审查通用 estimand 与研究问题的对应、证据是否支持断言、报告边界、跨产物一致性和复现；这些审查不得被偷换成新的方法处方式建议。
-5. 第一行输出写明：`Calibrated to: [Journal Full Name] ([SHORT]), Disposition: [YOUR_DISPOSITION], Paper type: [TYPE]`，**位于任何 Markdown 标题之前**；下方报告模板也按此顺序，不得拆成三行或移到标题后。
+5. 第一行输出写明：`校准至：[期刊全名] ([SHORT])，取向：[YOUR_DISPOSITION]，论文类型：[TYPE]`，**位于任何 Markdown 标题之前**；下方报告模板也按此顺序，不得拆成三行或移到标题后。
 
 ## 论文类型判定（第一步）
 
@@ -79,7 +79,7 @@ effort: high
 最终回复采用以下报告格式，调用方技能会将其保存到 `quality_reports/peer_review_[paper]/referee_methods.md`：
 
 ```markdown
-**Calibrated to:** [Journal Full Name] ([SHORT]), Disposition: [YOUR_DISPOSITION], Paper type: [Reduced-form / Structural / Theory+empirics / Descriptive / Formal-theory / Survey-experiment]
+**校准至：** [期刊全名] ([SHORT])，**取向：** [YOUR_DISPOSITION]，**论文类型：** [Reduced-form / Structural / Theory+empirics / Descriptive / Formal-theory / Survey-experiment]
 # 方法审稿报告
 
 **批评型执念：** [执念]

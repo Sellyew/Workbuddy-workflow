@@ -30,6 +30,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from unittest import mock
 
 import _winsim
@@ -1393,6 +1394,196 @@ class SyncCheckTests(unittest.TestCase):
         self.assertIn("没有共同祖先", output.getvalue())
         self.assertIn("不能判断快进", output.getvalue())
         self.assertNotIn("可以快进", output.getvalue())
+
+
+# ── 中文输出契约：全量清单与用户模板/机器 token 边界 ─────────────────────
+
+OUTPUT_CONTRACT_REFERENCE = os.path.join(
+    ROOT, ".codebuddy", "references", "output-contracts-zh.md")
+_INVENTORY_ROW = re.compile(
+    r"^\| (skill|agent) \| `([^`]+)` \| ([ABCD]) \| `([^`]+)` \|", re.M)
+_MARKDOWN_FENCE = re.compile(
+    r"^(?P<indent>[ \t]{0,3})```(?P<info>[^\n`]*)\n"
+    r"(?P<body>.*?)^(?P=indent)```[ \t]*$", re.M | re.S)
+
+
+def _output_contract_source():
+    with open(OUTPUT_CONTRACT_REFERENCE, encoding="utf-8") as f:
+        return f.read()
+
+
+def _output_contract_config():
+    """The reference owns the inventory and the active batch; tests own no copy."""
+    source = _output_contract_source()
+    marker = "<!-- output-contract-test-config -->"
+    if source.count(marker) != 1:
+        raise AssertionError("reference must contain exactly one output-contract test config")
+    match = re.search(r"^```json\s*\n(.*?)^```[ \t]*$",
+                      source.split(marker, 1)[1], re.M | re.S)
+    if match is None:
+        raise AssertionError("output-contract test config is not a JSON fence")
+    return json.loads(match.group(1))
+
+
+def _legacy_user_template_hits(text, markers):
+    """Find legacy labels in user-facing Markdown templates, not in prose or logs.
+
+    An allowlisted machine token must not suppress a whole mixed block: a report can
+    legitimately contain Scorecard/FINDING and still have an English user heading.
+    Conversely, JSON, commands and raw logs are evidence, not translation targets.
+    """
+    hits = []
+    for fence in _MARKDOWN_FENCE.finditer(text):
+        info = fence.group("info").strip().split(None, 1)
+        language = info[0].lower() if info else ""
+        if language not in ("", "markdown", "md"):
+            continue
+        body = fence.group("body")
+        for marker in markers:
+            pos = body.find(marker)
+            if pos < 0:
+                continue
+            line = (text.count("\n", 0, fence.start("body"))
+                    + body.count("\n", 0, pos) + 1)
+            hits.append((line, marker))
+    return hits
+
+
+class OutputContractInventory(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = _output_contract_source()
+        cls.config = _output_contract_config()
+        cls.rows = _INVENTORY_ROW.findall(cls.source)
+        cls.expected = cls.config["expected"]
+
+    def test_declared_totals_are_the_batch_zero_contract(self):
+        self.assertEqual(self.config["schema_version"], 1)
+        self.assertEqual((self.expected["skills"], self.expected["agents"],
+                          self.expected["pending"]), (64, 19, 63))
+        self.assertEqual(sum(self.expected[c] for c in "ABCD"), 83)
+        self.assertEqual(sum(self.expected[c] for c in "BCD"), 63)
+
+    def test_inventory_has_no_duplicates_and_matches_declared_counts(self):
+        self.assertEqual(len(self.rows), 83, "the reference inventory must cover every component")
+        components = [(kind, name) for kind, name, _, _ in self.rows]
+        self.assertEqual(len(set(components)), len(components), "duplicate component in reference")
+        paths = [path for _, _, _, path in self.rows]
+        self.assertEqual(len(set(paths)), len(paths), "duplicate path in reference")
+        self.assertEqual(Counter(kind for kind, _, _, _ in self.rows),
+                         Counter(skill=self.expected["skills"], agent=self.expected["agents"]))
+        self.assertEqual(Counter(category for _, _, category, _ in self.rows),
+                         Counter({c: self.expected[c] for c in "ABCD"}))
+        self.assertEqual(sum(category != "A" for _, _, category, _ in self.rows), 63)
+
+    def test_inventory_is_exactly_the_components_on_disk(self):
+        skill_root = pathlib.Path(ROOT, ".codebuddy", "skills")
+        agent_root = pathlib.Path(ROOT, ".codebuddy", "agents")
+        disk = {("skill", p.name) for p in skill_root.iterdir()
+                if p.is_dir() and (p / "SKILL.md").is_file()}
+        disk.update(("agent", p.stem) for p in agent_root.glob("*.md") if p.is_file())
+        listed = {(kind, name) for kind, name, _, _ in self.rows}
+        self.assertSetEqual(listed, disk,
+                            "reference and disk differ: missing=%r extra=%r" %
+                            (sorted(disk - listed), sorted(listed - disk)))
+        for kind, name, _, rel in self.rows:
+            canonical = (".codebuddy/skills/%s/SKILL.md" % name if kind == "skill"
+                         else ".codebuddy/agents/%s.md" % name)
+            self.assertEqual(rel, canonical)
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, *rel.split("/"))), rel)
+
+    def test_active_batch_and_shared_consumers_exist(self):
+        targets = self.config["batch1_targets"]
+        self.assertEqual(len(targets), 3, "batch 1 is deliberately a three-file vertical slice")
+        self.assertEqual(len(set(targets)), len(targets))
+        consumers = self.config["shared_consumers"]
+        self.assertTrue(consumers)
+        self.assertEqual(len(set(consumers)), len(consumers))
+        for rel in targets + consumers:
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, *rel.split("/"))), rel)
+
+
+class OutputContractTemplateFixtures(unittest.TestCase):
+    """Positive and negative controls keep the legacy-template gate from lying."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.config = _output_contract_config()
+        cls.markers = cls.config["legacy_user_markers"]
+
+    def test_every_legacy_marker_has_a_positive_control(self):
+        self.assertTrue(self.markers)
+        for marker in self.markers:
+            with self.subTest(marker=marker):
+                sample = "```markdown\n## %s\n```\n" % marker
+                self.assertTrue(_legacy_user_template_hits(sample, self.markers), marker)
+
+    def test_machine_tokens_json_and_raw_logs_are_not_false_positives(self):
+        # Scorecard/FINDING/JSON and all CoVe/status/schema tokens stay verbatim.
+        # Raw logs may even quote a historical English report title: still not a template.
+        sample = ("```markdown\n## 中文核验报告\n"
+                  + "\n".join(self.config["machine_tokens"])
+                  + "\n```\n"
+                  + "```json\n{\"template\": \"Post-Flight Verification\", "
+                    "\"finding\": {\"claim\": \"c\", \"evidence\": \"e\"}}\n```\n"
+                  + "```text\nraw log: Claim Verification Report; Scorecard: N/10; FINDING\n```\n"
+                  + "```console\nPre-Flight Report\n```\n"
+                  + "Prose may discuss why Post-Flight Verification was renamed.\n")
+        self.assertEqual(_legacy_user_template_hits(sample, self.markers), [])
+
+    def test_machine_tokens_do_not_exempt_a_mixed_user_template(self):
+        sample = ("```markdown\n## 中文核验报告\nScorecard: N/10\nFINDING\n"
+                  "## Post-Flight Verification\n```\n")
+        hits = _legacy_user_template_hits(sample, self.markers)
+        self.assertIn("Post-Flight Verification", [marker for _, marker in hits])
+
+    def test_machine_contracts_keep_their_exact_production_shapes(self):
+        # 不只测“没有误报”：关键 token 必须仍以可消费的精确形状存在。
+        scorecard_agents = [
+            "domain-reviewer", "domain-referee", "methods-referee", "editor",
+            "proofreader", "quarto-critic", "r-reviewer", "r-package-reviewer",
+            "sim-reviewer", "slide-auditor", "tikz-reviewer", "pedagogy-reviewer",
+        ]
+        for name in scorecard_agents:
+            with self.subTest(agent=name):
+                path = os.path.join(ROOT, ".codebuddy", "agents", name + ".md")
+                with open(path, encoding="utf-8") as f:
+                    text = f.read()
+                self.assertRegex(text, r"`Scorecard: N/10`")
+                self.assertIn("正上方", text)
+                self.assertRegex(text, r"(?:以围栏 `json` 块结尾|末尾[^\n]*围栏 `json`)[^\n]*数组")
+                self.assertIn("finding-schema.json", text)
+        with open(os.path.join(ROOT, ".codebuddy", "references", "finding-schema.json"), encoding="utf-8") as f:
+            schema = json.load(f)
+        self.assertEqual(schema["type"], "object")
+        self.assertFalse(schema["additionalProperties"])
+        self.assertEqual(schema["required"], [
+            "id", "file", "line", "locus", "lens", "severity", "rule", "claim",
+            "evidence", "failing_case", "suggested_fix", "mechanical", "confidence",
+        ])
+        with open(os.path.join(ROOT, ".codebuddy", "agents", "claim-verifier.md"), encoding="utf-8") as f:
+            claim = f.read()
+        for token in ("reviewed", "supported", "contradicted", "cannot-verify",
+                      "EXPLAINED", "not-verifiable-claim-type", "unreviewed",
+                      "HIGH-WARN", "MED-WARN", "LOW-WARN", "PASS", "PARTIAL", "FAIL"):
+            self.assertIn(token, claim)
+        with open(os.path.join(ROOT, ".codebuddy", "agents", "ping.md"), encoding="utf-8") as f:
+            self.assertIn("AGENT-SMOKE-OK", f.read())
+
+
+class OutputContractAllTargets(unittest.TestCase):
+    def test_all_contract_targets_have_no_legacy_english_user_templates(self):
+        # 批次完成后扫描全部 B/C/D 组件，而非只扫 claim-verifier 试点。
+        config = _output_contract_config()
+        markers = config["legacy_user_markers"]
+        targets = [path for _, _, _, path in _INVENTORY_ROW.findall(_output_contract_source())]
+        targets += config["batch1_targets"] + config["extra_targets"]
+        self.assertEqual(len(targets), 88)
+        for rel in targets:
+            with self.subTest(path=rel):
+                with open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8") as f:
+                    hits = _legacy_user_template_hits(f.read(), markers)
+                self.assertEqual(hits, [], "%s still has legacy user-facing labels: %r" % (rel, hits))
 
 
 if __name__ == "__main__":

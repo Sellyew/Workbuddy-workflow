@@ -103,12 +103,12 @@ fi
 报告探测结果：
 
 ```
-File:         path/to/file.tex
-Type:         Beamer (.tex)
-TikZ blocks:  3
-Quarto pair:  Quarto/Lecture2.qmd (found)
-R chunks:     none
-Slide QA:     quality_reports/audits/slide-qa/Lecture2/report.md (or: could not run — reason)
+文件：        path/to/file.tex
+类型：        Beamer (.tex)
+TikZ 块：     3
+Quarto 配对件：Quarto/Lecture2.qmd（已找到）
+R 代码块：    无
+幻灯片 QA：   quality_reports/audits/slide-qa/Lecture2/report.md（或：无法运行——原因）
 ```
 
 ## Step 3：领域审阅者定制检查（`.tex` 必做）
@@ -124,18 +124,17 @@ Slide QA:     quality_reports/audits/slide-qa/Lecture2/report.md (or: could not 
 若模板标记存在：
 
 ```
-⚠️  domain-reviewer.md has not been customized for your field.
+⚠️  domain-reviewer.md 尚未按你的领域定制。
 
-Running it in its shipped state produces generic checks ("are assumptions
-stated?") rather than field-specific review. Options:
+按随附状态运行只会得到通用检查（“假设都陈述了吗？”），
+而不是领域专属审查。可选择：
 
-  1. Customize .codebuddy/agents/domain-reviewer.md — replace the 5 lenses
-     with checks for your field (the file's EXAMPLES block shows two
-     disciplines to copy from).
-  2. Run slide-excellence with --skip-substance to proceed without the
-     substance-review agent. Other reviewers still run.
-  3. Run slide-excellence with --acknowledge-template-domain-reviewer to
-     proceed anyway (you'll get generic feedback from the substance agent).
+  1. 定制 .codebuddy/agents/domain-reviewer.md——把 5 个镜头替换为
+     适合你领域的检查（文件中的 EXAMPLES 块给出了两个学科示例）。
+  2. 使用 --skip-substance 运行 slide-excellence，跳过实质内容审查代理；
+     其他审查者仍会运行。
+  3. 使用 --acknowledge-template-domain-reviewer 运行 slide-excellence，
+     继续执行（实质内容审查代理只会给出通用反馈）。
 
 ```
 
@@ -186,29 +185,29 @@ stated?") rather than field-specific review. Options:
 只为实际运行的代理列出结果小节；跳过的透镜单独列入覆盖缺口，不生成零计数行或分数。
 
 ```markdown
-# Slide Excellence Review: [Filename]
+# 幻灯片卓越审查：[文件名]
 
-**File:** [path]
-**Type:** [Beamer / Quarto / Markdown]
-**Detected:** TikZ=N | pair=[path or none] | R=[yes/no]
-**Agents spawned:** [A, B, C, D, G] (skipped: E [no pair], F [no R])
+**文件：** [路径]
+**类型：** [Beamer / Quarto / Markdown]
+**探测结果：** TikZ=N | 配对件=[路径或无] | R=[yes/no]
+**已启动代理：** [A, B, C, D, G]（跳过：E [无配对件]，F [无 R]）
 
-## Coverage Gaps (skipped lenses)
-- [Lens] — 未运行：[reason]；不贡献发现、不参与评分。这是覆盖缺口，不表示无问题。
+## 覆盖缺口（跳过的透镜）
+- [透镜] — 未运行：[原因]；不贡献发现、不参与评分。这是覆盖缺口，不表示无问题。
 
-## Overall Quality Score: [EXCELLENT / GOOD / NEEDS WORK / POOR]
+## 总体质量得分：[EXCELLENT / GOOD / NEEDS WORK / POOR]
 
-| Dimension | Critical (`blocker`) | Major | Minor | Score/10 |
+| 维度 | Critical (`blocker`) | Major | Minor | 得分/10 |
 |-----------|----------|--------|-----|-----|
-| Visual/Layout | | | | |
-| Pedagogical | | | | |
-| Proofreading | | | | |
-| TikZ (if ran) | | | | |
-| Substance (if ran) | | | | |
+| 视觉／版面 | | | | |
+| 教学法 | | | | |
+| 校对 | | | | |
+| TikZ（若已运行） | | | | |
+| 实质内容（若已运行） | | | | |
 
-### Critical Issues (Immediate Action Required)
-### Major Issues (Next Revision)
-### Recommended Next Steps
+### 关键问题（需要立即处理）
+### 重大问题（下一轮修改）
+### 建议的下一步
 ```
 
 ## Step 6：报告 token / 时间预算
@@ -216,9 +215,9 @@ stated?") rather than field-specific review. Options:
 完成后，打印实际启动的代理：
 
 ```
-Spawned N agents[; token usage: actual figure, if the harness reports it].
-For cost-conscious reviews, run individual subagent skills directly
-(/proofread, /visual-audit, /pedagogy-review).
+已启动 N 个代理[；Token 用量：实际数值，若运行框架有报告]。
+若需控制审查成本，可直接运行单一子代理技能
+（/proofread、/visual-audit、/pedagogy-review）。
 ```
 
 ## 参数一览

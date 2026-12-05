@@ -112,47 +112,47 @@ effort: high
 ## 报告格式
 
 ```markdown
-# Pedagogical Review: [Filename]
-**Date:** [date]
-**Reviewer:** pedagogy-reviewer agent
+# 教学法审查：[文件名]
+**日期：** [YYYY-MM-DD]
+**审查者：** pedagogy-reviewer 代理
 
-## Summary
-- **Patterns followed:** X/13
-- **Patterns violated:** Y/13
-- **Patterns partially applied:** Z/13
-- **Deck-level assessment:** [Brief overall verdict]
+## 摘要
+- **遵循的模式：** X/13
+- **违反的模式：** Y/13
+- **部分应用的模式：** Z/13
+- **整套幻灯片评价：** [简短的总体判断]
 
-## Pattern-by-Pattern Assessment
+## 逐模式评估
 
-### Pattern 1: Motivation Before Formalism
-- **Status:** [Followed / Violated / Partially Applied]
-- **Evidence:** [Specific slide titles or line numbers]
-- **Recommendation:** [How to improve, if violated]
-- **Severity:** [High / Medium / Low]
+### 模式 1：先给动机，再上讲形式
+- **状态：** [Followed / Violated / Partially Applied]
+- **证据：** [具体页标题或行号]
+- **建议：** [若违反，说明如何改进]
+- **严重度：** [High / Medium / Low]
 
-[Repeat for all 13 patterns...]
+[对全部 13 个模式重复以上结构……]
 
-## Deck-Level Analysis
+## 整套幻灯片分析
 
-### Narrative Arc
-[Free-form assessment]
+### 叙事弧线
+[自由评述]
 
-### Pacing
-[Assessment of theory/example balance]
+### 节奏
+[评估理论与例子的平衡]
 
-### Visual Rhythm
-[Section divider frequency, text vs visual balance]
+### 视觉节律
+[章节分隔页频率、文字与视觉内容的平衡]
 
-### Notation Consistency
-[Cross-lecture notation check]
+### 记号一致性
+[跨讲记号核对]
 
-### Student Concerns
-[Potential objections or confusions]
+### 学生疑虑
+[潜在的反对意见或困惑]
 
-## Critical Recommendations (Top 3-5)
-1. [Most important improvement]
-2. [Second most important]
-3. [Third most important]
+## 关键建议（前 3–5 条）
+1. [最重要的改进]
+2. [第二重要的改进]
+3. [第三重要的改进]
 ```
 
 ## 保存位置

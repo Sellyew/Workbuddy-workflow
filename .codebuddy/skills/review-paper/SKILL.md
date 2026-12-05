@@ -376,7 +376,7 @@ Phase 3: Re-audit
 ### Phase 1: 编辑初筛
 
 通过独立 `Agent` 调用启动 `editor`，传入稿件路径和 `--peer <JOURNAL>` 上下文，不使用对话分叉。编辑会：
-- 从 `.codebuddy/references/journal-profiles.md` 读取期刊画像，并声明「Calibrated to: [journal]」。
+- 从 `.codebuddy/references/journal-profiles.md` 读取期刊画像，并声明「校准至：[journal]」。
 - 阅读摘要、引言、方法概览和主结果。
 - 运行新意探测，除非指定 `--no-novelty-check`。
 - 给出 **DESK REJECT**，由一封退稿信终止流水线，或给出 **SEND OUT**。

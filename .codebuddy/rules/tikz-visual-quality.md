@@ -21,7 +21,7 @@ paths:
 
 - **实心圆点/实线**表示观测到的结果、已实现的路径。
 - **空心圆/虚线**表示反事实结果、未实现的路径。
-- 颜色含义保持一致，分别表示正向、负向和中性。
+- 同一颜色始终表示同一含义，并在主题中明确指定正向、负向和中性分别使用哪种颜色。
 - 在 Beamer 主题中定义颜色，以便复用。
 
 ### 线宽
@@ -40,17 +40,17 @@ paths:
 ## 清单
 
 ```
-[ ] No label-label overlaps
-[ ] No label-curve overlaps
-[ ] Consistent dot style (solid=observed, hollow=counterfactual)
-[ ] Consistent line style (solid=observed, dashed=counterfactual)
-[ ] Color semantics correct
-[ ] Arrow annotations point FROM label TO feature
-[ ] Axes extend beyond all data points
-[ ] Labels legible at presentation size
+[ ] 标签互不重叠
+[ ] 标签不与曲线重叠
+[ ] 圆点样式一致（实心＝观测值，空心＝反事实）
+[ ] 线型一致（实线＝观测值，虚线＝反事实）
+[ ] 颜色含义正确
+[ ] 注释箭头从标签指向图形元素
+[ ] 坐标轴延伸超出所有数据点
+[ ] 标签在演示尺寸下清晰可读
 ```
 
-## 单一真源
+## 唯一权威来源
 
 **Beamer `.tex` 文件是所有 TikZ 图的权威来源。**
 先编辑 Beamer 文件中的 TikZ，再逐字复制到 `extract_tikz.tex`。
